@@ -167,9 +167,9 @@ export const NOTICIAS: Noticia[] = [
     fecha: '2026-10-30',
     autor: 'Marlon Pérez y Víctor Lluilema',
     categoria: 'Producto',
-    titulo: 'VicMar: inteligencia artificial que anticipa el abandono universitario y responde en español a directivos y bienestar estudiantil',
+    titulo: 'Anticipar el abandono universitario ya es técnicamente viable en Ecuador: VicMar y la decisión que ahora corresponde a las autoridades',
     resumen:
-      'Marlon Pérez y Víctor Lluilema, estudiantes de Ingeniería en TI de la UNEMI, desarrollaron un sistema que compara cuatro modelos de aprendizaje automático, explica cada alerta y permite consultar a los estudiantes en riesgo desde el celular o la computadora, sin cuadernos de código.',
+      'Un sistema de alerta temprana desarrollado por Marlon Pérez y Víctor Lluilema en la UNEMI, aprobado con calificación sobresaliente, identifica con antelación a los estudiantes en riesgo de abandono y explica cada alerta. Su existencia desplaza la pregunta del terreno técnico al de la gobernanza pública: quién lo adopta, con qué datos y bajo qué reglas.',
     imagen: {
       src: '/noticias/vicmar-portada-revista.webp',
       alt: 'Portada estilo revista de Ethos Noticias con Marlon Pérez: «La IA que anticipa el abandono universitario», VicMar, de Marlon Pérez y Víctor Lluilema.',
@@ -190,64 +190,73 @@ export const NOTICIAS: Noticia[] = [
       {
         tipo: 'p',
         texto:
-          'Marlon Pérez, Gerente General de Ethos IA, y Víctor Lluilema, coautor del proyecto, presentan VicMar, su trabajo de titulación en Ingeniería en Tecnologías de la Información de la Universidad Estatal de Milagro (UNEMI). El sistema estima qué estudiantes tienen mayor probabilidad de abandonar la carrera, explica por qué y pone esa información en manos de quienes pueden actuar a tiempo.',
+          'Durante años, la deserción universitaria en el Ecuador se ha discutido como un dato que se constata al cierre de cada periodo: se cuenta a quienes se fueron, no a quienes estaban por irse. VicMar, el trabajo de titulación de Marlon Pérez y Víctor Lluilema en Ingeniería en Tecnologías de la Información de la Universidad Estatal de Milagro (UNEMI), propone invertir ese orden. El sistema estima, periodo a periodo, la probabilidad de abandono de cada estudiante, expone los factores que sostienen cada estimación y pone el resultado al alcance de quienes pueden intervenir. El tribunal lo aprobó con la máxima calificación y con felicitaciones, y el proyecto fue presentado en el programa Radar Económico de la UNEMI.',
       },
       {
         tipo: 'imagen',
         src: '/noticias/vicmar-consulta-conversacional.webp',
         alt: 'Pantalla de VicMar respondiendo en español la pregunta «¿Qué carreras tienen más estudiantes en riesgo?» con un gráfico de barras. Datos sintéticos.',
         credito: 'Captura de VicMar con datos sintéticos',
-        pie: 'Un director pregunta en español y VicMar responde con datos y gráfico.',
+        pie: 'Una autoridad formula la pregunta en español; el sistema responde con datos y su gráfico.',
         ancho: 1600,
         alto: 1000,
       },
-      { tipo: 'h2', texto: 'Un problema que cuesta millones' },
+      { tipo: 'h2', texto: 'La magnitud del problema' },
       {
         tipo: 'p',
         texto:
-          'Según el Consejo de Educación Superior (CES), la deserción de primer año en las universidades del Ecuador fue de 21,51 % en 2023, y la meta oficial es bajarla a 17,99 %. El mismo plan registra una proforma de USD 979,9 millones en 2025 para las 31 universidades públicas, y recomienda el monitoreo temprano de alertas en los primeros ciclos. La Ley Orgánica de Educación Superior, además, incluye la tasa de retención en la fórmula con la que se distribuyen los recursos.',
+          'Según el Plan de Desarrollo del Sistema de Educación Superior del Consejo de Educación Superior (CES), la deserción de primer año en el país fue de 21,51 % en 2023, con una meta oficial de 17,99 %. El mismo documento registra una proforma de USD 979,9 millones para las 31 universidades públicas en 2025 y recomienda expresamente el monitoreo temprano de alertas en los primeros ciclos. La Ley Orgánica de Educación Superior, por su parte, incorpora la tasa de retención en la fórmula de distribución de recursos: la permanencia estudiantil no es solo un indicador académico, sino una variable presupuestaria.',
       },
       {
         tipo: 'p',
         texto:
-          'En la UNEMI, el presupuesto devengado de 2025 fue de USD 42,9 millones para 56 530 estudiantes de grado, lo que da una estimación propia de unos USD 759 por estudiante al año. En algunas instituciones la cifra de abandono es mucho mayor: un estudio publicado en Frontiers in Education encontró que el 44,9 % de los estudiantes de una universidad privada ecuatoriana abandonó sus estudios.',
+          'Con esas cifras, una estimación propia sitúa en torno a USD 210 millones anuales el presupuesto público asociado a los cupos que se pierden en primer año, y en cerca de USD 9,8 millones el valor de cada punto porcentual de abandono evitado. La literatura regional muestra que el fenómeno puede ser aún mayor en algunas instituciones: un estudio publicado en Frontiers in Education reportó un abandono de 44,9 % en una universidad privada ecuatoriana. Detrás de cada punto hay trayectorias interrumpidas y hogares que pierden lo invertido.',
       },
+      { tipo: 'h2', texto: 'Diseño del estudio' },
+      {
+        tipo: 'p',
+        texto:
+          'El sistema se evaluó sobre dos fuentes: UNEMI_PRUEBAS, un conjunto sintético que reproduce la estructura de la información institucional sin exponer datos personales, y OULAD, una base pública con registros reales de la Open University del Reino Unido. Para evitar la fuga de información entre pasado y futuro, los periodos más recientes se reservaron como prueba temporal, y la comparación de modelos se hizo con validación cruzada de cinco pliegues agrupada por estudiante, de modo que un mismo alumno nunca aparece a la vez en entrenamiento y validación.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'Se compararon cuatro candidatos: regresión logística, Random Forest con pesos por clase, Random Forest con sobremuestreo SMOTE y LightGBM optimizado con Optuna. LightGBM obtuvo el mayor ROC-AUC en ambas instituciones (0,828 en UNEMI_PRUEBAS y 0,804 en OULAD). Un hallazgo metodológico relevante es que el sobremuestreo no superó a la ponderación por clase. Las probabilidades se calibraron con el escalado de Platt, de manera que un 30 % de riesgo pueda leerse efectivamente como tal.',
+      },
+      { tipo: 'h2', texto: 'Resultados' },
       {
         tipo: 'lista',
         items: [
-          'Estimación propia: si alrededor de uno de cada cinco estudiantes deja la universidad en el primer año, el presupuesto público asociado a esos cupos ronda los USD 210 millones al año.',
-          'Estimación propia: cada punto porcentual de abandono que se logre evitar equivale a cerca de USD 9,8 millones anuales del presupuesto universitario público.',
-          'Detrás de cada cifra hay una persona que no termina su carrera y una familia que pierde lo invertido.',
+          'En los periodos reservados, que el modelo no vio durante el entrenamiento, el ROC-AUC fue de 0,829 en UNEMI_PRUEBAS y de 0,768 en OULAD, por encima del criterio de aceptación de 0,75.',
+          'El área bajo la curva de precisión-recall multiplicó por 7,1 y por 3,4, respectivamente, lo que se obtendría con una lista al azar.',
+          'Con el umbral de alerta media, el sistema identificó al 78,1 % de los abandonos en UNEMI_PRUEBAS y al 78,7 % en OULAD; en una validación prospectiva sobre un periodo posterior, detectó al 91,3 % de quienes efectivamente abandonaron.',
+          'La calibración redujo el puntaje de Brier de 0,134 a 0,045, lo que hace las probabilidades utilizables para planificar recursos.',
+          'En términos de gestión: revisar al 20 % de estudiantes con mayor riesgo permite alcanzar al 67,9 % de quienes abandonarán en UNEMI_PRUEBAS y al 55,4 % en OULAD.',
         ],
-      },
-      { tipo: 'h2', texto: 'Cuatro modelos comparados, uno elegido con evidencia' },
-      {
-        tipo: 'p',
-        texto:
-          'VicMar entrena y compara cuatro modelos: regresión logística, Random Forest con pesos de clase, Random Forest con SMOTE y LightGBM optimizado con Optuna, que fue el elegido. Alcanzó un ROC-AUC de 0,828 en el conjunto UNEMI_PRUEBAS, construido con datos sintéticos, y de 0,804 en OULAD, una base pública con datos reales de la Open University del Reino Unido. En una validación prospectiva sobre un periodo posterior detectó al 91,3 % de los estudiantes que efectivamente abandonaron.',
       },
       {
         tipo: 'imagen',
         src: '/noticias/vicmar-ficha-riesgo.webp',
         alt: 'Ficha de un estudiante en VicMar con probabilidad de riesgo de 75,1 % y los factores que explican la alerta. Datos sintéticos.',
         credito: 'Captura de VicMar con datos sintéticos',
-        pie: 'Cada alerta viene con sus razones: el sistema muestra qué factores pesan más en el riesgo de cada estudiante (SHAP).',
+        pie: 'Cada alerta se acompaña de los factores que más pesan en el riesgo del estudiante (SHAP).',
         ancho: 1600,
         alto: 1000,
       },
-      { tipo: 'h2', texto: 'La innovación: preguntar en español, sin cuadernos de código' },
+      { tipo: 'h2', texto: 'De la predicción a la gobernanza de datos' },
       {
         tipo: 'p',
         texto:
-          'La mayoría de los modelos predictivos se quedan en cuadernos de Jupyter o de Google Colab que solo puede abrir un especialista. VicMar da un paso más: un director de carrera o el equipo de bienestar estudiantil escribe una pregunta en español, como «¿qué carreras tienen más estudiantes en riesgo?», y recibe la respuesta con su gráfico desde el celular o la computadora.',
+          'La contribución que distingue a VicMar de buena parte de la literatura no es solo predictiva, sino institucional. La mayoría de los modelos de abandono publicados permanece en cuadernos de Jupyter o Google Colab, accesibles únicamente a especialistas. VicMar los traslada a la operación: una autoridad o el equipo de bienestar estudiantil formula su pregunta en español y obtiene la respuesta, con su gráfico, desde el celular o la computadora. En las pruebas, la consulta conversacional respondió las 52 preguntas del conjunto de evaluación, con una mediana de 77 milisegundos, y bloqueó las 8 preguntas maliciosas diseñadas para intentar modificar datos.',
       },
       {
         tipo: 'lista',
         items: [
-          'La consulta conversacional respondió correctamente las 52 preguntas de prueba, con una mediana de 77 milisegundos.',
-          'Las 8 preguntas maliciosas de prueba fueron bloqueadas: el sistema solo lee datos y nunca los modifica.',
-          '27 servicios REST con FastAPI, explicaciones con SHAP, vigilancia de la deriva de los datos (PSI), MLflow y tableros en Metabase.',
-          'La decisión final siempre es de una persona: el sistema alerta y explica, no sanciona.',
+          'Explicabilidad: cada alerta se descompone en sus factores con valores SHAP, lo que permite auditar por qué el sistema señala a un estudiante.',
+          'Trazabilidad: cada entrenamiento queda registrado en MLflow con 27 parámetros y 33 métricas; ante cualquier alerta puede reconstruirse con qué datos y con qué configuración se produjo.',
+          'Vigilancia: el índice de estabilidad poblacional (PSI) detecta cuándo los datos cambian lo suficiente como para exigir un reentrenamiento.',
+          'Mínimo privilegio y protección de datos: la cédula se muestra enmascarada, cada operación usa una cuenta con un único permiso y la consulta en lenguaje natural solo puede leer.',
+          'Supervisión humana: el sistema alerta y explica; la decisión de intervenir corresponde siempre a una persona.',
         ],
       },
       {
@@ -255,10 +264,27 @@ export const NOTICIAS: Noticia[] = [
         texto: 'Un modelo que solo entiende un especialista no cambia nada; uno que puede consultar cualquier director a tiempo sí.',
         autor: 'Marlon Pérez y Víctor Lluilema, autores de VicMar',
       },
+      { tipo: 'h2', texto: 'Limitaciones' },
       {
         tipo: 'p',
         texto:
-          'El código es abierto y está publicado en GitHub. Ethos IA trabaja para llevar esta experiencia a instituciones de educación superior que quieran actuar antes de que sus estudiantes se vayan.',
+          'Los resultados en el contexto ecuatoriano provienen de un conjunto sintético, y los datos reales corresponden a una institución británica de educación a distancia. El desempeño con registros institucionales reales del Ecuador debe verificarse en una implementación piloto, con los controles de la Ley Orgánica de Protección de Datos Personales. Esa verificación no es un obstáculo técnico: es precisamente el paso que requiere una decisión institucional.',
+      },
+      { tipo: 'h2', texto: 'Implicaciones para la política pública' },
+      {
+        tipo: 'p',
+        texto:
+          'El caso plantea una cuestión que excede el ámbito de un trabajo de titulación. El Estado se fijó una meta de reducción de la deserción, recomienda en su propio plan el monitoreo temprano de alertas y vincula la retención con la asignación de recursos. Las universidades ya disponen de los datos necesarios. Y existe ahora, construida en una universidad pública y evaluada con rigor, una herramienta que convierte esos datos en alertas explicables y auditables. Cuando la viabilidad técnica está demostrada, la ausencia de adopción deja de ser una limitación tecnológica y pasa a ser una decisión de gobernanza.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'Corresponde, por tanto, preguntarse si no es responsabilidad del CES, de la SENESCYT y de los rectores de las instituciones de educación superior acoger este tipo de sistemas, someterlos a pilotos con datos reales y, de confirmarse su desempeño, incorporarlos a la gestión de la permanencia estudiantil. Cada periodo académico sin alertas tempranas es un periodo en el que la deserción vuelve a medirse cuando ya no hay nada que hacer.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'El código de VicMar es abierto y está publicado en GitHub. Ethos IA pone esta experiencia a disposición de las instituciones de educación superior que decidan actuar antes de que sus estudiantes se vayan.',
       },
     ],
     fuentes: [
