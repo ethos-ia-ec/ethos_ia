@@ -6,6 +6,13 @@ import Link from 'next/link';
 import type { GetStaticPaths, GetStaticProps } from 'next';
 import { fechaLarga, type Noticia } from '../../lib/noticias';
 import { noticiaPublicada, noticiasPublicadas } from '../../lib/noticiasDb';
+
+const RED_NOMBRE = { github: 'GitHub', linkedin: 'LinkedIn', facebook: 'Facebook' } as const;
+const RED_ICONO = {
+  github: 'M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z',
+  linkedin: 'M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45Z',
+  facebook: 'M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.61 23.1 24 18.1 24 12.07Z',
+} as const;
 import VideoLiviano from '../../components/noticias/VideoLiviano';
 
 // ISR: las notas se generan al pedirse y se renuevan solas; al publicar, /api/prensa/revalidar las refresca al instante.
@@ -70,6 +77,19 @@ export default function NotaNoticia({ n }: { n: Noticia }) {
           <p><b>Publicado</b><time dateTime={n.fecha}>{fechaLarga(n.fecha)}</time></p>
           <p><b>Sección</b>{n.categoria}</p>
           {n.fuentes.length > 0 && <p><b>Fuentes</b><a href="#fuentes">{n.fuentes.length} referencias verificables</a></p>}
+          {n.autorRedes && (
+            <div className="fi-autor">
+              <b>Sigue al autor</b>
+              {n.autorRedes.perfil ? <Link href={n.autorRedes.perfil} className="fa-nom">{n.autorRedes.nombre}</Link> : <span className="fa-nom">{n.autorRedes.nombre}</span>}
+              <div className="fa-iconos">
+                {n.autorRedes.redes.map((r) => (
+                  <a key={r.red} href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${n.autorRedes!.nombre} en ${RED_NOMBRE[r.red]}`} title={RED_NOMBRE[r.red]}>
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d={RED_ICONO[r.red]} /></svg>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="fi-compartir">
             <b>Compartir</b>
             <a href={`https://wa.me/?text=${encodeURIComponent(`${n.titulo} ${SITE_URL}${ruta}`)}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -147,6 +167,11 @@ export default function NotaNoticia({ n }: { n: Noticia }) {
         .ficha a { color: #0a0f1a; text-decoration: underline; text-decoration-color: #e8b23a; text-underline-offset: 3px; }
         .fi-compartir { border-top: 1px solid rgba(10,15,26,0.12); padding-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
         .fi-compartir b { flex-basis: 100%; }
+        .fi-autor { border-top: 1px solid rgba(10,15,26,0.12); padding: 14px 0; }
+        .fi-autor :global(.fa-nom) { display: block; font-family: Georgia, serif; font-size: 1.15em; color: #0a0f1a; margin-bottom: 10px; text-decoration: none; }
+        .fa-iconos { display: flex; gap: 10px; }
+        .fa-iconos a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #0a0f1a; color: #eef3f6; text-decoration: none; transition: background .2s, color .2s, transform .2s; }
+        .fa-iconos a:hover, .fa-iconos a:focus-visible { background: #e8b23a; color: #0a0f1a; transform: translateY(-2px); }
         .revista { display: grid; grid-template-columns: minmax(0, 1fr) min(100%, 68ch) minmax(0, 1fr); font-size: clamp(17px, 0.95vw, 30px); }
         .revista > :global(*) { grid-column: 2; }
         .revista > .foto, .revista > blockquote, .revista > .ancho { grid-column: 1 / -1; }
@@ -166,7 +191,7 @@ export default function NotaNoticia({ n }: { n: Noticia }) {
         .fuentes h2::before { display: none; }
         .fuentes li { font-size: 0.9em; }
         .fuentes a { color: #186a63; font-weight: 600; }
-        @media (max-width: 1100px) { .cuerpo { grid-template-columns: 1fr; } .ficha { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0 20px; } .fi-tit, .fi-compartir { grid-column: 1 / -1; } }
+        @media (max-width: 1100px) { .cuerpo { grid-template-columns: 1fr; } .ficha { position: static; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0 20px; } .fi-tit, .fi-compartir, .fi-autor { grid-column: 1 / -1; } }
         figure { margin: 0; }
         figure :global(img) { width: 100%; height: auto; display: block; }
         .foot { background: var(--c-azul-profundo); color: var(--c-apagado); padding: 28px 48px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; }

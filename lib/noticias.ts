@@ -20,6 +20,8 @@ export type Noticia = {
   resumen: string;
   imagen: { src: string; alt: string; credito?: string; ancho: number; alto: number };
   imagenSocial?: string;
+  /** Redes del autor principal, se muestran como iconos en la ficha del reportaje. */
+  autorRedes?: { nombre: string; perfil?: string; redes: { red: 'github' | 'linkedin' | 'facebook'; url: string }[] };
   // Reportaje principal: se presenta como portada de revista en /noticias y en la nota.
   destacada?: { sello: string; cifras: { valor: string; texto: string }[] };
   cuerpo: Bloque[];
@@ -178,6 +180,15 @@ export const NOTICIAS: Noticia[] = [
       alto: 1350,
     },
     imagenSocial: '/noticias/vicmar-og-v2.jpg',
+    autorRedes: {
+      nombre: 'Marlon Pérez',
+      perfil: '/equipo/marlon-perez',
+      redes: [
+        { red: 'linkedin', url: 'https://www.linkedin.com/in/marlon-p%C3%A9rez-06ab32303/' },
+        { red: 'github', url: 'https://github.com/IngMarlonPerez' },
+        { red: 'facebook', url: 'https://www.facebook.com/IngMarlonPerez2026/' },
+      ],
+    },
     destacada: {
       sello: 'Reportaje principal',
       cifras: [
