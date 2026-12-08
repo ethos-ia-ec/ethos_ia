@@ -263,6 +263,21 @@ export const NOTICIAS: Noticia[] = [
         ancho: 1600,
         alto: 1000,
       },
+      { tipo: 'h2', texto: 'La arquitectura del sistema' },
+      {
+        tipo: 'p',
+        texto:
+          'VicMar está organizado como una arquitectura cliente-servidor desacoplada, un diseño en el que la interfaz que ve el usuario y la lógica que procesa los datos funcionan como piezas independientes que se comunican a través de un contrato bien definido. En el dispositivo del usuario se ejecuta una aplicación web de una sola página, construida con React y TypeScript, que nunca accede directamente a la base de datos. Toda solicitud viaja cifrada hacia una interfaz de programación de aplicaciones (API REST) desarrollada con FastAPI, que expone 27 operaciones y verifica en cada una la identidad y los permisos del usuario. Detrás de esa interfaz, el servidor se organiza en capas especializadas: los servicios transversales de seguridad, auditoría y privacidad; el módulo de analítica predictiva, que entrena, calibra y explica el modelo; el módulo de consulta en lenguaje natural, que traduce las preguntas en español a consultas verificadas; y los procesos por lotes, que cargan los datos y recalculan los riesgos. La información reside en un almacén académico en SQL Server 2022, organizado en esquema estrella, un modelo de datos que separa los hechos medibles, como matrículas, calificaciones o intervenciones, de las dimensiones que los describen, como el estudiante, la carrera o el periodo. El diagrama siguiente, elaborado con la notación estándar UML (Unified Modeling Language, lenguaje unificado de modelado), representa esa estructura completa.',
+      },
+      {
+        tipo: 'imagen',
+        src: '/noticias/vicmar-arquitectura-uml.webp',
+        alt: 'Diagrama UML de componentes y despliegue de VicMar: navegador web con el frontend en React; servidor FastAPI con las capas api, core, ml, nl2sql y procesos por lotes; proveedores de IA y MLflow como servicios externos; SQL Server 2022 con almacén en esquema estrella y cuentas de mínimo privilegio; fuentes de datos UNEMI_PRUEBAS y OULAD.',
+        credito: 'Diagrama elaborado por Ethos IA a partir de la documentación de arquitectura de VicMar',
+        pie: 'Arquitectura de VicMar en notación UML: nodos de despliegue, componentes por capa, interfaz REST y dependencias.',
+        ancho: 3200,
+        alto: 2360,
+      },
       { tipo: 'h2', texto: 'De la predicción a la gobernanza de datos' },
       {
         tipo: 'p',
