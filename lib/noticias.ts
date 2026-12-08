@@ -212,34 +212,44 @@ export const NOTICIAS: Noticia[] = [
         texto:
           'Con esas cifras, una estimación propia sitúa en torno a USD 210 millones anuales el presupuesto público asociado a los cupos que se pierden en primer año, y en cerca de USD 9,8 millones el valor de cada punto porcentual de abandono evitado. La literatura regional muestra que el fenómeno puede ser aún mayor en algunas instituciones: un estudio publicado en Frontiers in Education reportó un abandono de 44,9 % en una universidad privada ecuatoriana. Detrás de cada punto hay trayectorias interrumpidas y hogares que pierden lo invertido.',
       },
-      { tipo: 'h2', texto: 'Diseño del estudio' },
+      { tipo: 'h2', texto: 'Cómo se construyó y se puso a prueba' },
       {
         tipo: 'p',
         texto:
-          'El sistema se evaluó sobre dos fuentes: UNEMI_PRUEBAS, un conjunto sintético que reproduce la estructura de la información institucional sin exponer datos personales, y OULAD, una base pública con registros reales de la Open University del Reino Unido. Para evitar la fuga de información entre pasado y futuro, los periodos más recientes se reservaron como prueba temporal, y la comparación de modelos se hizo con validación cruzada de cinco pliegues agrupada por estudiante, de modo que un mismo alumno nunca aparece a la vez en entrenamiento y validación.',
+          'Para medir si un sistema así funciona no basta con que acierte sobre los mismos datos con los que aprendió. Los autores lo sometieron a dos escenarios distintos. El primero, UNEMI_PRUEBAS, es un conjunto de datos sintéticos: registros generados por computadora que reproducen la estructura de la información de una universidad ecuatoriana, con sus carreras, periodos y calificaciones, pero sin pertenecer a ningún estudiante real, lo que permite trabajar sin exponer datos personales. El segundo es OULAD (Open University Learning Analytics Dataset), una base pública con registros reales y anonimizados de miles de estudiantes de la Open University del Reino Unido, que la comunidad científica utiliza como referencia internacional para este tipo de investigaciones.',
       },
       {
         tipo: 'p',
         texto:
-          'Se compararon cuatro candidatos: regresión logística, Random Forest con pesos por clase, Random Forest con sobremuestreo SMOTE y LightGBM optimizado con Optuna. LightGBM obtuvo el mayor ROC-AUC en ambas instituciones (0,828 en UNEMI_PRUEBAS y 0,804 en OULAD). Un hallazgo metodológico relevante es que el sobremuestreo no superó a la ponderación por clase. Las probabilidades se calibraron con el escalado de Platt, de manera que un 30 % de riesgo pueda leerse efectivamente como tal.',
+          'El diseño reproduce lo que ocurriría en la vida real. Los periodos académicos más recientes se apartaron desde el inicio y el sistema nunca los vio mientras aprendía: funcionaron como un examen final sobre el futuro. Con los periodos anteriores se aplicó una validación cruzada, una técnica que divide los datos en cinco partes, entrena con cuatro y evalúa con la quinta, rotando hasta usarlas todas. La división se hizo por estudiante, de modo que una misma persona nunca estuviera a la vez del lado del aprendizaje y del lado de la evaluación, un error frecuente que infla artificialmente los resultados.',
       },
-      { tipo: 'h2', texto: 'Resultados' },
       {
-        tipo: 'lista',
-        items: [
-          'En los periodos reservados, que el modelo no vio durante el entrenamiento, el ROC-AUC fue de 0,829 en UNEMI_PRUEBAS y de 0,768 en OULAD, por encima del criterio de aceptación de 0,75.',
-          'El área bajo la curva de precisión-recall multiplicó por 7,1 y por 3,4, respectivamente, lo que se obtendría con una lista al azar.',
-          'Con el umbral de alerta media, el sistema identificó al 78,1 % de los abandonos en UNEMI_PRUEBAS y al 78,7 % en OULAD; en una validación prospectiva sobre un periodo posterior, detectó al 91,3 % de quienes efectivamente abandonaron.',
-          'La calibración redujo el puntaje de Brier de 0,134 a 0,045, lo que hace las probabilidades utilizables para planificar recursos.',
-          'En términos de gestión: revisar al 20 % de estudiantes con mayor riesgo permite alcanzar al 67,9 % de quienes abandonarán en UNEMI_PRUEBAS y al 55,4 % en OULAD.',
-        ],
+        tipo: 'p',
+        texto:
+          'Sobre esa base se compararon cuatro métodos de aprendizaje automático, es decir, técnicas con las que una computadora aprende patrones a partir de casos anteriores: la regresión logística, un modelo estadístico clásico; Random Forest, que combina cientos de árboles de decisión, en una versión que da más peso a los casos de abandono y otra que crea casos artificiales para equilibrar los datos (técnica conocida como SMOTE); y LightGBM, un algoritmo que construye árboles de decisión de forma sucesiva, cada uno corrigiendo los errores del anterior, cuyos ajustes se optimizaron con la herramienta Optuna. LightGBM resultó el más preciso en ambas instituciones. Un hallazgo de interés metodológico es que crear casos artificiales no mejoró los resultados frente a simplemente dar más peso a los casos de abandono.',
+      },
+      { tipo: 'h2', texto: 'Qué tan bien anticipa el abandono' },
+      {
+        tipo: 'p',
+        texto:
+          'La medida más usada para evaluar estos sistemas es el ROC-AUC (área bajo la curva ROC, por sus siglas en inglés, Receiver Operating Characteristic). Se lee de forma intuitiva: si se toma al azar a un estudiante que abandonó y a otro que continuó, indica con qué probabilidad el sistema asigna más riesgo al primero. Un valor de 0,5 equivale a lanzar una moneda y 1,0 sería la perfección. En los periodos reservados, los que el sistema nunca vio, VicMar obtuvo 0,829 en los datos de UNEMI_PRUEBAS y 0,768 en los datos reales de la Open University, por encima del criterio de 0,75 fijado de antemano como umbral de aceptación.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'Como quienes abandonan son minoría, se usó también el PR-AUC (área bajo la curva de precisión y sensibilidad), una medida más exigente que evalúa si las alertas apuntan realmente a quienes están en riesgo. Aquí el sistema fue 7,1 veces mejor que una lista elaborada al azar en UNEMI_PRUEBAS y 3,4 veces mejor en la Open University. En términos prácticos, con el umbral de alerta media identificó al 78,1 % y al 78,7 % de los estudiantes que efectivamente abandonaron, y en una validación prospectiva, aplicada sobre un periodo posterior como si el sistema ya estuviera en uso, detectó al 91,3 % de ellos.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'Para una autoridad no basta con saber quién está en riesgo: necesita saber cuánto. Por eso las probabilidades se calibraron con el método de Platt, un ajuste estadístico que hace que un 30 % de riesgo signifique, en efecto, que alrededor de tres de cada diez estudiantes en esa situación abandonarán. La calidad de esa calibración se mide con el puntaje de Brier, que calcula la distancia promedio entre la probabilidad anunciada y lo que finalmente ocurrió: cuanto más cerca de cero, más confiable es el pronóstico. Tras la calibración, el puntaje bajó de 0,134 a 0,045. Traducido a gestión, el resultado es concreto: si una universidad concentra sus tutorías en el 20 % de estudiantes con mayor riesgo, llega al 67,9 % de quienes iban a abandonar en UNEMI_PRUEBAS y al 55,4 % en la Open University.',
       },
       {
         tipo: 'imagen',
         src: '/noticias/vicmar-ficha-riesgo.webp',
         alt: 'Ficha de un estudiante en VicMar con probabilidad de riesgo de 75,1 % y los factores que explican la alerta. Datos sintéticos.',
         credito: 'Captura de VicMar con datos sintéticos',
-        pie: 'Cada alerta se acompaña de los factores que más pesan en el riesgo del estudiante (SHAP).',
+        pie: 'Cada alerta se acompaña de los factores que más pesan en el riesgo del estudiante, calculados con el método SHAP.',
         ancho: 1600,
         alto: 1000,
       },
@@ -247,17 +257,12 @@ export const NOTICIAS: Noticia[] = [
       {
         tipo: 'p',
         texto:
-          'La contribución que distingue a VicMar de buena parte de la literatura no es solo predictiva, sino institucional. La mayoría de los modelos de abandono publicados permanece en cuadernos de Jupyter o Google Colab, accesibles únicamente a especialistas. VicMar los traslada a la operación: una autoridad o el equipo de bienestar estudiantil formula su pregunta en español y obtiene la respuesta, con su gráfico, desde el celular o la computadora. En las pruebas, la consulta conversacional respondió las 52 preguntas del conjunto de evaluación, con una mediana de 77 milisegundos, y bloqueó las 8 preguntas maliciosas diseñadas para intentar modificar datos.',
+          'Lo que distingue a VicMar de buena parte de la literatura no es solo su capacidad de predecir, sino que está pensado para funcionar dentro de una institución. La mayoría de los modelos de abandono publicados se quedan en cuadernos de programación, como Jupyter o Google Colab, que solo puede abrir un especialista. VicMar lleva el modelo a la gestión diaria mediante una consulta en lenguaje natural: un decano o el equipo de bienestar estudiantil escribe su pregunta en español, como lo haría con un colega, y recibe la respuesta con su gráfico desde el celular o la computadora. En las pruebas respondió las 52 preguntas del conjunto de evaluación, con un tiempo típico de 77 milésimas de segundo, y bloqueó las 8 preguntas maliciosas diseñadas para intentar alterar la información.',
       },
       {
-        tipo: 'lista',
-        items: [
-          'Explicabilidad: cada alerta se descompone en sus factores con valores SHAP, lo que permite auditar por qué el sistema señala a un estudiante.',
-          'Trazabilidad: cada entrenamiento queda registrado en MLflow con 27 parámetros y 33 métricas; ante cualquier alerta puede reconstruirse con qué datos y con qué configuración se produjo.',
-          'Vigilancia: el índice de estabilidad poblacional (PSI) detecta cuándo los datos cambian lo suficiente como para exigir un reentrenamiento.',
-          'Mínimo privilegio y protección de datos: la cédula se muestra enmascarada, cada operación usa una cuenta con un único permiso y la consulta en lenguaje natural solo puede leer.',
-          'Supervisión humana: el sistema alerta y explica; la decisión de intervenir corresponde siempre a una persona.',
-        ],
+        tipo: 'p',
+        texto:
+          'El sistema incorpora además los controles que exige la gobernanza de tecnologías de la información en el sector público. Cada alerta se explica con SHAP (SHapley Additive exPlanations), un método que reparte el riesgo calculado entre los factores que lo provocan, por ejemplo la asistencia o las calificaciones, de modo que cualquiera pueda auditar por qué se señaló a un estudiante. Cada entrenamiento queda registrado en MLflow, una plataforma de trazabilidad que guarda 27 parámetros y 33 métricas por versión, para reconstruir con qué datos y configuración se produjo cualquier alerta. El índice de estabilidad poblacional (PSI, Population Stability Index) vigila si el perfil de los estudiantes cambia lo suficiente como para exigir que el modelo vuelva a aprender. En protección de datos, la cédula aparece enmascarada, cada función del sistema opera con el mínimo permiso necesario y la consulta en lenguaje natural solo puede leer, nunca modificar. Y la decisión de intervenir corresponde siempre a una persona: el sistema alerta y explica, no sanciona.',
       },
       {
         tipo: 'cita',
