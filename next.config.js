@@ -56,6 +56,12 @@ const nextConfig = {
           { key: 'Content-Security-Policy-Report-Only', value: CSP },
         ],
       },
+      {
+        // Videos y fotos de las noticias: el navegador los guarda 30 días y no los vuelve a descargar.
+        // shortcut: si se reemplaza un archivo con el mismo nombre, algunos lectores verán el viejo hasta 30 días; cambiar el nombre al reemplazarlo.
+        source: '/noticias/:archivo(.*\\.(?:mp4|webp|jpg|png))',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }],
+      },
     ];
   },
 };
