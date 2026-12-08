@@ -172,10 +172,10 @@ export const NOTICIAS: Noticia[] = [
     resumen:
       'Un sistema de alerta temprana desarrollado por Marlon Pérez y Víctor Lluilema en la UNEMI, aprobado con calificación sobresaliente, identifica con antelación a los estudiantes en riesgo de abandono y explica cada alerta. Su existencia desplaza la pregunta del terreno técnico al de la gobernanza pública: quién lo adopta, con qué datos y bajo qué reglas.',
     imagen: {
-      src: '/noticias/vicmar-portada-revista.webp',
-      alt: 'Portada estilo revista de Ethos Noticias con Marlon Pérez: «La IA que anticipa el abandono universitario», VicMar, de Marlon Pérez y Víctor Lluilema.',
-      ancho: 1200,
-      alto: 1500,
+      src: '/noticias/vicmar-portada-revista-v2.webp',
+      alt: 'Portada estilo revista ETHOS, edición diciembre 2026, con Marlon Pérez: «La IA que anticipa el abandono universitario», VicMar, de Marlon Pérez y Víctor Lluilema, tesis sobresaliente con felicitaciones del tribunal.',
+      ancho: 1080,
+      alto: 1350,
     },
     imagenSocial: '/noticias/vicmar-og-v2.jpg',
     destacada: {
