@@ -7,6 +7,7 @@ export type Bloque =
   | { tipo: 'lista'; items: string[] }
   | { tipo: 'cita'; texto: string; autor: string }
   | { tipo: 'imagen'; src: string; alt: string; credito?: string; pie?: string; ancho: number; alto: number }
+  | { tipo: 'animacion'; src: string; poster: string; alt: string; credito?: string; pie?: string; ancho: number; alto: number }
   | { tipo: 'video'; proveedor: 'youtube' | 'vimeo' | 'archivo'; id: string; titulo: string; poster?: string };
 
 export type Noticia = {
@@ -238,6 +239,16 @@ export const NOTICIAS: Noticia[] = [
         texto:
           'El cuarto método, y el que finalmente resultó elegido, fue LightGBM (Light Gradient Boosting Machine), un algoritmo desarrollado por Microsoft que pertenece a la familia del potenciamiento por gradiente. A diferencia del bosque aleatorio, que construye sus árboles de manera independiente, LightGBM los construye en secuencia: cada nuevo árbol se concentra en corregir los errores que cometieron los anteriores, de modo que el conjunto mejora paso a paso. Sus parámetros de configuración, como la profundidad de los árboles o la velocidad de aprendizaje, se ajustaron con Optuna, una herramienta de optimización que explora de forma automática y eficiente miles de combinaciones posibles. LightGBM obtuvo el mejor desempeño en ambas instituciones. La comparación arrojó, además, un hallazgo de interés metodológico: generar casos artificiales con SMOTE no mejoró los resultados frente a la alternativa más sencilla de asignar mayor peso a los casos de abandono.',
       },
+      {
+        tipo: 'animacion',
+        src: '/noticias/vicmar-anim-arboles.mp4',
+        poster: '/noticias/vicmar-anim-arboles.webp',
+        alt: 'Animación: cinco árboles de decisión suman correcciones sucesivas al riesgo de un estudiante sintético hasta 72 %, que la calibración de Platt ajusta a 75,1 %, con sus factores SHAP.',
+        credito: 'Ethos IA a partir del código fuente de VicMar, con datos sintéticos',
+        pie: 'Así aprende LightGBM: cada árbol corrige el error de los anteriores y la suma da el riesgo, que luego se calibra y se explica.',
+        ancho: 1600,
+        alto: 900,
+      },
       { tipo: 'h2', texto: 'Qué tan bien anticipa el abandono' },
       {
         tipo: 'p',
@@ -267,22 +278,93 @@ export const NOTICIAS: Noticia[] = [
       {
         tipo: 'p',
         texto:
-          'VicMar está organizado como una arquitectura cliente-servidor desacoplada, un diseño en el que la interfaz que ve el usuario y la lógica que procesa los datos funcionan como piezas independientes que se comunican a través de un contrato bien definido. En el dispositivo del usuario se ejecuta una aplicación web de una sola página, construida con React y TypeScript, que nunca accede directamente a la base de datos. Toda solicitud viaja cifrada hacia una interfaz de programación de aplicaciones (API REST) desarrollada con FastAPI, que expone 27 operaciones y verifica en cada una la identidad y los permisos del usuario. Detrás de esa interfaz, el servidor se organiza en capas especializadas: los servicios transversales de seguridad, auditoría y privacidad; el módulo de analítica predictiva, que entrena, calibra y explica el modelo; el módulo de consulta en lenguaje natural, que traduce las preguntas en español a consultas verificadas; y los procesos por lotes, que cargan los datos y recalculan los riesgos. La información reside en un almacén académico en SQL Server 2022, organizado en esquema estrella, un modelo de datos que separa los hechos medibles, como matrículas, calificaciones o intervenciones, de las dimensiones que los describen, como el estudiante, la carrera o el periodo. El diagrama siguiente, elaborado con la notación estándar UML (Unified Modeling Language, lenguaje unificado de modelado), representa esa estructura completa.',
+          'VicMar está organizado como una arquitectura cliente-servidor desacoplada, un diseño en el que la interfaz que ve el usuario y la lógica que procesa los datos funcionan como piezas independientes que se comunican a través de un contrato bien definido. Para describirla con precisión se emplea UML (Unified Modeling Language, lenguaje unificado de modelado), el estándar internacional con el que la ingeniería de software documenta los sistemas. Cada uno de los cuatro diagramas siguientes responde a una pregunta distinta: dónde se ejecuta cada pieza, cómo se relacionan entre sí, qué ocurre cuando alguien hace una consulta y cómo se organizan los datos. Antes de entrar en cada uno, la vista de conjunto reúne todo el sistema en una sola lámina.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'Esa vista general se lee de arriba abajo. Los usuarios, según su rol (autoridades, bienestar estudiantil y administración de tecnologías de la información), acceden desde el navegador a una aplicación web que nunca toca directamente la base de datos. Toda petición pasa por un servidor de aplicaciones que expone 27 operaciones y verifica la identidad de quien consulta mediante un token JWT (JSON Web Token, una credencial firmada digitalmente). Dentro de ese servidor conviven tres componentes: uno transversal de configuración, seguridad, auditoría y privacidad; otro de analítica predictiva, donde residen el modelo LightGBM, su calibración y sus explicaciones; y un tercero de consulta conversacional, que traduce preguntas en español a consultas de base de datos en seis pasos controlados. Los datos viven en un almacén académico en SQL Server con esquema en estrella, al que el servidor se conecta de forma cifrada. Los cinco números en círculo señalan dónde se aplica cada control de gobernanza: mínimo privilegio, aislamiento por institución, auditoría, explicabilidad y supervisión humana.',
       },
       {
         tipo: 'imagen',
-        src: '/noticias/vicmar-arquitectura-uml.webp',
-        alt: 'Diagrama UML de componentes y despliegue de VicMar: navegador web con el frontend en React; servidor FastAPI con las capas api, core, ml, nl2sql y procesos por lotes; proveedores de IA y MLflow como servicios externos; SQL Server 2022 con almacén en esquema estrella y cuentas de mínimo privilegio; fuentes de datos UNEMI_PRUEBAS y OULAD.',
-        credito: 'Diagrama elaborado por Ethos IA a partir de la documentación de arquitectura de VicMar',
-        pie: 'Arquitectura de VicMar en notación UML: nodos de despliegue, componentes por capa, interfaz REST y dependencias.',
+        src: '/noticias/vicmar-uml-arquitectura.webp',
+        alt: 'Diagrama UML de despliegue y componentes con la arquitectura completa de VicMar: usuarios por rol, navegador, servidor de aplicaciones con sus tres componentes, proveedores de IA, base de datos SQL Server, Metabase en Docker, procesos por lotes, fuentes de datos y controles de gobernanza.',
+        credito: 'Diagrama UML elaborado por Ethos IA a partir del código fuente de VicMar',
+        pie: 'Vista de conjunto de VicMar: cada caja es un nodo o componente y cada flecha indica el protocolo con el que se comunican.',
+        ancho: 3200,
+        alto: 3120,
+      },
+      {
+        tipo: 'p',
+        texto:
+          'El diagrama de despliegue muestra la infraestructura física y lógica. En el equipo del usuario, sea un teléfono o una computadora, se ejecuta una aplicación web construida con React y TypeScript que nunca accede directamente a la base de datos. Toda solicitud viaja cifrada mediante HTTPS hacia el servidor de aplicaciones, donde una interfaz de programación (API REST) desarrollada con FastAPI expone 27 operaciones y verifica en cada una la identidad del usuario con un token JWT (JSON Web Token). Ese servidor se comunica con SQL Server 2022 por un canal ODBC cifrado, consulta a los proveedores de inteligencia artificial solo para proponer consultas, y comparte los datos con Metabase, una herramienta de tableros que se ejecuta en un contenedor Docker.',
+      },
+      {
+        tipo: 'imagen',
+        src: '/noticias/vicmar-uml-despliegue.webp',
+        alt: 'Diagrama UML de despliegue de VicMar: equipo del usuario con la aplicación web, servidor de aplicaciones con la API FastAPI, el modelo predictivo, MLflow y los procesos por lotes, servidor de base de datos SQL Server 2022, proveedores de IA en la nube y Metabase en Docker, con los protocolos de comunicación.',
+        credito: 'Diagrama UML elaborado por Ethos IA a partir del código fuente de VicMar',
+        pie: 'Diagrama de despliegue: nodos, entornos de ejecución, artefactos y protocolos de comunicación.',
+        ancho: 3200,
+        alto: 2120,
+      },
+      {
+        tipo: 'p',
+        texto:
+          'El diagrama de componentes descompone el servidor en sus capas. La capa de servicio recibe las solicitudes y delega en cuatro componentes especializados: los servicios transversales de seguridad, auditoría y privacidad; la analítica predictiva, que entrena, calibra y explica el modelo; la consulta en lenguaje natural, que convierte preguntas en español en consultas verificadas; y los procesos por lotes, que cargan los datos y recalculan los riesgos. Las conexiones entre ellos se representan como interfaces: un círculo indica el servicio que un componente ofrece y un semicírculo, el que necesita. Esta separación permite sustituir o auditar cada pieza sin alterar las demás.',
+      },
+      {
+        tipo: 'imagen',
+        src: '/noticias/vicmar-uml-componentes.webp',
+        alt: 'Diagrama UML de componentes de VicMar: subsistema Frontend conectado por la interfaz API REST al subsistema Backend, con los componentes api, core, ml, nl2sql y etl, y sus interfaces con SQL Server y los proveedores de IA.',
+        credito: 'Diagrama UML elaborado por Ethos IA a partir del código fuente de VicMar',
+        pie: 'Diagrama de componentes: interfaces provistas (círculo) y requeridas (semicírculo) entre las capas del sistema.',
+        ancho: 3200,
+        alto: 2000,
+      },
+      {
+        tipo: 'p',
+        texto:
+          'El diagrama de secuencia sigue, paso a paso, el recorrido de una pregunta. Primero, un filtro de seguridad descarta cualquier intento de modificar datos o de consultar otra institución. Después, el sistema verifica si la pregunta coincide con alguna de las 40 métricas certificadas; si es así, ejecuta una consulta predefinida y la inteligencia artificial no interviene en la cifra. Solo cuando la pregunta es nueva se solicita a un proveedor de inteligencia artificial que proponga la consulta, la cual se valida antes de ejecutarse con una cuenta de solo lectura limitada a la institución del usuario. Este diseño responde a un principio de gobernanza: la inteligencia artificial sugiere, pero no decide ni accede directamente a los datos.',
+      },
+      {
+        tipo: 'imagen',
+        src: '/noticias/vicmar-uml-secuencia.webp',
+        alt: 'Diagrama UML de secuencia de la consulta conversacional de VicMar: la autoridad escribe su pregunta, el frontend la envía a la API, que la clasifica con guardarraíles, la enruta a una métrica certificada o la genera con un proveedor de IA, la valida y la ejecuta en SQL Server con una cuenta de solo lectura.',
+        credito: 'Diagrama UML elaborado por Ethos IA a partir del código fuente de VicMar',
+        pie: 'Diagrama de secuencia: recorrido de una pregunta en español, con sus alternativas y controles.',
         ancho: 3200,
         alto: 2360,
+      },
+      {
+        tipo: 'p',
+        texto:
+          'Finalmente, el diagrama de clases describe el almacén académico, organizado en esquema estrella: un modelo de datos que separa los hechos medibles, como matrículas, predicciones de riesgo o intervenciones de tutoría, de las dimensiones que los describen, como el estudiante, la carrera, la sede o el periodo. Cada tabla incluye el código de la institución a la que pertenece, de modo que, aunque varias universidades compartan la plataforma, cada una solo puede ver su propia información.',
+      },
+      {
+        tipo: 'imagen',
+        src: '/noticias/vicmar-uml-datos.webp',
+        alt: 'Diagrama UML de clases del almacén académico de VicMar en esquema estrella: tablas de hechos fact_matriculas, fact_prediccion_abandono, fact_intervencion y fact_segmento_carrera, y dimensiones de alumno, carrera, sede, periodo, modalidad, estado de matrícula y tiempo, con claves y multiplicidades.',
+        credito: 'Diagrama UML elaborado por Ethos IA a partir del código fuente de VicMar',
+        pie: 'Diagrama de clases del almacén académico: tablas de hechos, dimensiones, claves y multiplicidades.',
+        ancho: 3200,
+        alto: 2160,
       },
       { tipo: 'h2', texto: 'De la predicción a la gobernanza de datos' },
       {
         tipo: 'p',
         texto:
           'Lo que distingue a VicMar de buena parte de la literatura científica no es solo su capacidad predictiva, sino su diseño para operar dentro de una institución. La mayoría de los modelos de abandono publicados permanece en cuadernos de programación, como Jupyter o Google Colab, que solo un especialista puede ejecutar e interpretar. VicMar traslada el modelo a la gestión cotidiana mediante una consulta en lenguaje natural: un decano, un director de carrera o el equipo de bienestar estudiantil formula su pregunta en español, como lo haría con un colega, y recibe la respuesta acompañada de su gráfico desde el teléfono móvil o la computadora. En las pruebas, el sistema respondió correctamente las 52 preguntas del conjunto de evaluación, con un tiempo de respuesta típico de 77 milésimas de segundo, y bloqueó las 8 consultas maliciosas diseñadas para intentar alterar la información almacenada.',
+      },
+      {
+        tipo: 'animacion',
+        src: '/noticias/vicmar-anim-consulta.mp4',
+        poster: '/noticias/vicmar-anim-consulta.webp',
+        alt: 'Animación: una pregunta en español recorre la API y los seis pasos de la consulta conversacional, se ejecuta en SQL Server con una cuenta de solo lectura y vuelve como respuesta con su gráfica.',
+        credito: 'Ethos IA a partir del código fuente de VicMar, con datos sintéticos',
+        pie: 'Recorrido de una consulta: de la pregunta en español a una respuesta verificada, sin que la inteligencia artificial pueda modificar los datos.',
+        ancho: 1600,
+        alto: 900,
       },
       {
         tipo: 'p',
@@ -293,6 +375,16 @@ export const NOTICIAS: Noticia[] = [
         tipo: 'p',
         texto:
           'En materia de protección de datos personales, el número de cédula se presenta enmascarado, cada función del sistema opera con el mínimo permiso necesario y la consulta en lenguaje natural solo puede leer la información, nunca modificarla. El principio rector es la supervisión humana: el sistema alerta y explica, pero la decisión de intervenir, y la forma de hacerlo, corresponde siempre a una persona.',
+      },
+      {
+        tipo: 'animacion',
+        src: '/noticias/vicmar-anim-alerta.mp4',
+        poster: '/noticias/vicmar-anim-alerta.webp',
+        alt: 'Animación: los datos pasan por la carga, el almacén en estrella y el modelo hasta generar una alerta explicada; una persona de bienestar estudiantil registra y cierra la intervención.',
+        credito: 'Ethos IA a partir del código fuente de VicMar, con datos sintéticos',
+        pie: 'De los datos a la alerta, y de la alerta a una persona: la decisión de intervenir queda siempre en manos humanas.',
+        ancho: 1600,
+        alto: 900,
       },
       {
         tipo: 'cita',

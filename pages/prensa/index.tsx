@@ -233,7 +233,7 @@ export default function Prensa() {
             {nota.cuerpo.map((b, i) => (
               <div key={i} className="bloque">
                 <div className="herr">
-                  <span>{{ p: 'Párrafo', h2: 'Subtítulo', lista: 'Lista', cita: 'Cita', imagen: 'Foto', video: 'Video' }[b.tipo]}</span>
+                  <span>{{ p: 'Párrafo', h2: 'Subtítulo', lista: 'Lista', cita: 'Cita', imagen: 'Foto', video: 'Video', animacion: 'Animación' }[b.tipo]}</span>
                   <button onClick={() => mover(i, -1)} aria-label="Subir">↑</button>
                   <button onClick={() => mover(i, 1)} aria-label="Bajar">↓</button>
                   <button onClick={() => editar({ cuerpo: nota.cuerpo.filter((_, j) => j !== i) })} aria-label="Quitar">✕</button>

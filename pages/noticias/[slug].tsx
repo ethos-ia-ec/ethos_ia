@@ -90,6 +90,13 @@ export default function NotaNoticia({ n }: { n: Noticia }) {
                 {(b.pie || b.credito) && <figcaption>{b.pie}{b.credito ? ` Foto: ${b.credito}.` : ''}</figcaption>}
               </figure>
             );
+            if (b.tipo === 'animacion') return (
+              <figure key={i} className="foto">
+                {/* Video corto sin sonido en bucle: hace de GIF con una fracción del peso. */}
+                <video src={b.src} poster={b.poster} width={b.ancho} height={b.alto} autoPlay muted loop playsInline preload="metadata" aria-label={b.alt} style={{ width: '100%', height: 'auto' }} />
+                {(b.pie || b.credito) && <figcaption>{b.pie}{b.credito ? ` Animación: ${b.credito}.` : ''}</figcaption>}
+              </figure>
+            );
             if (b.tipo === 'video') return <div key={i} className="ancho"><VideoLiviano proveedor={b.proveedor} id={b.id} titulo={b.titulo} poster={b.poster} /></div>;
             if (b.tipo === 'cita') return <blockquote key={i}><p>«{b.texto}»</p><cite>{b.autor}</cite></blockquote>;
             return <p key={i}>{b.texto}</p>;
