@@ -218,6 +218,12 @@ export const NOTICIAS: Noticia[] = [
         ancho: 1600,
         alto: 1000,
       },
+      {
+        tipo: 'video',
+        proveedor: 'youtube',
+        id: 'J7-BAepBPe8',
+        titulo: 'Dos estudiantes de UNEMI crean un sistema que anticipa el abandono universitario con LightGBM',
+      },
       { tipo: 'h2', texto: 'Un problema que se mide en millones de dólares' },
       {
         tipo: 'p',
