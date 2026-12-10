@@ -184,8 +184,8 @@ export default function PerfilMarlon() {
   return (
     <div className="p" id="contenido-principal">
       <Seo
-        titulo="Marlon Pérez — Gerente General de Ethos IA y fundador de El Club de la Ingeniería"
-        descripcion="Perfil de Marlon David Pérez Almachi: Gerente General y Director Técnico de ETHOSLAB S.A.S. (Ethos IA), fundador de El Club de la Ingeniería, estudiante de Ingeniería en TI (UNEMI). Software, datos y seguridad de la información."
+        titulo="Marlon David Pérez Almachi (Marlon Pérez) — Gerente General de Ethos IA y fundador de El Club de la Ingeniería"
+        descripcion="Perfil de Marlon David Pérez Almachi (Marlon Pérez): Gerente General y Director Técnico de ETHOSLAB S.A.S. (Ethos IA), fundador de El Club de la Ingeniería, estudiante de Ingeniería en TI (UNEMI). Software, datos y seguridad de la información."
         ruta="/equipo/marlon-perez"
         tipo="profile"
         jsonld={[migas([{ nombre: 'Inicio', ruta: '/' }, { nombre: 'Equipo', ruta: '/equipo' }, { nombre: 'Marlon Pérez', ruta: '/equipo/marlon-perez' }]), personaMarlon(), clubIngenieria()]}
