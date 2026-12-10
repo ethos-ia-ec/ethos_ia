@@ -67,35 +67,17 @@ const CERT_DIR = '/equipo/certificados';
 // Cada certificado con PDF original (sin modificar) y su miniatura.
 const conPdf = (n: string) => ({ pdf: `${CERT_DIR}/${n}.pdf`, mini: `${CERT_DIR}/miniaturas/${n}.webp` });
 
-const GRUPOS_CERT: { titulo: string; items: Cert[] }[] = [
-  {
-    titulo: 'Inteligencia artificial y ciberseguridad',
-    items: [
-      { t: 'Ponente: uso ético y responsable de la IA', e: 'CEO UNEMI · taller de 20 h · marzo de 2026', ...conPdf('uso-etico-ia-ponente-ceo-unemi') },
-      { t: 'Gemini Certified Educator', e: 'Google for Education · emitido el 19 de octubre de 2025', ...conPdf('gemini-certified-educator') },
-      { t: 'Gemini Certified Student (University)', e: 'Google for Education · emitido el 19 de octubre de 2025', ...conPdf('gemini-certified-student') },
-      { t: 'Introducción a la ciberseguridad', e: 'Cisco Networking Academy · abril de 2025', ...conPdf('cisco-introduccion-ciberseguridad') },
-    ],
-  },
-  {
-    titulo: 'Investigación',
-    items: [
-      { t: 'Revisión sistemática de la literatura', e: 'Facultad de Investigación UNEMI · 20 h · noviembre–diciembre de 2025', ...conPdf('revision-sistematica-literatura-unemi') },
-      { t: 'Concurso Internacional #HilandoCiencia2025', e: 'OEI · participante', ...conPdf('hilando-ciencia-2025-oei') },
-    ],
-  },
-  {
-    titulo: 'Idiomas',
-    items: [{ t: 'Inglés B1 (MCER)', e: 'UNEMI · módulos I–V · módulo V aprobado el 20 de octubre de 2025', ...conPdf('ingles-modulo-5-unemi') }],
-  },
-  {
-    titulo: 'Otras formaciones',
-    items: [
-      { t: 'Cloud Computing con enfoque en Google Cloud', e: 'UNEMI · 60 h' },
-      { t: 'Python medio-avanzado', e: 'UNEMI · 40 h' },
-      { t: 'Calidad del e-learning en universidades públicas', e: 'Facultad de Investigación UNEMI · webinar, 2026' },
-    ],
-  },
+// Nueve certificados en una rejilla de 3 × 3: todas las tarjetas del mismo tamaño y proporción.
+const CERTS: Cert[] = [
+  { t: 'Ponente: uso ético y responsable de la IA', e: 'CEO UNEMI · taller de 20 h · marzo de 2026', ...conPdf('uso-etico-ia-ponente-ceo-unemi') },
+  { t: 'Gemini Certified Educator', e: 'Google for Education · 19 de octubre de 2025', ...conPdf('gemini-certified-educator') },
+  { t: 'Gemini Certified Student (University)', e: 'Google for Education · 19 de octubre de 2025', ...conPdf('gemini-certified-student') },
+  { t: 'Introducción a la ciberseguridad', e: 'Cisco Networking Academy · abril de 2025', ...conPdf('cisco-introduccion-ciberseguridad') },
+  { t: 'Aprende Cloud Computing desde cero', e: 'UNEMI · 60 h · 11 de noviembre de 2025', ...conPdf('cloud-computing-google-cloud-unemi') },
+  { t: 'Python (dominio medio–avanzado)', e: 'UNEMI · 40 h · 28 de noviembre al 17 de diciembre de 2025', ...conPdf('python-medio-avanzado-unemi') },
+  { t: 'Revisión sistemática de la literatura', e: 'Facultad de Investigación UNEMI · 20 h · noviembre–diciembre de 2025', ...conPdf('revision-sistematica-literatura-unemi') },
+  { t: 'Concurso Internacional #HilandoCiencia2025', e: 'OEI · participante', ...conPdf('hilando-ciencia-2025-oei') },
+  { t: 'Inglés V (General English), nivel B1', e: 'UNEMI · módulo aprobado el 20 de octubre de 2025', ...conPdf('ingles-modulo-5-unemi') },
 ];
 
 // Ponencia en CEO UNEMI. Los tiempos y los puntos provienen del resumen de la transmisión; el video es el de CEO UNEMI.
@@ -291,26 +273,25 @@ export default function PerfilMarlon() {
               Ponente del taller «Herramientas y Habilidades Digitales» de la Comunidad Estudiantil Online (CEO UNEMI), desarrollado en modalidad virtual
               los días 19 y 21 de marzo de 2026, con una duración total de 20 horas. La transmisión del día 1 está en el canal de CEO UNEMI.
             </p>
-            <div className="pon-grid">
-              <div>
-                <VideoLiviano proveedor="youtube" id={PONENCIA.id} inicio={PONENCIA.inicio} titulo="Herramientas y Habilidades Digitales (día 1) · CEO UNEMI" />
-                <a className="pon-cert" href={PONENCIA.certificado.pdf} target="_blank" rel="noopener noreferrer">
-                  <span className="cert-mini">
-                    <Image src={PONENCIA.certificado.mini} alt="Certificado de ponente de Marlon David Pérez Almachi, emitido por la Comunidad Estudiantil Online de la UNEMI" fill sizes="160px" />
-                  </span>
-                  <span><strong>Certificado de ponente</strong><em>Ver el PDF original ↗</em></span>
-                </a>
-              </div>
-              <ol className="pon-puntos">
-                {PONENCIA.puntos.map((p) => (
-                  <li key={p.t}>
-                    <strong>{p.t}</strong>
-                    <p>{p.d}</p>
-                    <a href={`https://www.youtube.com/watch?v=${PONENCIA.id}&t=${p.seg}s`} target="_blank" rel="noopener noreferrer">Ver en el video · {p.hora} ↗</a>
-                  </li>
-                ))}
-              </ol>
+            <div className="pon-video">
+              <VideoLiviano proveedor="youtube" id={PONENCIA.id} inicio={PONENCIA.inicio} titulo="Herramientas y Habilidades Digitales (día 1) · CEO UNEMI" />
             </div>
+            <ul className="pon-puntos">
+              {PONENCIA.puntos.map((p) => (
+                <li key={p.t}>
+                  <strong>{p.t}</strong>
+                  <p>{p.d}</p>
+                  <a href={`https://www.youtube.com/watch?v=${PONENCIA.id}&t=${p.seg}s`} target="_blank" rel="noopener noreferrer">Ver en el video · {p.hora} ↗</a>
+                </li>
+              ))}
+              <li className="pon-cert-li">
+                <a className="cert-mini" href={PONENCIA.certificado.pdf} target="_blank" rel="noopener noreferrer" aria-label="Abrir el PDF del certificado de ponente">
+                  <Image src={PONENCIA.certificado.mini} alt="Certificado de ponente de Marlon David Pérez Almachi, emitido por la Comunidad Estudiantil Online de la UNEMI" fill sizes="(max-width: 600px) 100vw, 330px" />
+                </a>
+                <strong>Certificado de ponente</strong>
+                <a className="ver-pdf" href={PONENCIA.certificado.pdf} target="_blank" rel="noopener noreferrer">Ver certificado (PDF) ↗</a>
+              </li>
+            </ul>
             <p className="nota-pon">Resumen elaborado a partir de la transmisión; los tiempos corresponden al video.</p>
           </Reveal>
         </section>
@@ -431,25 +412,19 @@ export default function PerfilMarlon() {
           <Reveal>
             <h2 id="h-for">Formación y certificaciones</h2>
             <p className="intro">Ingeniería en Tecnologías de la Información · UNEMI, modalidad en línea · 2019 – actualidad · 10.º semestre · trabajo de titulación aprobado con calificación sobresaliente · graduación en trámite · promedio 87,6/100.</p>
-            {GRUPOS_CERT.map((g) => (
-              <div key={g.titulo} className="grupo-cert">
-                <h3 className="sub-h">{g.titulo}</h3>
-                <div className="rejilla cert">
-                  {g.items.map((c) => (
-                    <article key={c.t} className="card mini">
-                      {c.pdf && c.mini && (
-                        <a className="cert-mini" href={c.pdf} target="_blank" rel="noopener noreferrer" aria-label={`Abrir el PDF: ${c.t}`}>
-                          <Image src={c.mini} alt={`Certificado «${c.t}» de Marlon David Pérez Almachi`} fill sizes="(max-width: 600px) 100vw, 260px" />
-                        </a>
-                      )}
-                      <h3>{c.t}</h3>
-                      <p>{c.e}</p>
-                      {c.pdf && <a className="ver-pdf" href={c.pdf} target="_blank" rel="noopener noreferrer">Ver certificado (PDF) ↗</a>}
-                    </article>
-                  ))}
-                </div>
-              </div>
-            ))}
+            <div className="rejilla cert">
+              {CERTS.map((c) => (
+                <article key={c.t} className="card mini">
+                  <a className="cert-mini" href={c.pdf} target="_blank" rel="noopener noreferrer" aria-label={`Abrir el PDF: ${c.t}`}>
+                    <Image src={c.mini!} alt={`Certificado «${c.t}» de Marlon David Pérez Almachi`} fill sizes="(max-width: 600px) 100vw, 330px" />
+                  </a>
+                  <h3>{c.t}</h3>
+                  <p>{c.e}</p>
+                  <a className="ver-pdf" href={c.pdf} target="_blank" rel="noopener noreferrer">Ver certificado (PDF) ↗</a>
+                </article>
+              ))}
+            </div>
+            <p className="nota-pon">También participó en el webinar «Calidad del e-learning en universidades públicas» (Facultad de Investigación UNEMI, 2026).</p>
           </Reveal>
         </section>
       </main>
@@ -541,7 +516,12 @@ export default function PerfilMarlon() {
 
         .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
         .rejilla.c2 { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
-        .rejilla.cert { grid-template-columns: repeat(auto-fill, minmax(240px, 300px)); }
+        .rejilla.cert { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; }
+        .rejilla.cert .card.mini { display: flex; flex-direction: column; }
+        .rejilla.cert .card.mini h3 { min-height: 2.6em; }
+        .rejilla.cert .ver-pdf { margin-top: auto; padding-top: 10px; }
+        @media (max-width: 900px) { .rejilla.cert { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .rejilla.cert { grid-template-columns: 1fr; grid-auto-rows: auto; } .rejilla.cert .card.mini h3 { min-height: 0; } }
         .card { position: relative; background: #fff; border-radius: 16px; border: 1px solid rgba(5,17,30,0.08); padding: 22px; box-shadow: 0 10px 28px rgba(5,17,30,0.05); transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
         .card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(5,17,30,0.12); border-color: #04ebff; }
         .num { position: absolute; right: 16px; top: 8px; font-size: 2.6rem; font-weight: 800; color: rgba(4,235,255,0.22); }
@@ -578,26 +558,21 @@ export default function PerfilMarlon() {
         @media (prefers-reduced-motion: reduce) { .thumb :global(img) { transition: none; } .proy .card:hover .thumb :global(img) { transform: none; } }
 
         /* Ponencia y galería de certificados */
-        .pon-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
-        .pon-puntos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
-        .pon-puntos li { background: #fff; border: 1px solid rgba(5,17,30,0.08); border-radius: 14px; padding: 14px 16px; box-shadow: 0 8px 22px rgba(5,17,30,0.04); }
-        .pon-puntos strong { display: block; font-size: 15px; color: #05111e; margin-bottom: 4px; }
-        .pon-puntos p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.6; color: #33414d; }
-        .pon-puntos a { font-size: 12.5px; font-weight: 700; color: #0b5f75; text-decoration: none; }
-        .pon-puntos a:hover { text-decoration: underline; }
-        .pon-cert { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid rgba(5,17,30,0.08); border-radius: 14px; padding: 12px; text-decoration: none; color: #05111e; transition: border-color 0.2s ease, transform 0.2s ease; }
-        .pon-cert:hover, .pon-cert:focus-visible { border-color: #04ebff; transform: translateY(-2px); }
-        .pon-cert .cert-mini { flex: 0 0 140px; margin: 0; }
-        .pon-cert strong { display: block; font-size: 14.5px; }
-        .pon-cert em { display: block; font-style: normal; font-size: 12.5px; color: #0b5f75; font-weight: 700; margin-top: 3px; }
+        .pon-video { max-width: 860px; margin: 0 auto 24px; }
+        .pon-puntos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 16px; }
+        .pon-puntos li { display: flex; flex-direction: column; background: #fff; border: 1px solid rgba(5,17,30,0.08); border-radius: 14px; padding: 16px; box-shadow: 0 8px 22px rgba(5,17,30,0.04); }
+        .pon-puntos strong { display: block; font-size: 15px; color: #05111e; margin-bottom: 6px; }
+        .pon-puntos p { margin: 0 0 10px; font-size: 13.5px; line-height: 1.6; color: #33414d; }
+        .pon-puntos li > a:last-child { margin-top: auto; font-size: 12.5px; font-weight: 700; color: #0b5f75; text-decoration: none; }
+        .pon-puntos li > a:last-child:hover { text-decoration: underline; }
+        .pon-cert-li .ver-pdf { margin-top: auto; padding-top: 10px; }
+        @media (max-width: 900px) { .pon-puntos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 600px) { .pon-puntos { grid-template-columns: 1fr; grid-auto-rows: auto; } }
         .nota-pon { font-size: 12.5px; color: #526373; margin: 14px 0 0; }
         .cert-mini { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #f4f7fa; border: 1px solid rgba(5,17,30,0.08); margin-bottom: 12px; }
         .cert-mini :global(img) { object-fit: contain; }
         .ver-pdf { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: #0b5f75; text-decoration: none; }
         .ver-pdf:hover { text-decoration: underline; }
-        .grupo-cert .sub-h { margin: 28px 0 12px; }
-        @media (max-width: 860px) { .pon-grid { grid-template-columns: 1fr; } }
-        @media (prefers-reduced-motion: reduce) { .pon-cert { transition: none; } }
         .comp { display: flex; gap: 14px; align-items: flex-start; }
         .comp p { margin: 0; }
         .ico { font-size: 1.6rem; }
