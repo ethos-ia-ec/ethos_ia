@@ -9,7 +9,7 @@ import { clubIngenieria, migas, personaMarlon } from '../../lib/seo';
 type Area = 'Desarrollo web' | 'Datos' | 'Seguridad' | 'Práctica';
 
 interface Requisito { requisito: string; evidencia: string; area: Area }
-interface Proyecto { nombre: string; stack: string[]; detalle: string; punto: string }
+interface Proyecto { nombre: string; stack: string[]; detalle: string; punto: string; href?: string }
 
 // Cada fila se respalda en la hoja de vida de Marlon (portafolio, cursos y prácticas).
 const REQUISITOS: Requisito[] = [
@@ -25,11 +25,11 @@ const REQUISITOS: Requisito[] = [
 const AREAS: ('Todas' | Area)[] = ['Todas', 'Desarrollo web', 'Datos', 'Seguridad', 'Práctica'];
 
 const PROYECTOS: Proyecto[] = [
-  { nombre: 'VicMar: alerta temprana del abandono estudiantil', stack: ['Python', 'LightGBM', 'SHAP', 'FastAPI', 'SQL Server', 'LLM'], punto: '4 modelos comparados · trabajo de titulación', detalle: 'Compara cuatro modelos con validación cruzada agrupada por estudiante: regresión logística, Random Forest con pesos, Random Forest con SMOTE y LightGBM ajustado con Optuna, el elegido (ROC-AUC 0,828 en datos de prueba UNEMI y 0,804 en datos reales OULAD; en evaluación prospectiva detectó al 91 % de quienes abandonaron). Explica cada riesgo con SHAP y responde preguntas en lenguaje natural con consulta conversacional validada.' },
-  { nombre: 'Plataforma web comunitaria', stack: ['Next.js', 'React', 'Supabase', 'Vercel'], punto: 'Autenticación social + RLS', detalle: 'Diseño y desarrollo completo: autenticación social, políticas de seguridad por fila, SEO técnico y despliegue continuo.' },
-  { nombre: 'Entrenador educativo de ciberseguridad', stack: ['JavaScript', 'LLM'], punto: '31 niveles + asistente de IA', detalle: 'Terminal Linux interactiva de 31 niveles con un asistente de IA (cascada de tres proveedores con conmutación automática) que guía al usuario con conceptos reales de auditoría.' },
-  { nombre: 'Ethos IA Academia', stack: ['MCP', 'Python', 'Markdown'], punto: '75 metodologías · licencia MIT', detalle: 'Kit abierto de metodologías académicas que funciona con cualquier modelo de IA: investigación científica, tesis de TI, Economía, prácticas de laboratorio y creación de empresas.' },
-  { nombre: 'Buscador de empleo con análisis de CV', stack: ['Next.js', 'Zod', 'pdf.js'], punto: 'Privacidad: el PDF no sale del navegador', detalle: 'Extrae el texto del PDF en el navegador y estructura el perfil con IA para cruzarlo con ofertas reales.' },
+  { nombre: 'VicMar: alerta temprana del abandono estudiantil', href: '/noticias/vicmar-prediccion-abandono-universitario-ia-conversacional', stack: ['Python', 'LightGBM', 'SHAP', 'FastAPI', 'SQL Server', 'LLM'], punto: '4 modelos comparados · trabajo de titulación', detalle: 'Compara cuatro modelos con validación cruzada agrupada por estudiante: regresión logística, Random Forest con pesos, Random Forest con SMOTE y LightGBM ajustado con Optuna, el elegido (ROC-AUC 0,828 en datos de prueba UNEMI y 0,804 en datos reales OULAD; en evaluación prospectiva detectó al 91 % de quienes abandonaron). Explica cada riesgo con SHAP y responde preguntas en lenguaje natural con consulta conversacional validada.' },
+  { nombre: 'Plataforma web comunitaria', href: 'https://ingmarlonperez.vercel.app/', stack: ['Next.js', 'React', 'Supabase', 'Vercel'], punto: 'Autenticación social + RLS', detalle: 'Diseño y desarrollo completo: autenticación social, políticas de seguridad por fila, SEO técnico y despliegue continuo.' },
+  { nombre: 'Entrenador educativo de ciberseguridad', href: 'https://elclubdelaingenieria.dpdns.org/', stack: ['JavaScript', 'LLM'], punto: '31 niveles + asistente de IA', detalle: 'Terminal Linux interactiva de 31 niveles con un asistente de IA (cascada de tres proveedores con conmutación automática) que guía al usuario con conceptos reales de auditoría.' },
+  { nombre: 'Ethos IA Academia', href: '/academia', stack: ['MCP', 'Python', 'Markdown'], punto: '75 metodologías · licencia MIT', detalle: 'Kit abierto de metodologías académicas que funciona con cualquier modelo de IA: investigación científica, tesis de TI, Economía, prácticas de laboratorio y creación de empresas.' },
+  { nombre: 'Buscador de empleo con análisis de CV', href: 'https://elclubdelaingenieria.dpdns.org/proyectos/buscador-empleo', stack: ['Next.js', 'Zod', 'pdf.js'], punto: 'Privacidad: el PDF no sale del navegador', detalle: 'Extrae el texto del PDF en el navegador y estructura el perfil con IA para cruzarlo con ofertas reales.' },
 ];
 
 // Notas reales del récord académico (hoja de vida).
@@ -270,7 +270,11 @@ export default function PerfilMarlon() {
               {PROYECTOS.map((pr, i) => (
                 <article key={pr.nombre} className="card">
                   <span className="num">0{i + 1}</span>
-                  <h3>{pr.nombre}</h3>
+                  <h3>
+                    {!pr.href ? pr.nombre : pr.href.startsWith('/')
+                      ? <Link href={pr.href} style={{ color: '#0b5f75', textDecoration: 'none' }}>{pr.nombre} →</Link>
+                      : <a href={pr.href} target="_blank" rel="noopener noreferrer" style={{ color: '#0b5f75', textDecoration: 'none' }}>{pr.nombre} ↗</a>}
+                  </h3>
                   <span className="punto">{pr.punto}</span>
                   <p>{pr.detalle}</p>
                   <div className="tags">{pr.stack.map((t) => <span key={t}>{t}</span>)}</div>
