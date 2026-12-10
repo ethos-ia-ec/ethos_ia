@@ -113,14 +113,34 @@ export default function EquipoDirectivo() {
             </div>
             <div>
               <div className="perfil-role gold">COFUNDADORA</div>
-              <div className="perfil-name">Karen Dayanna Herrera Ruiz</div>
+              <div className="perfil-name">
+                <NombrePerfil
+                  nombre="Karen Dayanna Herrera Ruiz"
+                  href="/equipo/karen-herrera"
+                  foto="/empresa/karen-herrera-avatar.png"
+                  rol="Cofundadora"
+                  destacados={['Economía', 'Cumplimiento normativo', 'Gobernanza societaria']}
+                />
+              </div>
               <p>
-                Formación en Economía en la Universidad Estatal de Milagro, aplicada al
+                Economista en formación en la Universidad Estatal de Milagro, con enfoque aplicado al
                 cumplimiento normativo, la gobernanza societaria y la estructuración financiera
                 del grupo.
               </p>
               <Link className="perfil-cta" href="/plataforma">Abrir Ethos Ingeniería →</Link>
               <div className="social-row">
+                <a className="social-btn fb" href="https://facebook.com/profile.php?id=61588392219336" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Karen Herrera">
+                  <svg viewBox="0 0 24 24"><path d="M13.5 21v-8.2h2.75l.4-3.2h-3.15V7.4c0-.93.26-1.56 1.6-1.56h1.7V2.98c-.3-.04-1.3-.13-2.47-.13-2.45 0-4.13 1.5-4.13 4.24v2.5H7.5v3.2h2.75V21h3.25z" /></svg>
+                </a>
+                <a className="social-btn li" href="https://www.linkedin.com/in/dayanna-herrera-3a912b38a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Karen Herrera">
+                  <svg viewBox="0 0 24 24"><path d="M6.94 8.5H3.56V20.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.4 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.36 7.5 7.25 6.6 7.25 5.5C7.25 4.4 6.36 3.5 5.25 3.5ZM20.5 20.5V13.87C20.5 10.5 18.72 8.94 16.35 8.94C14.47 8.94 13.62 9.98 13.15 10.7V8.5H9.77C9.82 9.53 9.77 20.5 9.77 20.5H13.15V13.9C13.15 13.55 13.17 13.2 13.27 12.95C13.55 12.25 14.2 11.52 15.28 11.52C16.7 11.52 17.13 12.6 17.13 14.18V20.5H20.5Z" /></svg>
+                </a>
+                <a className="social-btn yt" href="https://youtube.com/@eco_karen_herrera" target="_blank" rel="noopener noreferrer" aria-label="YouTube de Karen Herrera">
+                  <svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.2 22 12 22 12s0-3.2-.4-4.8ZM10 15V9l5.2 3L10 15Z" /></svg>
+                </a>
+                <a className="social-btn gh" href="https://github.com/eco-karen-herrera-ruiz" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Karen Herrera">
+                  <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.58 2 12.2C2 16.68 4.87 20.47 8.84 21.8C9.34 21.9 9.52 21.58 9.52 21.31C9.52 21.07 9.51 20.24 9.51 19.36C7 19.9 6.35 18.72 6.15 18.1C6.04 17.79 5.52 16.85 5.06 16.6C4.68 16.4 4.14 15.87 5.05 15.86C5.91 15.85 6.52 16.66 6.72 16.98C7.69 18.63 9.24 18.16 9.86 17.89C9.96 17.17 10.24 16.68 10.55 16.4C8.12 16.12 5.58 15.16 5.58 10.94C5.58 9.74 5.99 8.75 6.7 7.98C6.59 7.7 6.22 6.57 6.8 5.05C6.8 5.05 7.7 4.75 9.52 5.98C10.29 5.76 11.11 5.65 11.93 5.65C12.75 5.65 13.57 5.76 14.34 5.98C16.16 4.74 17.06 5.05 17.06 5.05C17.64 6.57 17.27 7.7 17.16 7.98C17.87 8.75 18.28 9.73 18.28 10.94C18.28 15.18 15.73 16.12 13.3 16.39C13.69 16.72 14.03 17.36 14.03 18.35C14.03 19.76 14.02 20.96 14.02 21.31C14.02 21.58 14.2 21.91 14.7 21.8C18.65 20.46 21.52 16.68 21.52 12.2C21.52 6.58 17.04 2 12 2Z" /></svg>
+                </a>
                 <EmailChooser>
                   {(props) => (
                     <a {...props} className="social-btn mail" aria-label="Escribir a Ethos IA">
@@ -267,6 +287,7 @@ export default function EquipoDirectivo() {
         .social-btn.li:hover { color: #0A66C2; }
         .social-btn.x:hover { color: #ffffff; }
         .social-btn.gh:hover { color: #ffffff; }
+        .social-btn.yt:hover { color: #FF0000; }
         .social-btn.wa:hover { color: #25D366; }
         .social-btn.mail:hover { color: #2b87ad; }
 

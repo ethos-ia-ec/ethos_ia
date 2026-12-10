@@ -76,7 +76,7 @@ const CLUB = {
   url: 'https://elclubdelaingenieria.dpdns.org/',
   juego: 'https://elclubdelaingenieria.dpdns.org/',
   repo: 'https://github.com/IngMarlonPerez/El-Club-de-la-Ingenier-a',
-  texto: 'Comunidad estudiantil de ingeniería en tecnologías de la información, ciencias e investigación que fundó y dirige. Reúne a estudiantes de software, datos e IA, ciberseguridad, redes, sistemas de información e investigación aplicada para compartir conocimiento de forma abierta: charlas técnicas, mentorías, proyectos reales y contribuciones de código.',
+  texto: 'Comunidad estudiantil de ingeniería en tecnologías de la información, ciencias e investigación que fundó y de la que es CEO, como proyecto personal. Reúne a estudiantes de software, datos e IA, ciberseguridad, redes, sistemas de información e investigación aplicada para compartir conocimiento de forma abierta: charlas técnicas, mentorías, proyectos reales y contribuciones de código.',
   cifras: [
     { v: '120+', e: 'miembros activos' },
     { v: '18', e: 'proyectos en curso' },
@@ -179,8 +179,8 @@ export default function PerfilMarlon() {
           <h1>Marlon David Pérez Almachi</h1>
           <p className="sub">Software, datos y seguridad de la información</p>
           <p className="lead">
-            Gerente General de ETHOSLAB S.A.S. (Ethos IA) y fundador de El Club de la Ingeniería. Estudiante del décimo y último semestre de Ingeniería en Tecnologías de la Información en la UNEMI (graduación estimada
-            en diciembre de 2026), con tres aplicaciones web en producción, 240 horas de prácticas certificadas y diez años de
+            Gerente General de ETHOSLAB S.A.S. (Ethos IA) y, a título personal, CEO y fundador de El Club de la Ingeniería. Estudiante de Ingeniería en Tecnologías de la Información en la UNEMI, con su trabajo de titulación
+            aprobado con calificación sobresaliente y su graduación en trámite, con tres aplicaciones web en producción, 240 horas de prácticas certificadas y diez años de
             trayectoria previa manejando información confidencial bajo normativa estricta.
           </p>
           <div className="enlaces">
@@ -352,7 +352,7 @@ export default function PerfilMarlon() {
         <section id="formacion" aria-labelledby="h-for">
           <Reveal>
             <h2 id="h-for">Formación y certificaciones</h2>
-            <p className="intro">Ingeniería en Tecnologías de la Información · UNEMI, modalidad en línea · 2019 – actualidad · 10.º semestre · promedio 87,6/100.</p>
+            <p className="intro">Ingeniería en Tecnologías de la Información · UNEMI, modalidad en línea · 2019 – actualidad · 10.º semestre · trabajo de titulación aprobado con calificación sobresaliente · graduación en trámite · promedio 87,6/100.</p>
             <div className="rejilla cert">
               {CERTIFICACIONES.map((c) => (
                 <article key={c.t} className="card mini"><h3>{c.t}</h3><p>{c.e}</p></article>
