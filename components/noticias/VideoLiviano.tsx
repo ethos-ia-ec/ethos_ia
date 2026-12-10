@@ -2,15 +2,16 @@ import { useState } from 'react';
 
 // Fachada liviana de video: muestra un póster y solo carga el reproductor de YouTube o Vimeo al hacer clic.
 // Así la nota carga rápido (sin los ~500 KB del reproductor) y no se envían cookies de terceros hasta que se pide.
-type Props = { proveedor: 'youtube' | 'vimeo' | 'archivo'; id: string; titulo: string; poster?: string };
+type Props = { proveedor: 'youtube' | 'vimeo' | 'archivo'; id: string; titulo: string; poster?: string; inicio?: number };
 
-export function urlInsercion(proveedor: Props['proveedor'], id: string): string {
-  if (proveedor === 'youtube') return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+// `inicio`: segundo desde el que arranca el video de YouTube (opcional).
+export function urlInsercion(proveedor: Props['proveedor'], id: string, inicio?: number): string {
+  if (proveedor === 'youtube') return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0${inicio ? `&start=${Math.floor(inicio)}` : ''}`;
   if (proveedor === 'vimeo') return `https://player.vimeo.com/video/${encodeURIComponent(id)}?autoplay=1&dnt=1`;
   return id;
 }
 
-export default function VideoLiviano({ proveedor, id, titulo, poster }: Props) {
+export default function VideoLiviano({ proveedor, id, titulo, poster, inicio }: Props) {
   const [activo, setActivo] = useState(false);
   const imagen = poster ?? (proveedor === 'youtube' ? `https://i.ytimg.com/vi/${encodeURIComponent(id)}/hqdefault.jpg` : undefined);
 
@@ -19,7 +20,7 @@ export default function VideoLiviano({ proveedor, id, titulo, poster }: Props) {
       {proveedor === 'archivo' ? (
         <video src={id} poster={poster} controls preload="none" playsInline aria-label={titulo} />
       ) : activo ? (
-        <iframe src={urlInsercion(proveedor, id)} title={titulo} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+        <iframe src={urlInsercion(proveedor, id, inicio)} title={titulo} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
       ) : (
         <button type="button" onClick={() => setActivo(true)} aria-label={`Reproducir: ${titulo}`}
           style={imagen ? { backgroundImage: `url(${imagen})` } : undefined}>

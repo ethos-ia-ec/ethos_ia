@@ -3,13 +3,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import Reveal from '../../components/Reveal';
+import VideoLiviano from '../../components/noticias/VideoLiviano';
 import Seo from '../../components/Seo';
 import { clubIngenieria, migas, personaMarlon } from '../../lib/seo';
 
 type Area = 'Desarrollo web' | 'Datos' | 'Seguridad' | 'Práctica';
 
 interface Requisito { requisito: string; evidencia: string; area: Area }
-interface Proyecto { nombre: string; stack: string[]; detalle: string; punto: string; href?: string }
+interface Proyecto { nombre: string; stack: string[]; detalle: string; punto: string; href?: string; img: string; alt: string }
 
 // Cada fila se respalda en la hoja de vida de Marlon (portafolio, cursos y prácticas).
 const REQUISITOS: Requisito[] = [
@@ -25,11 +26,11 @@ const REQUISITOS: Requisito[] = [
 const AREAS: ('Todas' | Area)[] = ['Todas', 'Desarrollo web', 'Datos', 'Seguridad', 'Práctica'];
 
 const PROYECTOS: Proyecto[] = [
-  { nombre: 'VicMar: alerta temprana del abandono estudiantil', href: '/noticias/vicmar-prediccion-abandono-universitario-ia-conversacional', stack: ['Python', 'LightGBM', 'SHAP', 'FastAPI', 'SQL Server', 'LLM'], punto: '4 modelos comparados · trabajo de titulación', detalle: 'Compara cuatro modelos con validación cruzada agrupada por estudiante: regresión logística, Random Forest con pesos, Random Forest con SMOTE y LightGBM ajustado con Optuna, el elegido (ROC-AUC 0,828 en datos de prueba UNEMI y 0,804 en datos reales OULAD; en evaluación prospectiva detectó al 91 % de quienes abandonaron). Explica cada riesgo con SHAP y responde preguntas en lenguaje natural con consulta conversacional validada.' },
-  { nombre: 'Plataforma web comunitaria', href: 'https://ingmarlonperez.vercel.app/', stack: ['Next.js', 'React', 'Supabase', 'Vercel'], punto: 'Autenticación social + RLS', detalle: 'Diseño y desarrollo completo: autenticación social, políticas de seguridad por fila, SEO técnico y despliegue continuo.' },
-  { nombre: 'Entrenador educativo de ciberseguridad', href: 'https://elclubdelaingenieria.dpdns.org/', stack: ['JavaScript', 'LLM'], punto: '31 niveles + asistente de IA', detalle: 'Terminal Linux interactiva de 31 niveles con un asistente de IA (cascada de tres proveedores con conmutación automática) que guía al usuario con conceptos reales de auditoría.' },
-  { nombre: 'Ethos IA Academia', href: '/academia', stack: ['MCP', 'Python', 'Markdown'], punto: '75 metodologías · licencia MIT', detalle: 'Kit abierto de metodologías académicas que funciona con cualquier modelo de IA: investigación científica, tesis de TI, Economía, prácticas de laboratorio y creación de empresas.' },
-  { nombre: 'Buscador de empleo con análisis de CV', href: 'https://elclubdelaingenieria.dpdns.org/proyectos/buscador-empleo', stack: ['Next.js', 'Zod', 'pdf.js'], punto: 'Privacidad: el PDF no sale del navegador', detalle: 'Extrae el texto del PDF en el navegador y estructura el perfil con IA para cruzarlo con ofertas reales.' },
+  { nombre: 'VicMar: alerta temprana del abandono estudiantil', href: '/noticias/vicmar-prediccion-abandono-universitario-ia-conversacional', img: '/noticias/vicmar-consulta-conversacional.webp', alt: 'Pantalla de VicMar respondiendo en español una pregunta con un gráfico de barras (datos sintéticos).', stack: ['Python', 'LightGBM', 'SHAP', 'FastAPI', 'SQL Server', 'LLM'], punto: '4 modelos comparados · trabajo de titulación', detalle: 'Compara cuatro modelos con validación cruzada agrupada por estudiante: regresión logística, Random Forest con pesos, Random Forest con SMOTE y LightGBM ajustado con Optuna, el elegido (ROC-AUC 0,828 en datos de prueba UNEMI y 0,804 en datos reales OULAD; en evaluación prospectiva detectó al 91 % de quienes abandonaron). Explica cada riesgo con SHAP y responde preguntas en lenguaje natural con consulta conversacional validada.' },
+  { nombre: 'Plataforma web comunitaria', href: 'https://ingmarlonperez.vercel.app/', img: '/equipo/proyectos/portal-club.webp', alt: 'Portada del portal web de El Club de la Ingeniería.', stack: ['Next.js', 'React', 'Supabase', 'Vercel'], punto: 'Autenticación social + RLS', detalle: 'Diseño y desarrollo completo: autenticación social, políticas de seguridad por fila, SEO técnico y despliegue continuo.' },
+  { nombre: 'Entrenador educativo de ciberseguridad', href: 'https://elclubdelaingenieria.dpdns.org/', img: '/equipo/proyectos/kernel-cero.webp', alt: 'INGenioso, el oso cyborg asistente con IA que guía el reto Kernel Cero.', stack: ['JavaScript', 'LLM'], punto: '31 niveles + asistente de IA', detalle: 'Terminal Linux interactiva de 31 niveles con un asistente de IA (cascada de tres proveedores con conmutación automática) que guía al usuario con conceptos reales de auditoría.' },
+  { nombre: 'Ethos IA Academia', href: '/academico', img: '/noticias/ethos-ia-academia-2026.webp', alt: 'Ethos IA Academia: 75 metodologías, 5 áreas, compatible con cualquier modelo de IA.', stack: ['MCP', 'Python', 'Markdown'], punto: '75 metodologías · licencia MIT', detalle: 'Kit abierto de metodologías académicas que funciona con cualquier modelo de IA: investigación científica, tesis de TI, Economía, prácticas de laboratorio y creación de empresas.' },
+  { nombre: 'Buscador de empleo con análisis de CV', href: 'https://elclubdelaingenieria.dpdns.org/proyectos/buscador-empleo', img: '/equipo/proyectos/buscador-empleo.webp', alt: 'Pantalla del buscador de empleo del club: carga de CV, filtros y radar de ofertas.', stack: ['Next.js', 'Zod', 'pdf.js'], punto: 'Privacidad: el PDF no sale del navegador', detalle: 'Extrae el texto del PDF en el navegador y estructura el perfil con IA para cruzarlo con ofertas reales.' },
 ];
 
 // Notas reales del récord académico (hoja de vida).
@@ -61,15 +62,55 @@ const EXPERIENCIA = [
   { cargo: 'Experiencia en el sector público', lugar: 'Gestión de información sensible', dato: '2011–2022 · manejo de información confidencial, cadena de custodia y cumplimiento normativo y corporativo', marca: '10 años' },
 ];
 
-const CERTIFICACIONES = [
-  { t: 'Introducción a la ciberseguridad', e: 'Cisco Networking Academy' },
-  { t: 'Cloud Computing con enfoque en Google Cloud', e: 'UNEMI · 60 h' },
-  { t: 'Python medio-avanzado', e: 'UNEMI · 40 h' },
-  { t: 'Gemini Certified Educator', e: 'Google for Education' },
-  { t: 'Concurso Internacional #HilandoCiencia2025', e: 'OEI · participante' },
-  { t: 'Inglés B1 (MCER)', e: 'UNEMI · módulos I–V' },
-  { t: 'Calidad del e-learning en universidades públicas', e: 'Facultad de Investigación UNEMI · webinar, 2026' },
+interface Cert { t: string; e: string; pdf?: string; mini?: string }
+const CERT_DIR = '/equipo/certificados';
+// Cada certificado con PDF original (sin modificar) y su miniatura.
+const conPdf = (n: string) => ({ pdf: `${CERT_DIR}/${n}.pdf`, mini: `${CERT_DIR}/miniaturas/${n}.webp` });
+
+const GRUPOS_CERT: { titulo: string; items: Cert[] }[] = [
+  {
+    titulo: 'Inteligencia artificial y ciberseguridad',
+    items: [
+      { t: 'Ponente: uso ético y responsable de la IA', e: 'CEO UNEMI · taller de 20 h · marzo de 2026', ...conPdf('uso-etico-ia-ponente-ceo-unemi') },
+      { t: 'Gemini Certified Educator', e: 'Google for Education · emitido el 19 de octubre de 2025', ...conPdf('gemini-certified-educator') },
+      { t: 'Gemini Certified Student (University)', e: 'Google for Education · emitido el 19 de octubre de 2025', ...conPdf('gemini-certified-student') },
+      { t: 'Introducción a la ciberseguridad', e: 'Cisco Networking Academy · abril de 2025', ...conPdf('cisco-introduccion-ciberseguridad') },
+    ],
+  },
+  {
+    titulo: 'Investigación',
+    items: [
+      { t: 'Revisión sistemática de la literatura', e: 'Facultad de Investigación UNEMI · 20 h · noviembre–diciembre de 2025', ...conPdf('revision-sistematica-literatura-unemi') },
+      { t: 'Concurso Internacional #HilandoCiencia2025', e: 'OEI · participante', ...conPdf('hilando-ciencia-2025-oei') },
+    ],
+  },
+  {
+    titulo: 'Idiomas',
+    items: [{ t: 'Inglés B1 (MCER)', e: 'UNEMI · módulos I–V · módulo V aprobado el 20 de octubre de 2025', ...conPdf('ingles-modulo-5-unemi') }],
+  },
+  {
+    titulo: 'Otras formaciones',
+    items: [
+      { t: 'Cloud Computing con enfoque en Google Cloud', e: 'UNEMI · 60 h' },
+      { t: 'Python medio-avanzado', e: 'UNEMI · 40 h' },
+      { t: 'Calidad del e-learning en universidades públicas', e: 'Facultad de Investigación UNEMI · webinar, 2026' },
+    ],
+  },
 ];
+
+// Ponencia en CEO UNEMI. Los tiempos y los puntos provienen del resumen de la transmisión; el video es el de CEO UNEMI.
+const PONENCIA = {
+  id: '51eaE_m0PuQ',
+  inicio: 4606,
+  certificado: conPdf('uso-etico-ia-ponente-ceo-unemi'),
+  puntos: [
+    { t: 'Naturaleza y alcance de la IA', d: 'La presenta como un avance tecnológico disruptivo, ya multimodal y agéntico, presente en la vida cotidiana, la academia, el trabajo, la política y la geopolítica.', seg: 5053, hora: '1:24:13' },
+    { t: 'Uso crítico y académico', d: 'Debate el «copiar y pegar» académico e insta a estudiantes y docentes a no confiar ciegamente en las respuestas de los algoritmos, por la posibilidad de «alucinaciones» o contenido inventado.', seg: 6435, hora: '1:47:15' },
+    { t: 'Sesgos y desigualdad', d: 'Advierte que los modelos se entrenan con datos predominantemente occidentales, lo que puede producir visiones sesgadas de la historia y la realidad de otros países y perpetuar desigualdades.', seg: 9297, hora: '2:34:57' },
+    { t: 'Responsabilidad humana', d: 'Subraya que la responsabilidad ética y el juicio crítico recaen en las personas, y cuestiona delegar decisiones críticas, como las de los conflictos humanos, a algoritmos autónomos.', seg: 5454, hora: '1:30:54' },
+    { t: 'Transformación digital en Ecuador', d: 'Plantea la necesidad de un plan real de transformación digital, más allá de la normativa en papel, para adoptar estas tecnologías de forma segura y competitiva.', seg: 7743, hora: '2:09:03' },
+  ],
+};
 
 const CLUB = {
   nombre: 'El Club de la Ingeniería',
@@ -92,7 +133,7 @@ const CLUB = {
 // Divulgación y aporte académico confirmados por la gerencia (octubre de 2026).
 const DIVULGACION = [
   { t: 'Radar Económico · SIM UNEMI', d: 'Invitado al programa del Sistema Integrado de Medios de la UNEMI para hablar de inteligencia artificial con propósito: tecnología, datos y emprendimiento (30 de octubre de 2026).', href: '/noticias/radar-economico-unemi-inteligencia-artificial-con-proposito', etiqueta: 'Medios' },
-  { t: 'Ponente en CEO UNEMI', d: 'Taller «Herramientas y Habilidades Digitales», tema «Uso ético y responsable de la IA», para la Comunidad Estudiantil Online de la UNEMI (marzo de 2026, 20 horas).', etiqueta: 'Formación' },
+  { t: 'Ponente en CEO UNEMI', d: 'Taller «Herramientas y Habilidades Digitales», tema «Uso ético y responsable de la IA», para la Comunidad Estudiantil Online de la UNEMI (marzo de 2026, 20 horas).', href: '#ponencia', etiqueta: 'Formación' },
   { t: '«Sin GUION» y ETIA', d: 'Transmisiones en vivo y la Escuela de Tecnología, IA y Sociedad (ETIA), espacios de debate abierto sobre liderazgo técnico estudiantil, código abierto y ética digital.', etiqueta: 'Divulgación' },
   { t: 'Investigación aplicada', d: 'Colabora con académicos de Cuenca en el uso de IA generativa en educación como copiloto del docente, no como sustituto. Participó en el concurso internacional #HilandoCiencia2025 de la OEI.', etiqueta: 'Investigación' },
   { t: 'Ethos IA Academia', d: 'Impulsa el kit abierto de 75 metodologías académicas de Ethos IA para estudiantes, docentes e investigadores.', href: '/academia', etiqueta: 'Código abierto' },
@@ -101,6 +142,7 @@ const DIVULGACION = [
 
 const SECCIONES = [
   { id: 'insignia', etiqueta: 'Proyecto insignia' },
+  { id: 'ponencia', etiqueta: 'Ponencia' },
   { id: 'cargo', etiqueta: 'Perfil del cargo' },
   { id: 'proyectos', etiqueta: 'Proyectos' },
   { id: 'competencias', etiqueta: 'Competencias' },
@@ -242,6 +284,37 @@ export default function PerfilMarlon() {
           </Reveal>
         </section>
 
+        <section id="ponencia" aria-labelledby="h-ponencia">
+          <Reveal>
+            <h2 id="h-ponencia">Ponencia: uso ético y responsable de la inteligencia artificial</h2>
+            <p className="intro">
+              Ponente del taller «Herramientas y Habilidades Digitales» de la Comunidad Estudiantil Online (CEO UNEMI), desarrollado en modalidad virtual
+              los días 19 y 21 de marzo de 2026, con una duración total de 20 horas. La transmisión del día 1 está en el canal de CEO UNEMI.
+            </p>
+            <div className="pon-grid">
+              <div>
+                <VideoLiviano proveedor="youtube" id={PONENCIA.id} inicio={PONENCIA.inicio} titulo="Herramientas y Habilidades Digitales (día 1) · CEO UNEMI" />
+                <a className="pon-cert" href={PONENCIA.certificado.pdf} target="_blank" rel="noopener noreferrer">
+                  <span className="cert-mini">
+                    <Image src={PONENCIA.certificado.mini} alt="Certificado de ponente de Marlon David Pérez Almachi, emitido por la Comunidad Estudiantil Online de la UNEMI" fill sizes="160px" />
+                  </span>
+                  <span><strong>Certificado de ponente</strong><em>Ver el PDF original ↗</em></span>
+                </a>
+              </div>
+              <ol className="pon-puntos">
+                {PONENCIA.puntos.map((p) => (
+                  <li key={p.t}>
+                    <strong>{p.t}</strong>
+                    <p>{p.d}</p>
+                    <a href={`https://www.youtube.com/watch?v=${PONENCIA.id}&t=${p.seg}s`} target="_blank" rel="noopener noreferrer">Ver en el video · {p.hora} ↗</a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <p className="nota-pon">Resumen elaborado a partir de la transmisión; los tiempos corresponden al video.</p>
+          </Reveal>
+        </section>
+
         <section id="cargo" aria-labelledby="h-cargo">
           <Reveal>
             <h2 id="h-cargo">Perfil del cargo y evidencia</h2>
@@ -266,9 +339,10 @@ export default function PerfilMarlon() {
         <section id="proyectos" aria-labelledby="h-proy">
           <Reveal>
             <h2 id="h-proy">Proyectos</h2>
-            <div className="rejilla">
+            <div className="rejilla proy">
               {PROYECTOS.map((pr, i) => (
                 <article key={pr.nombre} className="card">
+                  <div className="thumb"><Image src={pr.img} alt={pr.alt} fill sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 320px" /></div>
                   <span className="num">0{i + 1}</span>
                   <h3>
                     {!pr.href ? pr.nombre : pr.href.startsWith('/')
@@ -357,11 +431,25 @@ export default function PerfilMarlon() {
           <Reveal>
             <h2 id="h-for">Formación y certificaciones</h2>
             <p className="intro">Ingeniería en Tecnologías de la Información · UNEMI, modalidad en línea · 2019 – actualidad · 10.º semestre · trabajo de titulación aprobado con calificación sobresaliente · graduación en trámite · promedio 87,6/100.</p>
-            <div className="rejilla cert">
-              {CERTIFICACIONES.map((c) => (
-                <article key={c.t} className="card mini"><h3>{c.t}</h3><p>{c.e}</p></article>
-              ))}
-            </div>
+            {GRUPOS_CERT.map((g) => (
+              <div key={g.titulo} className="grupo-cert">
+                <h3 className="sub-h">{g.titulo}</h3>
+                <div className="rejilla cert">
+                  {g.items.map((c) => (
+                    <article key={c.t} className="card mini">
+                      {c.pdf && c.mini && (
+                        <a className="cert-mini" href={c.pdf} target="_blank" rel="noopener noreferrer" aria-label={`Abrir el PDF: ${c.t}`}>
+                          <Image src={c.mini} alt={`Certificado «${c.t}» de Marlon David Pérez Almachi`} fill sizes="(max-width: 600px) 100vw, 260px" />
+                        </a>
+                      )}
+                      <h3>{c.t}</h3>
+                      <p>{c.e}</p>
+                      {c.pdf && <a className="ver-pdf" href={c.pdf} target="_blank" rel="noopener noreferrer">Ver certificado (PDF) ↗</a>}
+                    </article>
+                  ))}
+                </div>
+              </div>
+            ))}
           </Reveal>
         </section>
       </main>
@@ -453,7 +541,7 @@ export default function PerfilMarlon() {
 
         .rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
         .rejilla.c2 { grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); }
-        .rejilla.cert { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+        .rejilla.cert { grid-template-columns: repeat(auto-fill, minmax(240px, 300px)); }
         .card { position: relative; background: #fff; border-radius: 16px; border: 1px solid rgba(5,17,30,0.08); padding: 22px; box-shadow: 0 10px 28px rgba(5,17,30,0.05); transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
         .card:hover { transform: translateY(-6px); box-shadow: 0 24px 48px rgba(5,17,30,0.12); border-color: #04ebff; }
         .num { position: absolute; right: 16px; top: 8px; font-size: 2.6rem; font-weight: 800; color: rgba(4,235,255,0.22); }
@@ -462,6 +550,54 @@ export default function PerfilMarlon() {
         .punto { display: inline-block; font-size: 11.5px; font-weight: 700; color: #0b5f75; background: #eaf2f8; padding: 3px 10px; border-radius: 6px; margin-bottom: 10px; }
         .tags { display: flex; gap: 6px; flex-wrap: wrap; }
         .tags span { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: #05111e; color: #04ebff; }
+
+        /* Tarjetas de proyectos: mismo tamaño, simétricas (3 + 2 centradas) y clicables completas. */
+        .rejilla.proy { grid-template-columns: repeat(6, 1fr); grid-auto-rows: 1fr; }
+        .proy .card { grid-column: span 2; display: flex; flex-direction: column; }
+        .proy .card:nth-child(4) { grid-column: 2 / span 2; }
+        .proy .card:nth-child(5) { grid-column: 4 / span 2; }
+        .thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 10px; overflow: hidden; margin: 0 0 14px; background: #05111e; }
+        .thumb :global(img) { object-fit: cover; transition: transform 0.4s ease; }
+        .proy .card:hover .thumb :global(img) { transform: scale(1.04); }
+        .proy .num { top: 28px; right: 28px; z-index: 2; font-size: 1.7rem; color: #fff; text-shadow: 0 2px 10px rgba(0,0,0,0.65); }
+        .proy .card h3 { padding-right: 0; }
+        .proy .card h3 :global(a)::after { content: ''; position: absolute; inset: 0; border-radius: 16px; }
+        .proy .card h3 :global(a:focus-visible) { outline: none; }
+        .proy .card h3 :global(a:focus-visible)::after { outline: 2px solid #04ebff; outline-offset: 2px; }
+        .proy .tags { margin-top: auto; }
+        .proy .punto { align-self: flex-start; }
+        @media (max-width: 900px) {
+          .rejilla.proy { grid-template-columns: repeat(2, 1fr); }
+          .proy .card, .proy .card:nth-child(4) { grid-column: auto; }
+          .proy .card:nth-child(5) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+        }
+        @media (max-width: 600px) {
+          .rejilla.proy { grid-template-columns: 1fr; grid-auto-rows: auto; }
+          .proy .card:nth-child(5) { grid-column: auto; width: auto; }
+        }
+        @media (prefers-reduced-motion: reduce) { .thumb :global(img) { transition: none; } .proy .card:hover .thumb :global(img) { transform: none; } }
+
+        /* Ponencia y galería de certificados */
+        .pon-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
+        .pon-puntos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+        .pon-puntos li { background: #fff; border: 1px solid rgba(5,17,30,0.08); border-radius: 14px; padding: 14px 16px; box-shadow: 0 8px 22px rgba(5,17,30,0.04); }
+        .pon-puntos strong { display: block; font-size: 15px; color: #05111e; margin-bottom: 4px; }
+        .pon-puntos p { margin: 0 0 8px; font-size: 13.5px; line-height: 1.6; color: #33414d; }
+        .pon-puntos a { font-size: 12.5px; font-weight: 700; color: #0b5f75; text-decoration: none; }
+        .pon-puntos a:hover { text-decoration: underline; }
+        .pon-cert { display: flex; align-items: center; gap: 14px; background: #fff; border: 1px solid rgba(5,17,30,0.08); border-radius: 14px; padding: 12px; text-decoration: none; color: #05111e; transition: border-color 0.2s ease, transform 0.2s ease; }
+        .pon-cert:hover, .pon-cert:focus-visible { border-color: #04ebff; transform: translateY(-2px); }
+        .pon-cert .cert-mini { flex: 0 0 140px; margin: 0; }
+        .pon-cert strong { display: block; font-size: 14.5px; }
+        .pon-cert em { display: block; font-style: normal; font-size: 12.5px; color: #0b5f75; font-weight: 700; margin-top: 3px; }
+        .nota-pon { font-size: 12.5px; color: #526373; margin: 14px 0 0; }
+        .cert-mini { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 8px; overflow: hidden; background: #f4f7fa; border: 1px solid rgba(5,17,30,0.08); margin-bottom: 12px; }
+        .cert-mini :global(img) { object-fit: contain; }
+        .ver-pdf { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: #0b5f75; text-decoration: none; }
+        .ver-pdf:hover { text-decoration: underline; }
+        .grupo-cert .sub-h { margin: 28px 0 12px; }
+        @media (max-width: 860px) { .pon-grid { grid-template-columns: 1fr; } }
+        @media (prefers-reduced-motion: reduce) { .pon-cert { transition: none; } }
         .comp { display: flex; gap: 14px; align-items: flex-start; }
         .comp p { margin: 0; }
         .ico { font-size: 1.6rem; }
