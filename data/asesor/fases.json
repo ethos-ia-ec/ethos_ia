@@ -1,0 +1,137 @@
+[
+ {
+  "n": 0,
+  "nombre": "Fundamentos",
+  "entregables": [
+   "Reglas aplicables",
+   "Formato y plantilla",
+   "Protocolo IA",
+   "Gestor bibliográfico"
+  ],
+  "humanos": [
+   "Confirmar tema, autores, tutores y tipo de proyecto"
+  ]
+ },
+ {
+  "n": 1,
+  "nombre": "Investigación y decisiones",
+  "entregables": [
+   "Planteamiento",
+   "Búsqueda PRISMA",
+   "PDF artículos",
+   "Fichas de lectura",
+   "Matriz trabajos previos",
+   "Benchmarking",
+   "Matriz de alternativas",
+   "ADR",
+   "Requerimientos",
+   "Documento Avance 1",
+   "Presentación y video",
+   "Revisión de calidad"
+  ],
+  "humanos": [
+   "Descargar con la cuenta de la biblioteca los artículos que no son de acceso abierto (lista en 03_PDF_articulos)",
+   "Aprobar los ADR (arquitectura, lenguajes, componentes)"
+  ]
+ },
+ {
+  "n": 2,
+  "nombre": "Metodología y planificación",
+  "entregables": [
+   "Matriz de congruencia",
+   "Diseño de investigación",
+   "Instrumentos",
+   "Datos de campo",
+   "Línea base",
+   "Metodología de desarrollo",
+   "Cronograma y sprints",
+   "Repositorio",
+   "Documento Avance 2",
+   "Videos",
+   "Revisión de calidad"
+  ],
+  "humanos": [
+   "Aplicar encuestas y entrevistas reales y subir las respuestas a 04_Datos_de_campo",
+   "Grabar el video del escenario actual (3 a 5 min, con su voz)",
+   "Grabar el video del avance (5 a 8 min, rostro y voz)"
+  ]
+ },
+ {
+  "n": 3,
+  "nombre": "Diseño e implementación",
+  "entregables": [
+   "Estado del arte",
+   "Marco conceptual",
+   "Biblioteca del gestor",
+   "Diseño UML",
+   "Modelo de datos",
+   "Código",
+   "Auditoría de arquitectura",
+   "Evidencias de desarrollo",
+   "Documento Avance 3",
+   "Revisión de calidad"
+  ],
+  "humanos": [
+   "Exportar la biblioteca de Zotero o Mendeley y la captura del gestor"
+  ]
+ },
+ {
+  "n": 4,
+  "nombre": "Pruebas seguridad y entrega",
+  "entregables": [
+   "Plan de pruebas",
+   "Pruebas funcionales",
+   "Seguridad",
+   "Base de datos",
+   "Rendimiento y estrés",
+   "Instalación automática",
+   "Gestión del proyecto",
+   "Auditoría de TI",
+   "Documento final",
+   "Versión liviana para similitud",
+   "Informe de similitud",
+   "Anexos autoría IA y docentes",
+   "Revisión de calidad"
+  ],
+  "humanos": [
+   "Correr el análisis oficial de similitud con la versión liviana y guardar el informe sin editar (máximo 5 %)",
+   "Firmar la declaración de autoría y el anexo de IA",
+   "Aportar cédula, fotografía vigente y fotos de las tutorías"
+  ]
+ },
+ {
+  "n": 5,
+  "nombre": "Sustentación y videos",
+  "entregables": [
+   "Artículo científico",
+   "Revista y justificación",
+   "Diapositivas",
+   "Guion",
+   "Banco de preguntas",
+   "Simulacros de tribunal",
+   "Video final",
+   "Revisión de calidad"
+  ],
+  "humanos": [
+   "Grabar el video técnico final (unos 15 min, todos los integrantes)",
+   "Ensayar la disertación completa cada integrante"
+  ]
+ },
+ {
+  "n": 6,
+  "nombre": "Cierre y cumplimiento",
+  "entregables": [
+   "Manual técnico",
+   "Manual de usuario",
+   "Manual de arquitectura",
+   "CI/CD",
+   "Prueba en máquina limpia",
+   "Revisión de rastros de IA",
+   "Carpeta final",
+   "Matriz de cumplimiento total"
+  ],
+  "humanos": [
+   "Autorizar commit, publicación en GitHub y subida a Drive"
+  ]
+ }
+]

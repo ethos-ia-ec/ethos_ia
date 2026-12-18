@@ -13,7 +13,7 @@ const CSP = [
   "img-src 'self' data: https://*.supabase.co https://i.ytimg.com https://*.googleusercontent.com https://avatars.githubusercontent.com https://*.fbsbx.com",
   "media-src 'self' https://*.supabase.co",
   "frame-src https://www.youtube-nocookie.com https://player.vimeo.com",
-  "connect-src 'self' https://*.supabase.co",
+  "connect-src 'self' https://*.supabase.co https://api.anthropic.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

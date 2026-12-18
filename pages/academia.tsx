@@ -67,7 +67,8 @@ export default function Academia() {
           manos de quien investiga.
         </p>
         <div className="acciones">
-          <a className="btn primario" href={REPO} target="_blank" rel="noopener noreferrer">Descargar en GitHub →</a>
+          <Link className="btn primario" href="/academia/asesor">Ingresar al asesor de titulación →</Link>
+          <a className="btn" href={REPO} target="_blank" rel="noopener noreferrer">Descargar en GitHub</a>
           <a className="btn" href="#instalar">Cómo instalar</a>
         </div>
       </header>
@@ -146,9 +147,9 @@ powershell -ExecutionPolicy Bypass -File instalar.ps1`}</pre>
         h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); line-height: 1.2; margin: 14px 0 0; max-width: 22ch; text-wrap: balance; }
         .hero p { color: var(--c-claro-2); line-height: 1.7; max-width: 62ch; margin: 18px 0 0; }
         .acciones { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-        .btn { padding: 12px 20px; border-radius: 999px; border: 1px solid var(--c-azul-3); color: var(--c-claro); font-size: 14px; font-weight: 600; }
-        .btn.primario { background: var(--c-cian); color: var(--c-azul); border-color: var(--c-cian); }
-        .btn:focus-visible { outline: 2px solid var(--c-cian); outline-offset: 2px; }
+        .acciones :global(.btn) { padding: 12px 20px; border-radius: 999px; border: 1px solid var(--c-azul-3); color: var(--c-claro); font-size: 14px; font-weight: 600; }
+        .acciones :global(.btn.primario) { background: var(--c-cian); color: var(--c-azul); border-color: var(--c-cian); }
+        .acciones :global(.btn:focus-visible) { outline: 2px solid var(--c-cian); outline-offset: 2px; }
         .cuerpo { max-width: 960px; margin: -28px auto 0; padding: 0 24px 72px; }
         section { margin-top: 40px; scroll-margin-top: 96px; }
         h2 { font-size: 1.4rem; margin: 0 0 8px; }
