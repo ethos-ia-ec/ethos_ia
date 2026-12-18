@@ -303,6 +303,7 @@ function Hero() {
             <a className="btn primario" href={WHATSAPP_ACADEMICO} target="_blank" rel="noopener noreferrer">Agendar una asesoría</a>
             <a className="btn" href="#areas">Explorar las áreas</a>
             <Link className="btn" href="/academico/portafolio">Ver proyectos →</Link>
+            <Link className="btn" href="/academia/asesor">Asesor de titulación en línea</Link>
           </div>
         </div>
       </div>
@@ -609,7 +610,8 @@ export default function Academico() {
               <h2 className="claro-t">Ethos IA <em>Academia</em>: nuestras metodologías, abiertas a la comunidad científica</h2>
               <p className="tenue">75 metodologías y un servidor MCP que funcionan con Claude, GPT, Gemini, DeepSeek, Qwen o un modelo local. Licencia MIT.</p>
               <div className="acciones">
-                <Link className="btn primario" href="/academia">Conocer el kit</Link>
+                <Link className="btn primario" href="/academia/asesor">Ingresar al asesor de titulación</Link>
+                <Link className="btn" href="/academia">Conocer el kit</Link>
               </div>
             </Reveal>
             <Reveal className="terminal" delay={120}>
