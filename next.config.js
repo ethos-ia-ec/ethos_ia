@@ -41,7 +41,10 @@ const nextConfig = {
   ...(process.env.DOCKER_BUILD === '1' ? { output: 'standalone' } : {}),
 
   async redirects() {
-    return [{ source: '/privacidad.html', destination: '/privacidad', permanent: true }];
+    return [
+      { source: '/privacidad.html', destination: '/privacidad', permanent: true },
+      { source: '/academia/asesor', destination: '/academico/asesor', permanent: true },
+    ];
   },
   async headers() {
     return [

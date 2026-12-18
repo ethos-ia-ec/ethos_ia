@@ -67,7 +67,7 @@ export default function Academia() {
           manos de quien investiga.
         </p>
         <div className="acciones">
-          <Link className="btn primario" href="/academia/asesor">Ingresar al asesor de titulación →</Link>
+          <Link className="btn primario" href="/academico/asesor">Ingresar al asesor de titulación →</Link>
           <a className="btn" href={REPO} target="_blank" rel="noopener noreferrer">Descargar en GitHub</a>
           <a className="btn" href="#instalar">Cómo instalar</a>
         </div>
