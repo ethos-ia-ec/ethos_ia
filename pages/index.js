@@ -9,7 +9,8 @@ import EfectosInteractivos from '../components/home/EfectosInteractivos';
 import Palabras from '../components/home/Palabras';
 import Faq from '../components/home/Faq';
 import Marquee from '../components/home/Marquee';
-import ProcesoInteractivo from '../components/home/ProcesoInteractivo';
+import Portada from '../components/home/Portada';
+import Tarjetas from '../components/home/Tarjetas';
 import Header from '../components/home/Header';
 import { organizacion, sitioWeb } from '../lib/seo';
 import IntroCubo from '../components/home/IntroCubo';
@@ -79,8 +80,6 @@ const SOCIAL_ICONS = {
   email: <path d="M3 5.5A2.5 2.5 0 0 1 5.5 3h13A2.5 2.5 0 0 1 21 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5v-13Zm2.2.3 6.8 5.1 6.8-5.1H5.2ZM19 7.4l-6.7 5-.6.4-.6-.4L4.4 7.4V18.5c0 .6.4 1 1 1h13c.6 0 1-.4 1-1V7.4Z" />,
 };
 
-const TRUST = ['Más de 5 años de experiencia', 'Empresa constituida en Ecuador', 'Alineados a la LOPDP'];
-
 const INGENIERIA = [
   {
     titulo: 'Paneles de los laboratorios',
@@ -137,26 +136,28 @@ const ACADEMICO = [
 
 const SERVICIOS = [
   {
-    n: '01',
-    icon: 'zap',
-    title: 'Adopción de IA y automatización de procesos',
-    text: 'Identificamos qué procesos de tu empresa pueden automatizarse con inteligencia artificial e implementamos asistentes, agentes y flujos inteligentes integrados a tus sistemas actuales, con seguridad y privacidad desde el diseño.',
+    num: '01',
+    titulo: 'Adopción de IA y automatización de procesos',
+    texto: 'Identificamos qué procesos de tu empresa pueden automatizarse con inteligencia artificial e implementamos asistentes, agentes y flujos inteligentes integrados a tus sistemas actuales, con seguridad y privacidad desde el diseño.',
     items: ['Diagnóstico de procesos automatizables', 'Asistentes y agentes de IA para tu operación', 'Integración segura con tus sistemas y datos'],
+    imagen: '/home/servicio-automatizacion.jpg',
+    alt: 'Brazo robótico que ordena paneles de datos alrededor de un núcleo de luz',
   },
   {
-    n: '02',
-    icon: 'shield',
-    featured: true,
-    title: 'Auditoría de IA y ciberseguridad',
-    text: 'Revisamos cómo se ha implementado la inteligencia artificial dentro de tus procesos y detectamos las brechas que un ciberdelincuente podría explotar para acceder a tus datos, manipular tus sistemas o afectar tu operación.',
+    num: '02',
+    titulo: 'Auditoría de IA y ciberseguridad',
+    texto: 'Revisamos cómo se ha implementado la inteligencia artificial dentro de tus procesos y detectamos las brechas que un ciberdelincuente podría explotar para acceder a tus datos, manipular tus sistemas o afectar tu operación.',
     items: ['Evaluación de riesgos y vulnerabilidades', 'Pruebas de fuga de datos y manipulación de modelos', 'Informe ejecutivo con plan de remediación'],
+    imagen: '/home/servicio-auditoria.jpg',
+    alt: 'Brazo robótico que escanea una esfera de cristal protegida y aísla una amenaza',
   },
   {
-    n: '03',
-    icon: 'scale',
-    title: 'Gobernanza y ética de IA',
-    text: 'Establecemos políticas de uso responsable, criterios de transparencia y supervisión humana, y alineamos el tratamiento de datos con la Ley Orgánica de Protección de Datos Personales (LOPDP) del Ecuador.',
+    num: '03',
+    titulo: 'Gobernanza y ética de IA',
+    texto: 'Establecemos políticas de uso responsable, criterios de transparencia y supervisión humana, y alineamos el tratamiento de datos con la Ley Orgánica de Protección de Datos Personales (LOPDP) del Ecuador.',
     items: ['Políticas de uso responsable de IA', 'Protección de datos y cumplimiento de la LOPDP', 'Capacitación para equipos directivos y operativos'],
+    imagen: '/home/servicio-gobernanza.jpg',
+    alt: 'Una mano humana y una robótica sostienen juntas una balanza de cristal',
   },
 ];
 
@@ -188,10 +189,34 @@ const VALORES = [
 ];
 
 const PROCESO = [
-  ['01', 'Diagnóstico', 'Mapeamos tus procesos, los datos que manejan y cómo se utiliza hoy la inteligencia artificial en tu empresa, para identificar oportunidades de automatización y riesgos reales antes de invertir.'],
-  ['02', 'Diseño seguro', 'Definimos la solución con seguridad y privacidad desde el diseño: qué automatizar, qué datos intervienen, quién accede a ellos y qué controles se aplican.'],
-  ['03', 'Implementación', 'Desplegamos de forma iterativa, con entregas visibles desde las primeras semanas, integración con tus sistemas y capacitación para que tu equipo adopte la solución con confianza.'],
-  ['04', 'Auditoría continua', 'Verificamos que todo funcione como fue diseñado: pruebas de seguridad, monitoreo y reportes periódicos para detectar y cerrar nuevas brechas a tiempo.'],
+  {
+    num: '01',
+    titulo: 'Diagnóstico',
+    texto: 'Mapeamos tus procesos, los datos que manejan y cómo se utiliza hoy la inteligencia artificial en tu empresa, para identificar oportunidades de automatización y riesgos reales antes de invertir.',
+    imagen: '/home/proceso-diagnostico.jpg',
+    alt: 'Androide que señala un diagrama de flujo de procesos proyectado a su alrededor',
+  },
+  {
+    num: '02',
+    titulo: 'Diseño seguro',
+    texto: 'Definimos la solución con seguridad y privacidad desde el diseño: qué automatizar, qué datos intervienen, quién accede a ellos y qué controles se aplican.',
+    imagen: '/home/proceso-diseno.jpg',
+    alt: 'Sensor robótico que proyecta luz sobre un núcleo rodeado de nodos en órbita',
+  },
+  {
+    num: '03',
+    titulo: 'Implementación',
+    texto: 'Desplegamos de forma iterativa, con entregas visibles desde las primeras semanas, integración con tus sistemas y capacitación para que tu equipo adopte la solución con confianza.',
+    imagen: '/home/proceso-implementacion.jpg',
+    alt: 'Mano robótica que encaja un módulo en una red de bloques conectados',
+  },
+  {
+    num: '04',
+    titulo: 'Auditoría continua',
+    texto: 'Verificamos que todo funcione como fue diseñado: pruebas de seguridad, monitoreo y reportes periódicos para detectar y cerrar nuevas brechas a tiempo.',
+    imagen: '/home/proceso-auditoria.jpg',
+    alt: 'Dos manos robóticas trabajan sobre un plano digital con un candado al centro',
+  },
 ];
 
 const ICON_PATHS = {
@@ -376,42 +401,7 @@ export default function Home() {
       <IntroCubo />
       <Header inicio />
 
-      <header className="hero" id="top">
-        <Image
-          src="/empresa/hero-cyborg-cube-v1.jpg"
-          alt="Androide humanoide junto al símbolo del cubo Ethos IA, sobre un fondo de red digital — investigación en inteligencia artificial responsable"
-          fill
-          priority
-          fetchPriority="high"
-          sizes="100vw"
-          className="hero-bg-img"
-        />
-        <div className="hero-scrim" />
-        <div className="hero-inner">
-          <div className="hero-content">
-            <span className="eyebrow">IA ÉTICA · AUTOMATIZACIÓN SEGURA · AUDITORÍA DE IA</span>
-            <h1>Inteligencia artificial ética y segura para que tu empresa crezca con confianza.</h1>
-            <p className="hero-sub">
-              Acompañamos a pequeñas y medianas empresas en la adopción de inteligencia artificial:
-              automatizamos sus procesos con seguridad desde el diseño y auditamos cada implementación
-              para cerrar las brechas que los ciberdelincuentes podrían explotar.
-            </p>
-            <div className="hero-actions">
-              <a className="hero-btn primary" href="#contacto">Agendar un diagnóstico</a>
-              <a className="hero-btn ghost" href="#servicios">Conocer los servicios</a>
-              <Link className="hero-btn eng" href="/plataforma">Ver Ethos Ingeniería <span className="hero-arr" aria-hidden="true">→</span></Link>
-            </div>
-            <ul className="hero-trust">
-              {TRUST.map((t) => (
-                <li key={t}>
-                  <Icon name="check" size={16} color="#04ebff" strokeWidth={2.2} />
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </header>
+      <Portada />
 
       <Cifras />
       <Marquee />
@@ -448,39 +438,13 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="servicios" id="servicios">
-        <Reveal as="span" className="section-label">SERVICIOS</Reveal>
-        <Reveal as="h2" className="section-title">
-          <Palabras texto={"Tres líneas de servicio para adoptar inteligencia artificial sin poner en riesgo tu operación"} />
-        </Reveal>
-        <div className="serv-grid">
-          {SERVICIOS.map((s, i) => (
-            <Reveal
-              as="article"
-              key={s.n}
-              className={`serv-card ${s.featured ? 'featured' : ''}`}
-              style={{ transitionDelay: `${i * 80}ms` }}
-            >
-              <div className="serv-head">
-                <span className="serv-icon">
-                  <Icon name={s.icon} size={26} color={s.featured ? '#04141e' : '#04ebff'} />
-                </span>
-                <span className="serv-num">{s.n}</span>
-              </div>
-              <h3>{s.title}</h3>
-              <p>{s.text}</p>
-              <ul className="serv-list">
-                {s.items.map((it) => (
-                  <li key={it}>
-                    <Icon name="check" size={16} color={s.featured ? '#04ebff' : '#0b5f75'} strokeWidth={2.2} />
-                    {it}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <Tarjetas
+        id="servicios"
+        etiqueta="SERVICIOS"
+        titulo="Tres líneas de servicio para adoptar inteligencia artificial sin poner en riesgo tu operación"
+        tarjetas={SERVICIOS}
+        cta={{ href: '#contacto', texto: 'Cuéntanos tu caso' }}
+      />
 
       <section className="ing" id="ingenieria">
         <Reveal as="span" className="section-label">ETHOS INGENIERÍA</Reveal>
@@ -655,11 +619,7 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className="proceso">
-        <Reveal as="span" className="section-label">CÓMO TRABAJAMOS</Reveal>
-        <Reveal as="h2" className="section-title"><Palabras texto={"Una metodología clara, de principio a fin"} /></Reveal>
-        <ProcesoInteractivo pasos={PROCESO} />
-      </section>
+      <Tarjetas etiqueta="CÓMO TRABAJAMOS" titulo="Una metodología clara, de principio a fin" tarjetas={PROCESO} />
 
       <section className="faq-sec" id="preguntas">
         <Reveal as="span" className="section-label">PREGUNTAS FRECUENTES</Reveal>
@@ -864,69 +824,6 @@ export default function Home() {
         }
         :global(.section-title.light) { color: #eaf2f8; }
 
-        /* ── Hero ───────────────────────────────────────────────────── */
-        .hero { position: relative; min-height: 100vh; min-height: 100svh; padding-top: 72px; box-sizing: border-box; display: flex; align-items: center; overflow: hidden; background: #05111e; }
-        :global(.hero-bg-img) {
-          object-fit: cover; object-position: 100% 50%; z-index: 0;
-        }
-        .hero-scrim {
-          position: absolute; inset: 0; z-index: 1;
-          background:
-            linear-gradient(to right, rgba(5,17,30,0.96) 0%, rgba(5,17,30,0.78) 30%, rgba(5,17,30,0.32) 58%, rgba(5,17,30,0.18) 100%),
-            radial-gradient(circle at 20% 75%, rgba(4,235,255,0.12), transparent 34%),
-            radial-gradient(circle at 6% 12%, rgba(15,88,118,0.10), transparent 24%);
-        }
-        .hero-inner { position: relative; z-index: 2; width: 100%; padding: 40px 48px 40px; }
-        .hero-content { max-width: 640px; }
-        .hero .eyebrow { font-weight: 400; }
-        .hero h1 {
-          font-family: var(--font-brand), sans-serif; font-size: clamp(2.1rem, 3.8vw, 3.2rem); line-height: 1.12;
-          font-weight: 600; margin: 16px 0 0; color: #eaf2f8; text-wrap: balance;
-          letter-spacing: -0.02em;
-        }
-        .hero-sub { font-size: 16px; line-height: 1.7; color: #d3dde8; margin: 22px 0 0; max-width: 52ch; }
-        .hero-actions { display: flex; gap: 16px; margin-top: 38px; flex-wrap: wrap; }
-        .hero-btn {
-          display: inline-flex; align-items: center; justify-content: center;
-          padding: 13px 26px; border-radius: 999px; font-weight: 700; font-size: 14px;
-          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-        }
-        .hero-btn.primary {
-          background: linear-gradient(135deg, #7df3ff 0%, #04ebff 100%);
-          color: #04141e; box-shadow: 0 18px 32px rgba(4, 235, 255, 0.18);
-        }
-        .hero-btn.primary:hover {
-          transform: translateY(-2px); background: linear-gradient(135deg, #a5f5ff 0%, #6deeff 100%);
-          box-shadow: 0 20px 36px rgba(4, 235, 255, 0.22);
-        }
-        .hero-btn.ghost {
-          border: 1px solid rgba(234,242,248,0.35); color: #eaf2f8; background: rgba(255,255,255,0.015);
-        }
-        .hero-actions :global(.hero-btn) {
-          display: inline-flex; align-items: center; justify-content: center;
-          padding: 13px 26px; border-radius: 999px; font-weight: 700; font-size: 14px;
-          transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
-        }
-        .hero-actions :global(.hero-btn.eng) {
-          border: 1px solid transparent; color: #eaf2f8; gap: 8px; text-decoration: none;
-          background: linear-gradient(#08182a, #08182a) padding-box, linear-gradient(135deg, #04ebff, #7aa7ff) border-box;
-        }
-        .hero-actions :global(.hero-btn.eng:hover) { transform: translateY(-2px); color: #04ebff; box-shadow: 0 14px 30px rgba(4,235,255,0.18); }
-        .hero-arr { display: inline-block; transition: transform 0.25s ease; }
-        .hero-actions :global(.hero-btn.eng:hover) .hero-arr { transform: translateX(4px); }
-        .hero-btn.ghost:hover { border-color: #04ebff; color: #04ebff; box-shadow: 0 10px 26px rgba(4,235,255,0.10); }
-        .hero-trust { list-style: none; padding: 0; margin: 36px 0 0; display: flex; flex-wrap: wrap; gap: 12px 26px; }
-        .hero-trust li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: #c3d2de; }
-
-        @media (max-width: 760px) {
-          :global(.hero-bg-img) { display: none; }
-          .hero-scrim {
-            background:
-              radial-gradient(ellipse 55% 70% at 78% 45%, rgba(4,235,255,0.16), transparent 65%),
-              radial-gradient(ellipse 45% 60% at 15% 85%, rgba(43,135,173,0.08), transparent 65%);
-          }
-        }
-
         /* ── El desafío ─────────────────────────────────────────────── */
         .desafio { padding: 96px 48px 72px; background: #ffffff; }
         .desafio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1140px; margin: 0 auto; }
@@ -934,7 +831,7 @@ export default function Home() {
         .desafio-tag { display: block; font-family: var(--font-brand), sans-serif; font-size: 11px; letter-spacing: 0.16em; font-weight: 700; color: #0b5f75; margin-bottom: 14px; }
         :global(.desafio-item) p { font-size: 14.5px; color: #33414d; line-height: 1.75; margin: 0; }
 
-        /* ── Servicios ──────────────────────────────────────────────── */
+        /* ── Ingeniería y Académico ─────────────────────────────────── */
         .ing { padding: 96px 48px; background: #05111e; color: #eaf2f8; }
         .ing :global(.section-label) { color: #04ebff; }
         .ing :global(.section-title) { color: #eaf2f8; }
@@ -957,33 +854,6 @@ export default function Home() {
         .desafio-grid :global(.desafio-item) { position: relative; transition: transform 0.25s ease, box-shadow 0.25s ease; }
         .desafio-grid :global(.desafio-item:hover) { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(5,17,30,0.12); }
         .desafio-tag { display: inline-flex; align-items: center; gap: 8px; }
-        .servicios { padding: 96px 48px; background: #eef4f9; }
-        .serv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; max-width: 1180px; margin: 0 auto; align-items: stretch; }
-        :global(.serv-card) {
-          position: relative; display: flex; flex-direction: column; gap: 18px; overflow: hidden;
-          padding: 40px 34px 34px; border-radius: 22px; background: #ffffff;
-          border: 1px solid rgba(5,17,30,0.08);
-          box-shadow: 0 18px 40px rgba(5,17,30,0.06);
-          transition: transform 0.35s cubic-bezier(0.16,1,0.3,1), box-shadow 0.35s ease, opacity 0.65s cubic-bezier(0.16,1,0.3,1);
-        }
-        :global(.serv-card.in:hover) { transform: translateY(-4px); box-shadow: 0 26px 56px rgba(5,17,30,0.12); }
-        /* Degradado tomado de las caras del cubo del logotipo (#08283c → #05111e). */
-        :global(.serv-card.featured) { background: linear-gradient(160deg, #08283c 0%, #05111e 100%); border-color: rgba(4,235,255,0.28); box-shadow: 0 26px 60px rgba(5,17,30,0.28); }
-        :global(.serv-card)::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg, #04ebff, #0b5f75); opacity: 0.85; }
-        .serv-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
-        .serv-icon { width: 56px; height: 56px; border-radius: 16px; background: #05111e; display: flex; align-items: center; justify-content: center; }
-        :global(.serv-card.featured) .serv-icon { background: #04ebff; }
-        .serv-num { font-family: var(--font-brand), sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; color: #93a4b3; }
-        :global(.serv-card) h3 { font-family: var(--font-brand), sans-serif; font-size: 21px; line-height: 1.3; font-weight: 600; margin: 4px 0 0; color: #05111e; text-wrap: balance; min-height: 2.6em; }
-        :global(.serv-card) p { font-size: 14.5px; line-height: 1.75; color: #3e4d5a; margin: 0; }
-        :global(.serv-card.featured) h3 { color: #eaf2f8; }
-        :global(.serv-card.featured) p { color: #c3d2de; }
-        .serv-list { list-style: none; padding: 22px 0 0; margin: auto 0 0; display: flex; flex-direction: column; gap: 12px; border-top: 1px solid rgba(5,17,30,0.08); }
-        :global(.serv-card.featured) .serv-list { border-top-color: rgba(255,255,255,0.12); }
-        .serv-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; line-height: 1.5; color: #14202b; font-weight: 500; }
-        :global(.serv-card.featured) .serv-list li { color: #eaf2f8; }
-        .serv-list li :global(svg) { flex-shrink: 0; margin-top: 1px; }
-
         /* ── Enfoque ético ──────────────────────────────────────────── */
         .enfoque { display: flex; align-items: stretch; background: #05111e; color: #eaf2f8; }
         .enfoque-visual { position: relative; flex: 0 0 50%; max-width: 50%; aspect-ratio: 1376 / 768; order: 2; overflow: hidden; }
@@ -1050,14 +920,6 @@ export default function Home() {
         .valor-icon { width: 42px; height: 42px; border-radius: 12px; background: rgba(4,235,255,0.08); display: flex; align-items: center; justify-content: center; }
         .valor h3 { font-family: var(--font-brand), sans-serif; font-size: 16px; font-weight: 600; margin: 16px 0 6px; color: #eaf2f8; }
         .valor p { font-size: 13.5px; line-height: 1.65; color: #aebfcd; margin: 0; }
-
-        /* ── Cómo trabajamos ────────────────────────────────────────── */
-        .proceso { padding: 96px 48px; background: #f3f7fb; }
-        .proceso-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1180px; margin: 0 auto; }
-        :global(.proceso-item) { padding: 30px 26px; border-radius: 18px; background: #ffffff; border: 1px solid rgba(5,17,30,0.07); }
-        .proceso-num { font-family: var(--font-brand), sans-serif; font-size: 30px; color: #0b5f75; font-weight: 600; margin-bottom: 14px; }
-        :global(.proceso-item) h3 { font-family: var(--font-brand), sans-serif; font-size: 17px; font-weight: 600; margin: 0 0 8px; color: #05111e; }
-        :global(.proceso-item) p { font-size: 14px; color: #4a5866; line-height: 1.7; margin: 0; }
 
         /* ── Contacto ───────────────────────────────────────────────── */
         .contacto { padding: 96px 48px; background: #05111e; color: #eaf2f8; display: flex; justify-content: center; }
@@ -1142,35 +1004,29 @@ export default function Home() {
 
         /* ── Responsivo ─────────────────────────────────────────────── */
         @media (max-width: 1080px) {
-          .proceso-grid { grid-template-columns: 1fr 1fr; }
           .valores-grid { grid-template-columns: 1fr 1fr; }
           :global(.enfoque-copy) { padding: 48px 40px; }
         }
 
         @media (max-width: 900px) {
-          .hero-inner { padding: 40px 24px; }
-          .hero-content { max-width: none; }
-          .desafio-grid, .serv-grid, .mv-grid, .qf-row { grid-template-columns: 1fr; }
+          .desafio-grid, .mv-grid, .qf-row { grid-template-columns: 1fr; }
           .nos-inner { grid-template-columns: 1fr; gap: 44px; }
           .enfoque { flex-direction: column; }
           .enfoque-visual, :global(.enfoque-copy) { flex: 0 0 auto; max-width: 100%; order: initial; }
           :global(.enfoque-copy) { padding: 44px 24px 56px; }
           .foot-cols { grid-template-columns: 1fr 1fr; }
-          .desafio, .servicios, .ing, .nosotros, .mv, .proceso, .contacto, .faq-sec { padding: 72px 24px; }
+          .desafio, .ing, .nosotros, .mv, .contacto, .faq-sec { padding: 72px 24px; }
           :global(.section-title) { margin-bottom: 40px; }
           :global(.mv-card) { padding: 34px 28px; }
           :global(.mv-card) p { font-size: 16.5px; }
         }
 
         @media (max-width: 560px) {
-          .hero-inner { padding: 32px 18px; }
-          .desafio, .servicios, .ing, .nosotros, .mv, .proceso, .contacto, .faq-sec, .foot { padding-left: 20px; padding-right: 20px; }
-          .proceso-grid, .valores-grid, .principios { grid-template-columns: 1fr; }
+          .desafio, .ing, .nosotros, .mv, .contacto, .faq-sec, .foot { padding-left: 20px; padding-right: 20px; }
+          .valores-grid, .principios { grid-template-columns: 1fr; }
           .foot-cols { grid-template-columns: 1fr; gap: 28px; }
           .foot-top, .foot-bottom { flex-direction: column; align-items: flex-start; }
           :global(.section-title) { font-size: 1.4rem; }
-          :global(.serv-card) { padding: 34px 24px 28px; }
-          :global(.serv-card) h3 { min-height: 0; }
         }
 
         @media (prefers-reduced-motion: reduce) {

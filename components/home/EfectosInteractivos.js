@@ -8,10 +8,10 @@ import { useEffect } from 'react';
 //  - brillo que sigue al cursor en las secciones oscuras.
 // Todo se aplica con atributos data-* y propiedades CSS independientes de `transform`, así no pisa
 // las animaciones de aparición ni el estado de React. Se desactiva con «reducir movimiento».
-const TARJETAS = '.desafio-item, .serv-card, .mv-card, .valor, .ing-card, .nos-item';
+const TARJETAS = '.desafio-item, .mv-card, .valor, .ing-card, .nos-item';
 const MAGNETICOS = '.nav-cta, .nos-btn, .qf-submit, .ing-more a, .social-link';
 const PARALLAX = '.nos-img, .brand-banner-img';
-const ESCALONADOS = '.serv-list li, .principios li, .valor, .nos-item, .ing-card, .faq .item, .social-link';
+const ESCALONADOS = '.principios li, .valor, .nos-item, .ing-card, .faq .item, .social-link';
 const SECCIONES_OSCURAS = '.ing, .mv, .contacto, .cifras';
 
 export default function EfectosInteractivos() {
