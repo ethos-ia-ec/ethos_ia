@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { useState } from 'react';
+import { useLayoutEffect, useState } from 'react';
 import Header from '../../components/home/Header';
 import Reveal from '../../components/Reveal';
 import Seo from '../../components/Seo';
@@ -16,9 +16,9 @@ import { ALUMNOS, DOCUMENTOS } from '../../components/practicas/datos';
 import { migas } from '../../lib/seo';
 
 const PALABRAS = [
-  'Ciberseguridad', 'Soporte técnico', 'Redes', 'Desarrollo web', 'Bases de datos', 'Inteligencia artificial',
-  'Mesa de ayuda', 'Servidores', 'Calidad de software', 'Análisis forense', 'Automatización', 'Talento humano',
-  'Trabajo social', 'UNEMI', 'Cronograma', 'Tutor profesional', 'Informe final', 'Certificado',
+  'Soporte técnico', 'Certificados', 'Redes', 'Ciberseguridad', 'Software', 'Prácticas preprofesionales',
+  'Inteligencia artificial', 'Mesa de ayuda', 'Desarrollo web', 'Bases de datos', 'Servidores', 'Calidad de software',
+  'Análisis forense', 'Automatización', 'Talento humano', 'Trabajo social', 'UNEMI', 'Cronograma', 'Tutor profesional', 'Informe final',
 ];
 
 const HORAS = ALUMNOS.reduce((s, a) => s + a.horas, 0);
@@ -29,6 +29,27 @@ const CIFRAS = [
 ];
 export default function Practicas() {
   const [abierto, setAbierto] = useState<Abierto>(null);
+
+  // En monitores grandes toda la página es la de 1440 ampliada (solo en /practicas; se deshace al salir).
+  useLayoutEffect(() => {
+    const raiz = document.documentElement;
+    const escalar = () => {
+      const z = window.innerWidth >= 1800 ? Math.max(1, Math.min(window.innerWidth / 1440, window.innerHeight / 720)) : 1;
+      raiz.style.zoom = z > 1 ? String(z) : '';
+      raiz.classList.toggle('escalado', z > 1);
+      raiz.style.setProperty('--z', String(z));
+      raiz.style.setProperty('--ancho-ef', `${raiz.clientWidth / z}px`);
+    };
+    escalar();
+    window.addEventListener('resize', escalar);
+    return () => {
+      window.removeEventListener('resize', escalar);
+      raiz.style.zoom = '';
+      raiz.classList.remove('escalado');
+      raiz.style.removeProperty('--z');
+      raiz.style.removeProperty('--ancho-ef');
+    };
+  }, []);
 
   return (
     <div className="app">
@@ -63,7 +84,7 @@ export default function Practicas() {
                 <a className="btn" href="#procedimiento">Conocer el procedimiento</a>
               </div>
             </div>
-            <div className="globo" aria-hidden="true"><GloboConocimiento palabras={PALABRAS} fuenteMax={22} etiquetasDentro /></div>
+            <div className="globo" aria-hidden="true"><GloboConocimiento palabras={PALABRAS} etiquetasDentro pulsos /></div>
           </div>
         </section>
 
@@ -146,7 +167,7 @@ export default function Practicas() {
         h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(2rem, 4.8vw, 3.25rem); line-height: 1.12; margin: 0 auto 14px; max-width: 24ch; text-align: center; text-wrap: balance; }
         h2 em { font-style: normal; color: var(--c-teal); }
 
-        .hero { box-sizing: border-box; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 96px 0 24px; background: radial-gradient(70% 50% at 70% 60%, rgba(4, 235, 255, 0.1), transparent 70%), linear-gradient(160deg, var(--c-azul-profundo), var(--c-azul) 50%, #0a2236); color: var(--c-claro); }
+        .hero { box-sizing: border-box; isolation: isolate; min-height: calc(100svh / var(--z, 1)); display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 96px 0 24px; background: radial-gradient(70% 50% at 70% 60%, rgba(4, 235, 255, 0.1), transparent 70%), linear-gradient(160deg, var(--c-azul-profundo), var(--c-azul) 50%, #0a2236); color: var(--c-claro); }
         .texto { max-width: 640px; container-type: inline-size; }
         .eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 700 11px/1.3 var(--f-mono); letter-spacing: 0.16em; color: var(--c-cian); }
         .eyebrow i { width: 24px; height: 2px; background: var(--c-cian); }
@@ -163,7 +184,7 @@ export default function Practicas() {
         .acciones .btn { flex: 1 1 220px; }
         .btn.primario { background: var(--c-cian); border-color: var(--c-cian); color: var(--c-azul); box-shadow: var(--brillo-cian); }
         /* Cuadrado y dentro del contenedor: nunca lo cortan los bordes ni el alto de la pantalla. */
-        .globo { box-sizing: border-box; aspect-ratio: 1; width: min(100%, 560px, calc(100svh - 120px)); margin: 16px auto 0; }
+        .globo { box-sizing: border-box; aspect-ratio: 1; width: min(100%, 560px, calc(100svh / var(--z, 1) - 120px)); margin: 16px auto 0; }
 
         .stats { padding: 32px 0; background: linear-gradient(180deg, var(--c-azul-2), var(--c-azul)); border-top: 1px solid var(--c-azul-3); color: var(--c-claro); }
         .cifras { list-style: none; margin-block: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; text-align: center; }
@@ -180,11 +201,24 @@ export default function Practicas() {
         @media (min-width: 640px) { .cifras { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
         @media (min-width: 900px) {
           .hero > .ancho { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--gutter); }
-          .globo { width: min(100%, calc(100svh - 120px)); margin: 0; justify-self: end; }
+          .globo { width: min(100%, calc(100svh / var(--z, 1) - 120px)); margin: 0; justify-self: end; }
         }
-        @media (min-width: 1920px) { .app { --ancho: 1560px; } .texto { max-width: 760px; } .eyebrow { font-size: 14px; } .unemi { font-size: 16px; } .unemi, .acciones { max-width: 44rem; } .btn { min-height: 54px; font-size: 16px; } }
-        @media (min-width: 2560px) { .app { --ancho: 2080px; } .texto { max-width: 1000px; } .sub { font-size: 1.6rem; } .eyebrow { font-size: 18px; } .unemi { font-size: 20px; } .unemi, .acciones { max-width: 56rem; } .btn { min-height: 66px; font-size: 20px; } }
         @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+      `}</style>
+      {/* Con zoom, las reglas propias de pantallas grandes de los componentes compartidos duplicarían el tamaño. */}
+      <style jsx global>{`
+        html.escalado .app { --ancho: calc(var(--ancho-ef) * 0.828); }
+        html.escalado .app .angosto { max-width: calc(var(--ancho) * 0.966); }
+        html.escalado .hd-fila { max-width: calc(var(--ancho-ef) * 0.975); }
+        html.escalado .hd-link { padding: 9px 10px; }
+        html.escalado .app .cinta { padding: 56px 0 64px; }
+        html.escalado .app .pie { font-size: 14px; }
+        html.escalado .app .rej, html.escalado .app .legal { max-width: var(--ancho); }
+        html.escalado .app .marca { font-size: 22px; }
+        html.escalado .app .pie h2 { font-size: 13px; }
+        html.escalado .app .legal { font-size: 12px; }
+        html.escalado .app img.visor { max-width: clamp(460px, calc(var(--ancho-ef) * 0.34), 640px); }
+        html.escalado dialog { height: calc(92vh / var(--z)); max-height: calc(96vh / var(--z)); }
       `}</style>
     </div>
   );
