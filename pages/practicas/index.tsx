@@ -12,7 +12,7 @@ import Procedimiento from '../../components/practicas/Procedimiento';
 import Postulacion from '../../components/practicas/Postulacion';
 import Visor, { type Abierto } from '../../components/practicas/Visor';
 import { Canales, Redes, WHATSAPP_PRACTICAS } from '../../components/practicas/Contacto';
-import { ALUMNOS } from '../../components/practicas/datos';
+import { ALUMNOS, DOCUMENTOS } from '../../components/practicas/datos';
 import { migas } from '../../lib/seo';
 
 const PALABRAS = [
@@ -23,9 +23,9 @@ const PALABRAS = [
 
 const HORAS = ALUMNOS.reduce((s, a) => s + a.horas, 0);
 const CIFRAS = [
-  { valor: String(ALUMNOS.length), etiqueta: 'estudiantes de la UNEMI' },
-  { valor: HORAS.toLocaleString('es-EC'), etiqueta: 'horas de práctica' },
-  { valor: String(ALUMNOS.reduce((n, a) => n + Object.keys(a.documentos).length, 0)), etiqueta: 'documentos para consultar' },
+  { valor: HORAS.toLocaleString('es-EC'), etiqueta: 'horas de práctica documentadas' },
+  { valor: String(ALUMNOS.reduce((n, a) => n + Object.keys(a.documentos).length, 0)), etiqueta: 'documentos que puede revisar' },
+  { valor: String(DOCUMENTOS.length), etiqueta: 'etapas con respaldo documental' },
 ];
 export default function Practicas() {
   const [abierto, setAbierto] = useState<Abierto>(null);
@@ -52,15 +52,19 @@ export default function Practicas() {
               </p>
               <p className="unemi">
                 <Image src="/academico/aliados-borrador/unemi-actual.png" alt="" width={64} height={64} />
-                <span>Ya hemos recibido estudiantes de la <strong>Universidad Estatal de Milagro</strong>.</span>
+                <span>
+                  <strong className="anios">Más de 5 años de experiencia formando practicantes</strong>
+                  Ya hemos recibido estudiantes de la <strong>Universidad Estatal de Milagro</strong>.{' '}
+                  <a href="#evidencias">Revise la evidencia antes de postular</a>.
+                </span>
               </p>
               <div className="acciones">
                 <a className="btn primario" href="#postule">Quiero postular</a>
                 <a className="btn" href="#procedimiento">Conocer el procedimiento</a>
               </div>
             </div>
+            <div className="globo" aria-hidden="true"><GloboConocimiento palabras={PALABRAS} fuenteMax={22} etiquetasDentro /></div>
           </div>
-          <div className="globo" aria-hidden="true"><GloboConocimiento palabras={PALABRAS} /></div>
         </section>
 
         <section className="stats" aria-label="Prácticas en cifras">
@@ -136,32 +140,35 @@ export default function Practicas() {
 
       <style jsx>{`
         .app { --ancho: var(--ancho-max); min-height: 100vh; background: var(--c-fondo); color: var(--c-texto); font-family: var(--font-brand), -apple-system, sans-serif; overflow-x: clip; }
-        .ancho { box-sizing: border-box; width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 0 16px; }
+        /* El contenido (sin el margen lateral) mide --ancho, igual que el pie. */
+        .ancho { box-sizing: border-box; width: 100%; max-width: calc(var(--ancho) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
         section { position: relative; padding: 56px 0; scroll-margin-top: 72px; }
         h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(2rem, 4.8vw, 3.25rem); line-height: 1.12; margin: 0 auto 14px; max-width: 24ch; text-align: center; text-wrap: balance; }
         h2 em { font-style: normal; color: var(--c-teal); }
 
-        .hero { box-sizing: border-box; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 96px 0 8px; background: radial-gradient(70% 50% at 70% 60%, rgba(4, 235, 255, 0.1), transparent 70%), linear-gradient(160deg, var(--c-azul-profundo), var(--c-azul) 50%, #0a2236); color: var(--c-claro); }
-        .hero > .ancho { z-index: 1; }
-        .texto { max-width: 640px; }
+        .hero { box-sizing: border-box; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; padding: 96px 0 24px; background: radial-gradient(70% 50% at 70% 60%, rgba(4, 235, 255, 0.1), transparent 70%), linear-gradient(160deg, var(--c-azul-profundo), var(--c-azul) 50%, #0a2236); color: var(--c-claro); }
+        .texto { max-width: 640px; container-type: inline-size; }
         .eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 700 11px/1.3 var(--f-mono); letter-spacing: 0.16em; color: var(--c-cian); }
         .eyebrow i { width: 24px; height: 2px; background: var(--c-cian); }
-        h1 { font-size: clamp(2.1rem, 9.4vw, 4.6rem); line-height: 1.04; letter-spacing: -0.02em; margin: 12px 0 0; }
+        h1 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; font-size: clamp(2rem, 10.4cqi, 7rem); line-height: 1.08; letter-spacing: -0.01em; margin: 12px 0 0; }
         h1 span { display: block; color: var(--c-cian); }
         .sub { color: var(--c-claro-2); font-size: clamp(0.95rem, 1.6vw, 1.2rem); line-height: 1.6; margin: 14px 0 0; max-width: 56ch; }
-        .unemi { display: flex; align-items: center; gap: 12px; margin: 18px 0 0; padding: 10px 14px; max-width: 54ch; border-radius: var(--r-lg); background: rgba(10, 27, 43, 0.82); border: 1px solid var(--c-azul-3); font-size: 13.5px; line-height: 1.5; color: var(--c-claro-2); }
+        .unemi { display: flex; align-items: center; gap: 12px; margin: 18px 0 0; padding: 10px 14px; max-width: 36rem; border-radius: var(--r-lg); background: rgba(10, 27, 43, 0.82); border: 1px solid var(--c-azul-3); font-size: 13.5px; line-height: 1.5; color: var(--c-claro-2); }
+        .anios { display: block; font-size: 1.15em; color: var(--c-cian); }
+        .unemi a { color: var(--c-claro); font-weight: 700; text-underline-offset: 3px; }
         .unemi :global(img) { flex: none; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); }
-        .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+        .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; max-width: 36rem; }
         .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: var(--r-pill); border: 1px solid var(--c-azul-3); color: var(--c-claro); font-weight: 700; font-size: 14px; text-decoration: none; transition: transform var(--d-rapida), border-color var(--d-rapida); }
         .btn:hover { transform: translateY(-2px); border-color: var(--c-cian); }
-        .acciones .btn { flex: 0 1 280px; }
+        .acciones .btn { flex: 1 1 220px; }
         .btn.primario { background: var(--c-cian); border-color: var(--c-cian); color: var(--c-azul); box-shadow: var(--brillo-cian); }
-        .globo { position: relative; flex: 1 1 auto; min-height: 260px; }
+        /* Cuadrado y dentro del contenedor: nunca lo cortan los bordes ni el alto de la pantalla. */
+        .globo { box-sizing: border-box; aspect-ratio: 1; width: min(100%, 560px, calc(100svh - 120px)); margin: 16px auto 0; }
 
         .stats { padding: 32px 0; background: linear-gradient(180deg, var(--c-azul-2), var(--c-azul)); border-top: 1px solid var(--c-azul-3); color: var(--c-claro); }
-        .cifras { list-style: none; margin-block: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        .cifras { list-style: none; margin-block: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; text-align: center; }
         .cifras :global(.cifra) { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: var(--r-lg); background: rgba(10, 27, 43, 0.78); border: 1px solid var(--c-azul-3); }
-        .cifras strong { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1; color: var(--c-cian); font-variant-numeric: tabular-nums; }
+        .cifras strong { font-size: clamp(1.8rem, 5vw, 2.8rem); line-height: 1; color: var(--c-cian); font-variant-numeric: lining-nums tabular-nums; }
         .cifras span { font-size: 13px; line-height: 1.4; color: var(--c-claro-2); }
 
         .oscuro { background: var(--c-azul); color: var(--c-claro); }
@@ -170,17 +177,13 @@ export default function Practicas() {
         .intro { max-width: 60ch; margin: 0 auto 28px; padding: 0 16px; text-align: center; line-height: 1.6; color: var(--c-claro-2); }
         .angosto { max-width: clamp(1140px, 68vw, 1600px); }
 
-        @media (min-width: 640px) { .ancho { padding: 0 var(--gutter); } }
+        @media (min-width: 640px) { .cifras { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
         @media (min-width: 900px) {
-          .hero { padding: 110px 0 40px; }
-          .texto { max-width: min(600px, 50%); }
-          h1 { font-size: 3.5rem; }
-          .globo { position: absolute; z-index: 0; top: 64px; bottom: 0; left: 52%; right: -6%; min-height: 0; }
-          .cifras { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+          .hero > .ancho { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--gutter); }
+          .globo { width: min(100%, calc(100svh - 120px)); margin: 0; justify-self: end; }
         }
-        @media (min-width: 1280px) { h1 { font-size: 4.8rem; } .globo { left: 62%; right: -8%; } }
-        @media (min-width: 1920px) { .app { --ancho: 1560px; } h1 { font-size: 6.4rem; } .texto { max-width: min(820px, 50%); } }
-        @media (min-width: 2560px) { .app { --ancho: 2080px; } h1 { font-size: 7.6rem; } .sub { font-size: 1.6rem; } .texto { max-width: min(1040px, 50%); } }
+        @media (min-width: 1920px) { .app { --ancho: 1560px; } .texto { max-width: 760px; } .eyebrow { font-size: 14px; } .unemi { font-size: 16px; } .unemi, .acciones { max-width: 44rem; } .btn { min-height: 54px; font-size: 16px; } }
+        @media (min-width: 2560px) { .app { --ancho: 2080px; } .texto { max-width: 1000px; } .sub { font-size: 1.6rem; } .eyebrow { font-size: 18px; } .unemi { font-size: 20px; } .unemi, .acciones { max-width: 56rem; } .btn { min-height: 66px; font-size: 20px; } }
         @media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
       `}</style>
     </div>

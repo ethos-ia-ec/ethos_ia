@@ -66,7 +66,7 @@ const RED = construir();
 
 type Etiqueta = { nodo: number; texto: string; nacio: number; lado: number };
 
-export default function GloboConocimiento({ className = '', palabras = PALABRAS }: { className?: string; palabras?: string[] }) {
+export default function GloboConocimiento({ className = '', palabras = PALABRAS, fuenteMax = 15, etiquetasDentro = false }: { className?: string; palabras?: string[]; fuenteMax?: number; etiquetasDentro?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -165,7 +165,7 @@ export default function GloboConocimiento({ className = '', palabras = PALABRAS 
         }
         while (etiquetas.length > 3) etiquetas.shift();
       }
-      const fs = Math.max(11, Math.min(15, R * 0.055));
+      const fs = Math.max(11, Math.min(fuenteMax, R * 0.055));
       ctx.font = `600 ${fs}px Sora, system-ui, sans-serif`;
       ctx.textBaseline = 'middle';
       for (let k = etiquetas.length - 1; k >= 0; k -= 1) {
@@ -178,7 +178,7 @@ export default function GloboConocimiento({ className = '', palabras = PALABRAS 
         if (aparicion <= 0) continue;
         const color = COLORES[RED.nodos[e.nodo].c];
         const ex = p.x + e.lado * R * 0.32;
-        const ey = p.y - R * 0.16;
+        const ey = etiquetasDentro ? Math.max(fs, p.y - R * 0.16) : p.y - R * 0.16; // el fondo de la etiqueta no sale por arriba
         ctx.globalAlpha = aparicion * 0.8;
         ctx.strokeStyle = color;
         ctx.lineWidth = 1;
@@ -237,7 +237,7 @@ export default function GloboConocimiento({ className = '', palabras = PALABRAS 
       document.removeEventListener('visibilitychange', alVisibilidad);
       window.removeEventListener('pointermove', alMover);
     };
-  }, [palabras]);
+  }, [palabras, fuenteMax, etiquetasDentro]);
 
   return (
     <canvas ref={ref} className={className} aria-hidden="true" style={{ display: 'block', width: '100%', height: '100%' }} />
