@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { REDES_EMPRESA } from '../../lib/seo';
 import { WHATSAPP_ACADEMICO } from '../../lib/academico';
 import CintaUniversidades from './CintaUniversidades';
@@ -33,10 +34,11 @@ const ENLACES = [
 ];
 
 // Pie de las páginas de Ethos Académico: secciones, contacto y redes oficiales de la empresa.
-export default function PieAcademico() {
+export default function PieAcademico({ division = 'Académico', texto = 'División de investigación científica de Ethos IA. Formación, asesoría y acompañamiento con rigor y ética.', cinta = <CintaUniversidades />, comunidad = true, whatsapp = WHATSAPP_ACADEMICO }: { division?: string; texto?: string; cinta?: ReactNode; comunidad?: boolean; whatsapp?: string }) {
   return (
     <>
-    <CintaUniversidades />
+    {cinta}
+    {comunidad && (
     <section className="comunidad" aria-labelledby="comunidad-titulo">
       <div className="com-ancho">
         <h2 id="comunidad-titulo">Únete a nuestra <em>comunidad</em> en WhatsApp</h2>
@@ -54,12 +56,13 @@ export default function PieAcademico() {
         </ul>
       </div>
     </section>
+    )}
     <footer className="pie">
       <div className="rej">
         <div>
-          <p className="marca">Ethos <span>Académico</span></p>
-          <p className="txt">División de investigación científica de Ethos IA. Formación, asesoría y acompañamiento con rigor y ética.</p>
-          <ul className="redes">
+          <p className="marca">Ethos <span>{division}</span></p>
+          <p className="txt">{texto}</p>
+          {comunidad && <ul className="redes">
             {ENLACES.map((e) => (
               <li key={e.href}>
                 <a href={e.href} target={e.nombre === 'Correo' ? undefined : '_blank'} rel="noopener noreferrer" aria-label={e.nombre} title={e.nombre}>
@@ -67,7 +70,7 @@ export default function PieAcademico() {
                 </a>
               </li>
             ))}
-          </ul>
+          </ul>}
         </div>
         <nav aria-label="Ethos Académico">
           <h2>Académico</h2>
@@ -82,8 +85,8 @@ export default function PieAcademico() {
         <div>
           <h2>Contacto</h2>
           <ul>
-            <li><a href={WHATSAPP_ACADEMICO} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
-            <li><a href="mailto:ethos.ia.ec@gmail.com">ethos.ia.ec@gmail.com</a></li>
+            <li><a href={whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+            <li><a href="https://mail.google.com/mail/?view=cm&fs=1&to=ethos.ia.ec@gmail.com&su=Consulta%20desde%20el%20sitio%20web&body=Hola%2C%20Ethos%20IA%3A" target="_blank" rel="noopener noreferrer">ethos.ia.ec@gmail.com</a></li>
             <li><Link href="/">Ethos IA</Link></li>
             <li><Link href="/privacidad">Política de privacidad (LOPDP)</Link></li>
             <li><Link href="/terminos">Términos y condiciones</Link></li>

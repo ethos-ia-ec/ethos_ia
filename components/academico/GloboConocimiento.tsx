@@ -66,7 +66,7 @@ const RED = construir();
 
 type Etiqueta = { nodo: number; texto: string; nacio: number; lado: number };
 
-export default function GloboConocimiento({ className = '' }: { className?: string }) {
+export default function GloboConocimiento({ className = '', palabras = PALABRAS }: { className?: string; palabras?: string[] }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -159,7 +159,7 @@ export default function GloboConocimiento({ className = '' }: { className?: stri
         const candidatos = proy.map((p, i) => i).filter((i) => proy[i].z > 0.55 && !etiquetas.some((e) => e.nodo === i));
         if (candidatos.length) {
           const nodo = candidatos[Math.floor((t / 97) % candidatos.length)];
-          etiquetas.push({ nodo, texto: PALABRAS[siguientePalabra % PALABRAS.length], nacio: t, lado: proy[nodo].x > cx + R * 0.35 ? -1 : 1 });
+          etiquetas.push({ nodo, texto: palabras[siguientePalabra % palabras.length], nacio: t, lado: proy[nodo].x > cx + R * 0.35 ? -1 : 1 });
           siguientePalabra += 1;
           ultimaEtiqueta = t;
         }
@@ -237,7 +237,7 @@ export default function GloboConocimiento({ className = '' }: { className?: stri
       document.removeEventListener('visibilitychange', alVisibilidad);
       window.removeEventListener('pointermove', alMover);
     };
-  }, []);
+  }, [palabras]);
 
   return (
     <canvas ref={ref} className={className} aria-hidden="true" style={{ display: 'block', width: '100%', height: '100%' }} />

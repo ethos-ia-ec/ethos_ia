@@ -1,0 +1,215 @@
+[
+  {
+    "id": "practicante-01",
+    "nombre": "Practicante 01",
+    "carrera": "Trabajo Social en modalidad en línea",
+    "itinerario": "Intervención Profesional II",
+    "horas": 120,
+    "area": "Talento Humano · Trabajo Social",
+    "periodo": "Del 14 de septiembre de 2026 al 13 de noviembre de 2026",
+    "aprobacion": "13-11-2026",
+    "cronograma100": true,
+    "documentos": {
+      "carta": "/practicas/evidencias/practicante-01-carta.pdf",
+      "cronograma": "/practicas/evidencias/practicante-01-cronograma.pdf",
+      "informe": "/practicas/evidencias/practicante-01-informe.pdf",
+      "certificado": "/practicas/evidencias/practicante-01-certificado.pdf"
+    }
+  },
+  {
+    "id": "practicante-02",
+    "nombre": "Practicante 02",
+    "carrera": "Ingeniería en Tecnologías de la Información",
+    "itinerario": "Prácticas Laborales I",
+    "horas": 96,
+    "area": "Ciberseguridad y tecnologías de la información",
+    "periodo": "Del 21 de septiembre de 2026 al 6 de octubre de 2026",
+    "aprobacion": "09-10-2026",
+    "cronograma100": true,
+    "documentos": {
+      "carta": "/practicas/evidencias/practicante-02-carta.pdf",
+      "cronograma": "/practicas/evidencias/practicante-02-cronograma.pdf",
+      "informe": "/practicas/evidencias/practicante-02-informe.pdf",
+      "certificado": "/practicas/evidencias/practicante-02-certificado.pdf"
+    }
+  },
+  {
+    "id": "practicante-03",
+    "nombre": "Practicante 03",
+    "carrera": "Ingeniería en Tecnologías de la Información",
+    "itinerario": "Prácticas Laborales II",
+    "horas": 144,
+    "area": "Soporte técnico y mesa de ayuda",
+    "periodo": "Del 14 de septiembre de 2026 al 7 de octubre de 2026",
+    "aprobacion": "09-10-2026",
+    "cronograma100": true,
+    "documentos": {
+      "carta": "/practicas/evidencias/practicante-03-carta.pdf",
+      "cronograma": "/practicas/evidencias/practicante-03-cronograma.pdf",
+      "informe": "/practicas/evidencias/practicante-03-informe.pdf"
+    }
+  },
+  {
+    "id": "practicante-04",
+    "nombre": "Practicante 04",
+    "carrera": "Ingeniería en Tecnologías de la Información",
+    "itinerario": "Prácticas Laborales II",
+    "horas": 144,
+    "area": "Aseguramiento de calidad y pruebas de software",
+    "periodo": "Del 14 de septiembre de 2026 al 7 de octubre de 2026",
+    "aprobacion": "09-10-2026",
+    "cronograma100": true,
+    "documentos": {
+      "carta": "/practicas/evidencias/practicante-04-carta.pdf",
+      "cronograma": "/practicas/evidencias/practicante-04-cronograma.pdf",
+      "informe": "/practicas/evidencias/practicante-04-informe.pdf"
+    }
+  },
+  {
+    "id": "practicante-05",
+    "nombre": "Practicante 05",
+    "carrera": "Ingeniería en Tecnologías de la Información",
+    "itinerario": "Prácticas Laborales I",
+    "horas": 96,
+    "area": "Soporte técnico y mesa de ayuda",
+    "periodo": "Del 21 de septiembre de 2026 al 6 de octubre de 2026",
+    "aprobacion": "09-10-2026",
+    "cronograma100": true,
+    "documentos": {
+      "carta": "/practicas/evidencias/practicante-05-carta.pdf",
+      "cronograma": "/practicas/evidencias/practicante-05-cronograma.pdf",
+      "informe": "/practicas/evidencias/practicante-05-informe.pdf",
+      "certificado": "/practicas/evidencias/practicante-05-certificado.pdf"
+    }
+  },
+  {
+    "id": "practicante-06",
+    "nombre": "Practicante 06",
+    "carrera": "Ingeniería en Tecnologías de la Información",
+    "itinerario": "Prácticas Laborales II",
+    "horas": 144,
+    "area": "Ciberseguridad y seguridad de la información",
+    "periodo": "Del 14 de septiembre de 2026 al 7 de octubre de 2026",
+    "aprobacion": "09-10-2026",
+    "cronograma100": true,
+    "documentos": {
+      "carta": "/practicas/evidencias/practicante-06-carta.pdf",
+      "cronograma": "/practicas/evidencias/practicante-06-cronograma.pdf",
+      "informe": "/practicas/evidencias/practicante-06-informe.pdf"
+    }
+  },
+  {
+    "id": "practicante-07",
+    "nombre": "Practicante 07",
+    "carrera": "Ingeniería en Tecnologías de la Información",
+    "itinerario": "Prácticas Laborales II",
+    "horas": 144,
+    "area": "Ciberseguridad y análisis forense",
+    "periodo": "Del 14 de septiembre de 2026 al 7 de octubre de 2026",
+    "aprobacion": "09-10-2026",
+    "cronograma100": true,
+    "documentos": {
+      "carta": "/practicas/evidencias/practicante-07-carta.pdf",
+      "cronograma": "/practicas/evidencias/practicante-07-cronograma.pdf"
+    }
+  },
+  {
+    "id": "practicante-08",
+    "nombre": "Practicante 08",
+    "carrera": "Ingeniería en Tecnologías de la Información",
+    "itinerario": "Prácticas Laborales I",
+    "horas": 96,
+    "area": "Soporte técnico e infraestructura de redes",
+    "periodo": "Del 28 de septiembre de 2026 al 14 de octubre de 2026",
+    "aprobacion": "17-10-2026",
+    "cronograma100": true,
+    "documentos": {
+      "carta": "/practicas/evidencias/practicante-08-carta.pdf",
+      "cronograma": "/practicas/evidencias/practicante-08-cronograma.pdf",
+      "informe": "/practicas/evidencias/practicante-08-informe.pdf",
+      "certificado": "/practicas/evidencias/practicante-08-certificado.pdf"
+    }
+  },
+  {
+    "id": "practicante-09",
+    "nombre": "Practicante 09",
+    "carrera": "Ingeniería en Tecnologías de la Información",
+    "itinerario": "Prácticas Laborales II",
+    "horas": 144,
+    "area": "Inteligencia artificial segura y automatización de procesos",
+    "periodo": "Del 14 de septiembre de 2026 al 7 de octubre de 2026",
+    "aprobacion": "09-10-2026",
+    "cronograma100": true,
+    "documentos": {
+      "carta": "/practicas/evidencias/practicante-09-carta.pdf",
+      "cronograma": "/practicas/evidencias/practicante-09-cronograma.pdf",
+      "informe": "/practicas/evidencias/practicante-09-informe.pdf",
+      "certificado": "/practicas/evidencias/practicante-09-certificado.pdf"
+    }
+  },
+  {
+    "id": "practicante-10",
+    "nombre": "Practicante 10",
+    "carrera": "Ingeniería en Tecnologías de la Información",
+    "itinerario": "Prácticas Laborales II",
+    "horas": 144,
+    "area": "Desarrollo web, bases de datos y seguridad informática",
+    "periodo": "Del 14 de septiembre de 2026 al 7 de octubre de 2026",
+    "aprobacion": "09-10-2026",
+    "cronograma100": true,
+    "documentos": {
+      "carta": "/practicas/evidencias/practicante-10-carta.pdf",
+      "cronograma": "/practicas/evidencias/practicante-10-cronograma.pdf",
+      "informe": "/practicas/evidencias/practicante-10-informe.pdf"
+    }
+  },
+  {
+    "id": "practicante-11",
+    "nombre": "Practicante 11",
+    "carrera": "Ingeniería en Tecnologías de la Información",
+    "itinerario": "Prácticas Laborales II",
+    "horas": 144,
+    "area": "Seguridad informática y desarrollo de soluciones tecnológicas",
+    "periodo": "Del 14 de septiembre de 2026 al 7 de octubre de 2026",
+    "aprobacion": "09-10-2026",
+    "cronograma100": true,
+    "documentos": {
+      "carta": "/practicas/evidencias/practicante-11-carta.pdf",
+      "cronograma": "/practicas/evidencias/practicante-11-cronograma.pdf",
+      "informe": "/practicas/evidencias/practicante-11-informe.pdf"
+    }
+  },
+  {
+    "id": "practicante-12",
+    "nombre": "Practicante 12",
+    "carrera": "Ingeniería en Tecnologías de la Información",
+    "itinerario": "Prácticas Laborales II",
+    "horas": 144,
+    "area": "Infraestructura tecnológica, servidores y redes",
+    "periodo": "Del 14 de septiembre de 2026 al 7 de octubre de 2026",
+    "aprobacion": "09-10-2026",
+    "cronograma100": true,
+    "documentos": {
+      "carta": "/practicas/evidencias/practicante-12-carta.pdf",
+      "cronograma": "/practicas/evidencias/practicante-12-cronograma.pdf",
+      "informe": "/practicas/evidencias/practicante-12-informe.pdf"
+    }
+  },
+  {
+    "id": "practicante-13",
+    "nombre": "Practicante 13",
+    "carrera": "Trabajo Social en modalidad en línea",
+    "itinerario": "Intervención Profesional II",
+    "horas": 120,
+    "area": "Talento Humano · Trabajo Social",
+    "periodo": "Del 14 de septiembre de 2026 al 13 de noviembre de 2026",
+    "aprobacion": "13-11-2026",
+    "cronograma100": true,
+    "documentos": {
+      "carta": "/practicas/evidencias/practicante-13-carta.pdf",
+      "cronograma": "/practicas/evidencias/practicante-13-cronograma.pdf",
+      "informe": "/practicas/evidencias/practicante-13-informe.pdf",
+      "certificado": "/practicas/evidencias/practicante-13-certificado.pdf"
+    }
+  }
+]

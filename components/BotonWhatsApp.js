@@ -1,6 +1,7 @@
 import { useRouter } from 'next/router';
 import { whatsappLink } from '../lib/contactLinks';
 import { WHATSAPP_ACADEMICO } from '../lib/academico';
+import { WHATSAPP_PRACTICAS } from './practicas/Contacto';
 
 // Botón flotante de WhatsApp en todo el sitio; en Ethos Académico usa la línea académica.
 export default function BotonWhatsApp() {
@@ -11,7 +12,7 @@ export default function BotonWhatsApp() {
   return (
     <a
       className={`wa ${conChat ? 'alto' : ''}`}
-      href={academico ? WHATSAPP_ACADEMICO : whatsappLink}
+      href={academico ? WHATSAPP_ACADEMICO : pathname === '/practicas' ? WHATSAPP_PRACTICAS : whatsappLink}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"

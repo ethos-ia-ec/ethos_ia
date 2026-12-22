@@ -272,8 +272,8 @@ export default function Header({ inicio = false }) {
         .hd-movil a:focus-visible { outline: 2px solid #04ebff; outline-offset: 2px; border-radius: 6px; }
 
         /* El menú completo necesita unos 1330 px; por debajo se usa el menú de hamburguesa. */
-        @media (max-width: 1439px) { .hd-link { padding: 9px 12px; } }
-        @media (max-width: 1339px) {
+        @media (max-width: 1599px) { .hd-link { padding: 9px 10px; } }
+        @media (max-width: 1399px) {
           .hd-pill { display: none; }
           .hd-burger { display: flex; }
           .hd-movil { display: flex; }

@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 
 // Cinta de sellos de universidades antes del pie; los datos viven en public/academico/aliados-borrador/aliados.json.
 
-interface Aliado { id: string; nombre: string; sigla: string; logo: string }
+interface Aliado { id: string; nombre: string; sigla: string; logo: string; lleno?: boolean }
 
 const MANIFIESTO = '/academico/aliados-borrador/aliados.json';
 
@@ -13,7 +13,13 @@ export const MOSTRAR_CINTA = true;
 const ANCHO_SELLO = 150;
 const repeticiones = (n: number) => Math.max(2, Math.ceil(4000 / (n * ANCHO_SELLO)));
 
-export default function CintaUniversidades() {
+interface Textos { etiqueta?: string; titulo?: ReactNode; texto?: string }
+
+export default function CintaUniversidades({
+  etiqueta = 'Vista previa · convenios en trámite',
+  titulo = <>Investigación en colaboración con <em>universidades del Ecuador</em></>,
+  texto = 'Proyectos de investigación científica junto a instituciones con oferta presencial y en línea.',
+}: Textos) {
   const [aliados, setAliados] = useState<Aliado[]>([]);
 
   useEffect(() => {
@@ -33,9 +39,9 @@ export default function CintaUniversidades() {
   return (
     <section className="cinta" aria-labelledby="cinta-titulo">
       <div className="cab">
-        <span className="badge">Vista previa · convenios en trámite</span>
-        <h2 id="cinta-titulo">Investigación en colaboración con <em>universidades del Ecuador</em></h2>
-        <p>Proyectos de investigación científica junto a instituciones con oferta presencial y en línea.</p>
+        <span className="badge">{etiqueta}</span>
+        <h2 id="cinta-titulo">{titulo}</h2>
+        <p>{texto}</p>
       </div>
       {filas.map((fila, f) => (
         <div className="pista" key={f}>
@@ -45,7 +51,7 @@ export default function CintaUniversidades() {
               <li key={`${a.id}-${i}`} aria-hidden={i >= fila.length} style={{ animationDelay: `${(i % 5) * -0.7}s` }}>
                 <span className="sello">
                   {/* eslint-disable-next-line @next/next/no-img-element -- logos SVG/PNG locales de vista previa */}
-                  <img src={a.logo} alt={a.nombre} loading="lazy" />
+                  <img src={a.logo} alt={a.nombre} loading="lazy" className={a.lleno ? 'lleno' : undefined} />
                 </span>
                 <span className="sigla">{a.sigla}</span>
               </li>
@@ -58,7 +64,7 @@ export default function CintaUniversidades() {
         .cab { max-width: var(--ancho-max); margin: 0 auto 32px; padding: 0 var(--gutter); text-align: center; }
         .badge { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(11, 95, 117, 0.1); color: var(--c-teal); font: 600 12px/1.4 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; }
         h2 { margin: 14px auto 10px; max-width: 22ch; font: 700 clamp(24px, 5.5vw, 40px)/1.15 var(--font-brand); color: var(--c-azul); }
-        h2 em { font-style: normal; color: var(--c-teal); }
+        h2 :global(em) { font-style: normal; color: var(--c-teal); }
         .cab p { margin: 0 auto; max-width: 52ch; color: #3b5568; font-size: clamp(15px, 2.4vw, 17px); line-height: 1.6; }
         .pista { position: relative; overflow: hidden; padding: 10px 0;
           mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -72,6 +78,7 @@ export default function CintaUniversidades() {
           background: #fff; overflow: hidden; box-shadow: 0 6px 18px rgba(5, 17, 30, 0.1), inset 0 0 0 1px rgba(11, 95, 117, 0.12);
           transition: transform var(--t-2, 0.3s) var(--ease, ease), box-shadow var(--t-2, 0.3s) var(--ease, ease); }
         .sello img { width: 62%; height: 62%; object-fit: contain; filter: grayscale(0.35); transition: filter 0.3s ease; }
+        .sello img.lleno { width: 100%; height: 100%; object-fit: cover; filter: none; }
         li:hover .sello { transform: scale(1.08) rotate(-4deg); box-shadow: 0 10px 28px rgba(4, 235, 255, 0.28), inset 0 0 0 2px var(--c-cian); }
         li:hover img { filter: none; }
         .sigla { font: 600 12px/1 var(--f-mono); letter-spacing: 0.05em; color: #3b5568; }

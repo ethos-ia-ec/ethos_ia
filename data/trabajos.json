@@ -1,0 +1,200 @@
+[
+ {
+  "area": "Ciberseguridad",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Construcción de la imagen",
+  "img": "ciberseguridad-lab-1.webp"
+ },
+ {
+  "area": "Ciberseguridad",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Arranque y usuario sin privilegios",
+  "img": "ciberseguridad-lab-2.webp"
+ },
+ {
+  "area": "Ciberseguridad",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Sitio servido desde el contenedor",
+  "img": "ciberseguridad-lab-3.webp"
+ },
+ {
+  "area": "Ciberseguridad",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Pruebas automáticas",
+  "img": "ciberseguridad-lab-4.webp"
+ },
+ {
+  "area": "Ciberseguridad",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Cabeceras de seguridad",
+  "img": "ciberseguridad-lab-5.webp"
+ },
+ {
+  "area": "Ciberseguridad",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Límite de peticiones",
+  "img": "ciberseguridad-lab-6.webp"
+ },
+ {
+  "area": "Ciberseguridad",
+  "tipo": "Documento técnico",
+  "titulo": "Apuntes de inducción: políticas y flujos",
+  "img": "ciberseguridad-doc-1.webp"
+ },
+ {
+  "area": "Ciberseguridad",
+  "tipo": "Documento técnico",
+  "titulo": "Guía del entorno de trabajo remoto",
+  "img": "ciberseguridad-doc-2.webp"
+ },
+ {
+  "area": "Ciberseguridad",
+  "tipo": "Documento técnico",
+  "titulo": "Flujo de control de accesos",
+  "img": "ciberseguridad-doc-3.webp"
+ },
+ {
+  "area": "Ciberseguridad",
+  "tipo": "Documento técnico",
+  "titulo": "Modelos de seguridad en bases de datos y web",
+  "img": "ciberseguridad-doc-4.webp"
+ },
+ {
+  "area": "Ciberseguridad",
+  "tipo": "Documento técnico",
+  "titulo": "Protocolo de respuesta a incidentes informáticos",
+  "img": "ciberseguridad-doc-5.webp"
+ },
+ {
+  "area": "Mesa de ayuda",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Acceso mesa de ayuda",
+  "img": "mesa-de-ayuda-lab-1.webp"
+ },
+ {
+  "area": "Mesa de ayuda",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Grupos resolutores",
+  "img": "mesa-de-ayuda-lab-2.webp"
+ },
+ {
+  "area": "Mesa de ayuda",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Agentes y perfiles",
+  "img": "mesa-de-ayuda-lab-3.webp"
+ },
+ {
+  "area": "Mesa de ayuda",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Categorías de tickets",
+  "img": "mesa-de-ayuda-lab-4.webp"
+ },
+ {
+  "area": "Mesa de ayuda",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Canales de entrada",
+  "img": "mesa-de-ayuda-lab-5.webp"
+ },
+ {
+  "area": "Mesa de ayuda",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Niveles de servicio (SLA)",
+  "img": "mesa-de-ayuda-lab-6.webp"
+ },
+ {
+  "area": "Mesa de ayuda",
+  "tipo": "Documento técnico",
+  "titulo": "Apuntes de inducción",
+  "img": "mesa-de-ayuda-doc-1.webp"
+ },
+ {
+  "area": "Mesa de ayuda",
+  "tipo": "Documento técnico",
+  "titulo": "Guía de configuración del entorno",
+  "img": "mesa-de-ayuda-doc-2.webp"
+ },
+ {
+  "area": "Mesa de ayuda",
+  "tipo": "Documento técnico",
+  "titulo": "Prioridad y enrutamiento",
+  "img": "mesa-de-ayuda-doc-3.webp"
+ },
+ {
+  "area": "Mesa de ayuda",
+  "tipo": "Documento técnico",
+  "titulo": "Flujograma de escalamiento",
+  "img": "mesa-de-ayuda-doc-4.webp"
+ },
+ {
+  "area": "Mesa de ayuda",
+  "tipo": "Documento técnico",
+  "titulo": "Incidentes críticos",
+  "img": "mesa-de-ayuda-doc-5.webp"
+ },
+ {
+  "area": "Redes e infraestructura",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Inventario de equipos",
+  "img": "redes-e-infraestructura-lab-1.webp"
+ },
+ {
+  "area": "Redes e infraestructura",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Instalación del sistema operativo (línea base)",
+  "img": "redes-e-infraestructura-lab-2.webp"
+ },
+ {
+  "area": "Redes e infraestructura",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Diagnóstico de conectividad de nivel 1",
+  "img": "redes-e-infraestructura-lab-3.webp"
+ },
+ {
+  "area": "Redes e infraestructura",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Plan de direccionamiento IP",
+  "img": "redes-e-infraestructura-lab-4.webp"
+ },
+ {
+  "area": "Redes e infraestructura",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Pruebas de conectividad",
+  "img": "redes-e-infraestructura-lab-5.webp"
+ },
+ {
+  "area": "Redes e infraestructura",
+  "tipo": "Laboratorio técnico en Docker",
+  "titulo": "Matriz de reglas entre VLAN",
+  "img": "redes-e-infraestructura-lab-6.webp"
+ },
+ {
+  "area": "Redes e infraestructura",
+  "tipo": "Documento técnico",
+  "titulo": "Inducción y entorno de TI",
+  "img": "redes-e-infraestructura-doc-1.webp"
+ },
+ {
+  "area": "Redes e infraestructura",
+  "tipo": "Documento técnico",
+  "titulo": "Instalación de sistemas operativos",
+  "img": "redes-e-infraestructura-doc-2.webp"
+ },
+ {
+  "area": "Redes e infraestructura",
+  "tipo": "Documento técnico",
+  "titulo": "Guía de soporte de nivel 1",
+  "img": "redes-e-infraestructura-doc-3.webp"
+ },
+ {
+  "area": "Redes e infraestructura",
+  "tipo": "Documento técnico",
+  "titulo": "Plan de mantenimiento preventivo",
+  "img": "redes-e-infraestructura-doc-4.webp"
+ },
+ {
+  "area": "Redes e infraestructura",
+  "tipo": "Documento técnico",
+  "titulo": "Cableado y etiquetado",
+  "img": "redes-e-infraestructura-doc-5.webp"
+ }
+]

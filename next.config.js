@@ -12,7 +12,7 @@ const CSP = [
   "font-src 'self'",
   "img-src 'self' data: https://*.supabase.co https://i.ytimg.com https://*.googleusercontent.com https://avatars.githubusercontent.com https://*.fbsbx.com",
   "media-src 'self' https://*.supabase.co",
-  "frame-src https://www.youtube-nocookie.com https://player.vimeo.com",
+  "frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com",
   "connect-src 'self' https://*.supabase.co https://api.anthropic.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -58,6 +58,11 @@ const nextConfig = {
           { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
           { key: 'Content-Security-Policy-Report-Only', value: CSP },
         ],
+      },
+      {
+        // Evidencias con nombres de estudiantes: se consultan desde /practicas, sin aparecer sueltas en buscadores.
+        source: '/practicas/evidencias/:archivo*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }, { key: 'X-Frame-Options', value: 'SAMEORIGIN' }],
       },
       {
         // Videos y fotos de las noticias: el navegador los guarda 30 días y no los vuelve a descargar.
