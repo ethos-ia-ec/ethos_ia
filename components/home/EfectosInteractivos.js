@@ -12,7 +12,7 @@ const TARJETAS = '.desafio-item, .mv-card, .valor, .ing-card, .nos-item';
 const MAGNETICOS = '.nav-cta, .nos-btn, .qf-submit, .ing-more a, .social-link';
 const PARALLAX = '.nos-img, .brand-banner-img';
 const ESCALONADOS = '.principios li, .valor, .nos-item, .ing-card, .faq .item, .social-link';
-const SECCIONES_OSCURAS = '.ing, .mv, .contacto, .cifras';
+const SECCIONES_OSCURAS = '.ing, .contacto, .cifras';
 
 export default function EfectosInteractivos() {
   useEffect(() => {
@@ -110,12 +110,6 @@ export default function EfectosInteractivos() {
       }
       .ing[data-fxglow], .contacto[data-fxglow] {
         background-image: radial-gradient(520px circle at var(--gx, 70%) var(--gy, 20%), rgba(4,235,255,0.10), transparent 60%) !important;
-      }
-      .mv[data-fxglow] .mv-glow {
-        background:
-          radial-gradient(460px circle at var(--gx, 50%) var(--gy, 30%), rgba(4,235,255,0.16), transparent 62%),
-          radial-gradient(circle at 18% 20%, rgba(4,235,255,0.10), transparent 38%),
-          radial-gradient(circle at 85% 85%, rgba(15,88,118,0.30), transparent 42%);
       }
 
       .nav-cta, .nos-btn, .qf-submit { transition: translate 0.25s cubic-bezier(0.16, 1, 0.3, 1); }

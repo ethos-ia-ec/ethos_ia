@@ -186,19 +186,21 @@ export default function Practicas() {
         /* Cuadrado y dentro del contenedor: nunca lo cortan los bordes ni el alto de la pantalla. */
         .globo { box-sizing: border-box; aspect-ratio: 1; width: min(100%, 560px, calc(100svh / var(--z, 1) - 120px)); margin: 16px auto 0; }
 
-        /* celular: título, globo completo y botón principal caben en la primera pantalla; el resto va debajo */
+        /* celular: todo el bloque inicial cabe en la primera pantalla; el globo toma el alto que sobra */
         @media (max-width: 639px) and (orientation: portrait) {
-          .hero { justify-content: flex-start; padding-top: 88px; }
-          .hero > .ancho { display: flex; flex-direction: column; }
-          .texto, .acciones { display: contents; }
-          h1 { order: 1; font-size: clamp(2rem, 10vw, 3rem); }
-          .eyebrow { align-self: flex-start; }
-          .globo { order: 2; width: min(100%, 44svh); margin: 8px auto; }
-          .acciones .btn { flex: none; }
-          .btn.primario { order: 3; }
-          .sub { order: 4; margin-top: 24px; }
-          .unemi { order: 5; }
-          .acciones .btn:not(.primario) { order: 6; margin-top: 16px; }
+          .hero { justify-content: flex-start; padding: 92px 0 12px; }
+          .hero > .ancho { flex: 1; display: flex; flex-direction: column; }
+          .texto { display: contents; }
+          .eyebrow { align-self: flex-start; font-size: 12px; letter-spacing: 0.04em; }
+          h1 { font-size: clamp(1.85rem, 9vw, 2.6rem); margin-top: 4px; }
+          .globo { order: 1; position: relative; flex: 1 0 140px; width: 100%; aspect-ratio: auto; margin: 0; }
+          .globo :global(canvas) { position: absolute; inset: 0; }
+          .sub { order: 2; font-size: clamp(0.8rem, 3.6vw, 0.95rem); line-height: 1.45; margin-top: 4px; }
+          .unemi { order: 3; margin-top: 8px; padding: 8px 10px; gap: 10px; font-size: 12px; line-height: 1.4; }
+          .unemi :global(img) { width: 36px; height: 36px; }
+          .anios { font-size: 1.05em; }
+          .acciones { order: 4; flex-wrap: nowrap; gap: 8px; margin-top: 10px; }
+          .acciones .btn { flex: 1 1 0; min-height: 44px; padding: 4px 10px; font-size: 13px; line-height: 1.25; text-align: center; }
         }
 
         .stats { padding: 32px 0; background: linear-gradient(180deg, var(--c-azul-2), var(--c-azul)); border-top: 1px solid var(--c-azul-3); color: var(--c-claro); }

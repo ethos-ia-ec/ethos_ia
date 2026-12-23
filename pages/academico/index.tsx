@@ -691,7 +691,7 @@ $ powershell -File instalar.ps1
         .blanco { background: #fff; }
         .oscuro { background: var(--c-azul); color: var(--c-claro-2); }
         .kit { background: linear-gradient(135deg, var(--c-azul-profundo), var(--c-azul-2)); color: var(--c-claro-2); }
-        h2 { font-size: clamp(1.6rem, 7vw, 1.9rem); line-height: 1.15; margin: 14px 0 12px; letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: break-word; }
+        h2 { font-size: var(--t-titulo); line-height: 1.2; margin: 14px 0 12px; letter-spacing: -0.015em; text-wrap: balance; overflow-wrap: break-word; }
         h2 :global(em), h3 :global(em) { font-style: normal; color: var(--c-teal); }
         .claro-t { color: var(--c-claro); }
         .claro-t :global(em) { color: var(--c-cian); }
@@ -710,6 +710,7 @@ $ powershell -File instalar.ps1
 
         .mosaico { flex: none; display: grid; place-items: center; width: 50px; height: 50px; border-radius: 16px; background: linear-gradient(135deg, var(--c-cian), #3fc4ff); color: var(--c-azul); box-shadow: 0 12px 26px rgba(4, 235, 255, 0.22); }
         .mosaico.peq { width: 46px; height: 46px; border-radius: 14px; }
+        .app :global(.badge) { font-size: var(--t-etiqueta); line-height: 1.3; }
         .app :global(.red-suave) { opacity: 0.32; z-index: -1; }
 
         .areas { isolation: isolate; background: radial-gradient(60% 70% at 50% 0%, rgba(4, 235, 255, 0.1), transparent 70%), var(--c-azul); color: var(--c-claro-2); }
@@ -792,7 +793,7 @@ $ powershell -File instalar.ps1
         .proc-n { flex: none; width: 38px; height: 38px; border-radius: 12px; background: var(--c-azul); color: var(--c-cian); display: grid; place-items: center; font-weight: 700; }
         .proceso p { margin: 4px 0 0; font-size: 14px; }
 
-        .area-p { display: block; margin-top: 16px; font: 700 11.5px/1.3 var(--f-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c-cian-suave); }
+        .area-p { display: block; margin-top: 16px; font: 700 var(--t-etiqueta)/1.3 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-cian-suave); }
         .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
         .tags span { font: 600 12px/1 var(--f-mono); padding: 8px 13px; border-radius: var(--r-pill); border: 1px solid var(--c-azul-3); color: var(--c-cian-suave); }
         .oscuro :global(.demo) { position: relative; padding: 10px; border-radius: var(--r-xl); background: #fff; box-shadow: var(--sombra-3), 0 0 0 1px rgba(4, 235, 255, 0.35); transition: transform var(--d-lenta) var(--ease); }
@@ -836,7 +837,6 @@ $ powershell -File instalar.ps1
         @media (min-width: 600px) {
           .ancho { padding: 0 var(--gutter); }
           section { padding: 72px 0; }
-          h2 { font-size: var(--t-2xl); }
           p { font-size: 16px; }
           .cifras :global(.cifra) { flex-direction: row; align-items: center; padding: 20px; }
           .mosaico { width: 56px; height: 56px; border-radius: 18px; }
@@ -871,7 +871,6 @@ $ powershell -File instalar.ps1
         }
         @media (min-width: 1920px) {
           .app { --ancho: 1440px; --ancho-hero: 1440px; }
-          h2 { font-size: 3.4rem; }
           p, .resumen, .tenue { font-size: 1.15rem; }
           .l-cab h3, .hito-t h3 { font-size: 19px; }
           .l-cuerpo p, .hito-t p, .rejilla p { font-size: 16px; }
@@ -881,7 +880,6 @@ $ powershell -File instalar.ps1
         }
         @media (min-width: 2560px) {
           .app { --ancho: 1680px; --ancho-hero: 1680px; }
-          h2 { font-size: 4rem; }
           p, .resumen, .tenue { font-size: 1.3rem; }
         }
       `}</style>

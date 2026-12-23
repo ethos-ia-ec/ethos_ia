@@ -506,9 +506,8 @@ export default function Home() {
       />
 
       <section className="mv" id="mision">
-        <div className="mv-glow" aria-hidden="true" />
-        <Reveal as="span" className="section-label light">IDENTIDAD CORPORATIVA</Reveal>
-        <Reveal as="h2" className="section-title light"><Palabras texto={"Lo que nos impulsa y hacia dónde vamos"} /></Reveal>
+        <Reveal as="span" className="section-label">IDENTIDAD CORPORATIVA</Reveal>
+        <Reveal as="h2" className="section-title"><Palabras texto={"Lo que nos impulsa y hacia dónde vamos"} /></Reveal>
         <Reveal as="p" className="mv-proposito">
           Una firma que existe para que la inteligencia artificial sea una ventaja verificable para las empresas y no un riesgo para sus datos.
         </Reveal>
@@ -525,7 +524,7 @@ export default function Home() {
               sus datos y convertir la tecnología en una ventaja competitiva verificable.
             </p>
           </Reveal>
-          <Reveal as="article" className="mv-card" style={{ transitionDelay: '90ms' }}>
+          <Reveal as="article" className="mv-card mv-vision" style={{ transitionDelay: '90ms' }}>
             <span className="mv-icon">
               <Icon name="globe" size={26} color="#04ebff" />
             </span>
@@ -542,28 +541,22 @@ export default function Home() {
           <p><em>Ethos</em>, en griego, es el carácter. Es el criterio con el que decidimos qué construir, qué auditar y qué no prometer.</p>
         </Reveal>
         <Reveal className="valores" style={{ transitionDelay: '140ms' }}>
-          <span className="valores-label">NUESTROS VALORES</span>
+          <h3 className="valores-label">NUESTROS VALORES</h3>
           <div className="valores-grid">
             {VALORES.map((v) => (
               <div className="valor" key={v.name}>
                 <span className="valor-icon">
-                  <Icon name={v.icon} size={22} color="#04ebff" />
+                  <Icon name={v.icon} size={22} color="#0b5f75" />
                 </span>
-                <h3>{v.name}</h3>
+                <h4>{v.name}</h4>
                 <p>{v.text}</p>
               </div>
             ))}
           </div>
         </Reveal>
-        <Reveal className="gob">
-          <span className="valores-label">PRINCIPIOS DE GOBERNANZA DE IA</span>
-          <ul className="gob-lista">
-            {PRINCIPIOS.map((p) => (
-              <li key={p.num}><Icon name="check" size={16} color="#04ebff" strokeWidth={2.2} />{p.titulo}</li>
-            ))}
-          </ul>
+        <p className="mv-pie">
           <Link className="gob-enlace" href="/marca">Conocer la identidad de marca →</Link>
-        </Reveal>
+        </p>
       </section>
 
       <Tarjetas etiqueta="CÓMO TRABAJAMOS" titulo="Una metodología clara, de principio a fin" tarjetas={PROCESO} />
@@ -753,19 +746,19 @@ export default function Home() {
           overflow-x: hidden;
         }
         a { color: #0b5f75; text-decoration: none; }
-        a:hover { color: #3ddcf5; }
+        a:hover { color: #073f4f; }
         :global(section[id]), :global(header[id]) { scroll-margin-top: 0; }
 
         :global(.reveal) { opacity: 0; transform: translateY(22px); transition: opacity 0.65s cubic-bezier(0.16,1,0.3,1), transform 0.65s cubic-bezier(0.16,1,0.3,1); }
         :global(.reveal.in) { opacity: 1; transform: translateY(0); }
 
         /* ── Utilidades de sección ──────────────────────────────────── */
-        .eyebrow { display: block; font-family: var(--font-brand), sans-serif; font-size: 12px; letter-spacing: 0.18em; font-weight: 600; color: #04ebff; }
-        :global(.section-label) { position: relative; z-index: 1; display: block; text-align: center; font-family: var(--font-brand), sans-serif; font-size: 11px; letter-spacing: 0.2em; font-weight: 700; color: #0b5f75; margin-bottom: 16px; }
+        .eyebrow { display: block; font-family: var(--font-brand), sans-serif; font-size: var(--t-etiqueta); letter-spacing: 0.08em; font-weight: 700; color: #04ebff; }
+        :global(.section-label) { position: relative; z-index: 1; display: block; text-align: center; font-family: var(--font-brand), sans-serif; font-size: var(--t-etiqueta); line-height: 1.3; letter-spacing: 0.08em; font-weight: 700; color: #0b5f75; margin-bottom: 12px; }
         :global(.section-label.light) { color: #04ebff; }
         :global(.section-title) {
           position: relative; z-index: 1; display: block; text-align: center;
-          font-family: var(--font-brand), sans-serif; font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+          font-family: var(--font-brand), sans-serif; font-size: var(--t-titulo);
           line-height: 1.25; font-weight: 600; letter-spacing: -0.015em;
           max-width: 30ch; margin: 0 auto 56px; color: #05111e; text-wrap: balance;
         }
@@ -775,7 +768,7 @@ export default function Home() {
         .desafio { padding: 96px 48px 72px; background: #ffffff; }
         .desafio-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1140px; margin: 0 auto; }
         :global(.desafio-item) { padding: 32px 28px; border-radius: 16px; background: #f3f7fb; border: 1px solid rgba(5,17,30,0.07); }
-        .desafio-tag { display: block; font-family: var(--font-brand), sans-serif; font-size: 11px; letter-spacing: 0.16em; font-weight: 700; color: #0b5f75; margin-bottom: 14px; }
+        .desafio-tag { display: block; font-family: var(--font-brand), sans-serif; font-size: 0.875rem; letter-spacing: 0.1em; font-weight: 700; color: #0b5f75; margin-bottom: 14px; }
         :global(.desafio-item) p { font-size: 14.5px; color: #33414d; line-height: 1.75; margin: 0; }
 
         /* ── Ingeniería y Académico ─────────────────────────────────── */
@@ -794,7 +787,7 @@ export default function Home() {
         .ing :global(.ing-card:hover) .ing-link { background: rgba(4,235,255,0.1); border-color: #04ebff; }
         .ing :global(.ing-more) { text-align: center; margin: 64px 0 0; font-weight: 700; }
         .ing :global(.ing-more a) { color: #04ebff; }
-        .aca { background: linear-gradient(180deg, #05111e, #0a1b2b); border-top: 1px solid #123048; }
+        .aca { background: #05111e linear-gradient(180deg, #05111e, #0a1b2b); border-top: 1px solid #123048; }
         .aca-img { background: #fff; }
         .aca-img :global(img) { object-fit: contain; object-position: center; }
         .faq-sec { padding: 96px 48px; background: #eef4f9; }
@@ -802,48 +795,34 @@ export default function Home() {
         .desafio-grid :global(.desafio-item:hover) { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(5,17,30,0.12); }
         .desafio-tag { display: inline-flex; align-items: center; gap: 8px; }
         /* ── Misión, visión y valores ───────────────────────────────── */
-        .mv { position: relative; overflow: hidden; padding: 104px 48px; background: #05111e; }
-        .mv-glow {
-          position: absolute; inset: 0; pointer-events: none;
-          background:
-            radial-gradient(circle at 18% 20%, rgba(4,235,255,0.10), transparent 38%),
-            radial-gradient(circle at 85% 85%, rgba(15,88,118,0.30), transparent 42%);
-        }
-        .mv-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 1140px; margin: 0 auto; }
-        :global(.mv-card) {
-          position: relative; padding: 44px 40px; border-radius: 22px;
-          background: linear-gradient(160deg, rgba(8,40,60,0.85) 0%, rgba(4,20,32,0.7) 100%);
-          border: 1px solid rgba(4,235,255,0.22);
-          box-shadow: 0 30px 70px rgba(0,0,0,0.30);
-        }
-        .mv-icon { width: 54px; height: 54px; border-radius: 16px; background: rgba(4,235,255,0.10); border: 1px solid rgba(4,235,255,0.30); display: flex; align-items: center; justify-content: center; }
-        .mv-label { display: block; margin-top: 24px; font-family: var(--font-brand), sans-serif; font-size: 12px; letter-spacing: 0.22em; font-weight: 700; color: #04ebff; }
-        :global(.mv-card) p { font-family: var(--font-brand), sans-serif; font-size: 18px; line-height: 1.7; color: #eaf2f8; margin: 14px 0 0; font-weight: 400; }
-        :global(.mv-proposito) { position: relative; z-index: 1; max-width: 760px; margin: -8px auto 48px; text-align: center; font-size: clamp(1.05rem, 1rem + 0.5vw, 1.3rem); line-height: 1.6; color: var(--c-claro-2); text-wrap: balance; }
-        .mv-grid { align-items: stretch; }
-        :global(.mv-card) { display: flex; flex-direction: column; overflow: hidden; }
-        :global(.mv-card) p { flex: 1; }
-        .mv-num { position: absolute; right: 28px; top: 14px; pointer-events: none; }
-        .mv-num::after { content: attr(data-n); font-size: 4.2rem; font-weight: 800; line-height: 1; color: rgba(4,235,255,0.09); }
-        :global(.mv-cita) { position: relative; z-index: 1; max-width: 820px; margin: 56px auto 0; padding: 0 0 0 24px; border-left: 3px solid var(--c-cian); }
-        :global(.mv-cita) p { margin: 0; font-size: clamp(1.1rem, 1rem + 0.6vw, 1.45rem); line-height: 1.6; color: var(--c-claro); font-weight: 500; text-wrap: balance; }
-        :global(.gob) { position: relative; z-index: 1; max-width: 1140px; margin: 64px auto 0; text-align: center; }
-        .gob-lista { list-style: none; margin: 0 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
-        .gob-lista li { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--c-azul-3); background: rgba(4,28,44,0.55); color: var(--c-claro); font-size: 13.5px; }
-        :global(.gob-enlace) { color: var(--c-cian); font-weight: 700; font-size: 14px; text-decoration: none; }
+        .mv { padding: 104px 48px; background: #ffffff; }
+        :global(.mv-proposito) { max-width: 760px; margin: -32px auto 48px; text-align: center; font-size: clamp(1.05rem, 1rem + 0.5vw, 1.3rem); line-height: 1.6; color: var(--c-texto-2); text-wrap: balance; }
+        .mv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 1140px; margin: 0 auto; align-items: stretch; }
+        :global(.mv-card) { position: relative; overflow: hidden; display: flex; flex-direction: column; padding: 48px 44px; border-radius: 22px; background: var(--c-azul); box-shadow: var(--sombra-3); }
+        :global(.mv-card.mv-vision) { background: var(--c-teal); }
+        .mv-icon { width: 54px; height: 54px; border-radius: 16px; background: rgba(4,235,255,0.10); border: 1px solid rgba(4,235,255,0.35); display: flex; align-items: center; justify-content: center; }
+        .mv-label { display: block; margin-top: 28px; padding-bottom: 14px; border-bottom: 1px solid rgba(234,242,248,0.25); font-size: 1.375rem; letter-spacing: 0.14em; font-weight: 700; color: #ffffff; }
+        :global(.mv-card) p { font-size: 18px; line-height: 1.75; color: var(--c-claro); margin: 18px 0 0; flex: 1; }
+        .mv-num { position: absolute; right: 32px; top: 28px; pointer-events: none; }
+        .mv-num::after { content: attr(data-n); font-size: 4.2rem; font-weight: 800; line-height: 1; color: rgba(234,242,248,0.16); }
+        :global(.mv-cita) { max-width: 820px; margin: 64px auto 0; padding: 0; text-align: center; }
+        :global(.mv-cita)::before { content: ''; display: block; width: 64px; height: 3px; margin: 0 auto 24px; background: var(--c-teal); }
+        :global(.mv-cita) p { margin: 0; font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem); line-height: 1.6; color: var(--c-teal); font-weight: 500; text-wrap: balance; }
+        :global(.valores) { max-width: 1140px; margin: 72px auto 0; }
+        .valores-label { text-align: center; font-size: var(--t-etiqueta); letter-spacing: 0.08em; font-weight: 700; color: var(--c-teal); margin: 0 0 28px; }
+        .valores-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+        .valor { padding: 28px 24px; border-radius: 16px; background: #f3f7fb; border: 1px solid var(--c-borde); border-top: 3px solid var(--c-teal); }
+        .valor-icon { width: 44px; height: 44px; border-radius: 12px; background: rgba(11,95,117,0.1); display: flex; align-items: center; justify-content: center; }
+        .valor h4 { font-size: 18px; font-weight: 600; margin: 16px 0 8px; color: var(--c-texto); }
+        .valor p { font-size: 15px; line-height: 1.65; color: var(--c-texto-2); margin: 0; }
+        .mv-pie { margin: 32px 0 0; text-align: center; }
+        :global(.gob-enlace) { color: var(--c-teal); font-weight: 700; font-size: 15px; }
         :global(.gob-enlace:hover) { text-decoration: underline; }
-        :global(.valores) { position: relative; z-index: 1; max-width: 1140px; margin: 64px auto 0; }
-        .valores-label { display: block; text-align: center; font-family: var(--font-brand), sans-serif; font-size: 11px; letter-spacing: 0.2em; font-weight: 700; color: #93aabb; margin-bottom: 28px; }
-        .valores-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 20px; }
-        .valor { padding: 26px 24px; border-radius: 16px; background: rgba(4,28,44,0.55); border: 1px solid rgba(255,255,255,0.08); }
-        .valor-icon { width: 42px; height: 42px; border-radius: 12px; background: rgba(4,235,255,0.08); display: flex; align-items: center; justify-content: center; }
-        .valor h3 { font-family: var(--font-brand), sans-serif; font-size: 16px; font-weight: 600; margin: 16px 0 6px; color: #eaf2f8; }
-        .valor p { font-size: 13.5px; line-height: 1.65; color: #aebfcd; margin: 0; }
 
         /* ── Contacto ───────────────────────────────────────────────── */
         .contacto { padding: 96px 48px; background: #05111e; color: #eaf2f8; display: flex; justify-content: center; }
         :global(.contacto-inner) { display: flex; flex-direction: column; align-items: center; text-align: center; width: 100%; }
-        .contacto h2 { font-family: var(--font-brand), sans-serif; font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 600; margin: 14px 0 12px; text-wrap: balance; }
+        .contacto h2 { font-family: var(--font-brand), sans-serif; font-size: var(--t-titulo); line-height: 1.25; font-weight: 600; margin: 12px 0; text-wrap: balance; }
         .contacto-sub { font-size: 14.5px; line-height: 1.7; color: #c3d2de; margin: 0 0 34px; max-width: 52ch; }
         .quote-form { width: 100%; max-width: 520px; text-align: left; display: flex; flex-direction: column; gap: 20px; }
         .qf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -937,15 +916,13 @@ export default function Home() {
 
         @media (max-width: 560px) {
           .desafio, .ing, .mv, .contacto, .faq-sec, .foot { padding-left: 20px; padding-right: 20px; }
-          .valores-grid { grid-template-columns: 1fr; }
           .foot-cols { grid-template-columns: 1fr; gap: 28px; }
           .foot-top, .foot-bottom { flex-direction: column; align-items: flex-start; }
-          :global(.section-title) { font-size: 1.4rem; }
         }
 
         @media (max-width: 639px) {
           .desafio, .ing, .mv, .contacto, .faq-sec { padding: 40px 16px; }
-          :global(.section-label), .desafio-tag, .valores-label, .foot-heading { font-size: 12px; }
+          .foot-heading { font-size: 12px; }
           :global(.section-title) { margin-bottom: 24px; }
           .desafio-grid { gap: 12px; }
           :global(.desafio-item) { padding: 18px 16px; }
@@ -960,20 +937,19 @@ export default function Home() {
           .ing :global(.ing-more) { margin-top: 8px; }
           .ing :global(.ing-more a), :global(.gob-enlace) { display: inline-flex; align-items: center; min-height: 44px; }
 
-          :global(.mv-proposito) { margin-bottom: 24px; }
+          :global(.mv-proposito) { margin: -8px auto 24px; }
           .mv-grid { gap: 12px; }
-          :global(.mv-card) { padding: 20px; }
-          :global(.mv-card) p { font-size: 15px; line-height: 1.6; }
+          :global(.mv-card) { padding: 24px 20px; }
+          :global(.mv-card) p { font-size: 16px; line-height: 1.65; }
           .mv-icon { width: 44px; height: 44px; }
-          .mv-label { margin-top: 12px; }
-          :global(.mv-cita) { margin-top: 28px; padding-left: 16px; }
-          :global(.valores), :global(.gob) { margin-top: 32px; }
-          .valores-label { margin-bottom: 14px; }
-          .valores-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-          .valor { padding: 14px 12px; }
-          .valor h3 { margin-top: 10px; }
-          .gob-lista { gap: 8px; margin-bottom: 8px; }
-          .gob-lista li { padding: 8px 12px; }
+          .mv-label { margin-top: 14px; font-size: 1.125rem; }
+          :global(.mv-cita) { margin-top: 32px; }
+          :global(.valores) { margin-top: 36px; }
+          .valores-label { margin-bottom: 16px; }
+          .valores-grid { gap: 10px; }
+          .valor { padding: 16px 14px; }
+          .valor h4 { margin-top: 10px; }
+          .mv-pie { margin-top: 16px; }
 
           .quote-form { gap: 14px; }
           .quote-form input, .quote-form select, .quote-form textarea { font-size: 16px; min-height: 44px; }

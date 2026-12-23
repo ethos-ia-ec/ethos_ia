@@ -222,7 +222,7 @@ export default function Asesor() {
         .migas :global(a) { color: var(--c-claro-2); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
         .migas :global(a:hover) { color: var(--c-cian); text-decoration: underline; }
         .migas [aria-current] { color: var(--c-cian); }
-        .eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 700 10.5px/1.3 var(--f-mono); letter-spacing: 0.16em; color: var(--c-cian); }
+        .eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 700 var(--t-etiqueta)/1.3 var(--f-mono); letter-spacing: 0.08em; color: var(--c-cian); }
         .eyebrow i { flex: none; width: 20px; height: 2px; background: var(--c-cian); }
         h1 { font-size: clamp(2.3rem, 11vw, 3rem); line-height: 1.02; margin: 10px 0 0; letter-spacing: -0.02em; }
         h1 span { color: var(--c-cian); }
@@ -253,7 +253,7 @@ export default function Asesor() {
         }
         @media (min-width: 600px) {
           .hero { padding: 104px var(--gutter) 72px; }
-          .eyebrow { font-size: 12px; letter-spacing: 0.2em; }
+          .eyebrow { letter-spacing: 0.08em; }
           .eyebrow i { width: 28px; }
           h1 { font-size: clamp(3rem, 8vw, 4.2rem); }
           .sub { font-size: var(--t-lg); line-height: 1.6; max-width: 60ch; }

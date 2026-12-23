@@ -188,7 +188,7 @@ export default function GloboConocimiento({ className = '', palabras = PALABRAS,
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(cx, cy, R * 1.35, 0, Math.PI * 2); ctx.fill();
 
-      ctx.lineWidth = 0.8;
+      ctx.lineWidth = 0.6;
       RED.aristas.forEach(([a, b]) => {
         const pa = proy[a]; const pb = proy[b];
         const prof = ((pa.z + pb.z) / 2 + 1) / 2;
@@ -203,11 +203,11 @@ export default function GloboConocimiento({ className = '', palabras = PALABRAS,
         const p = proy[i];
         const prof = (p.z + 1) / 2;
         const color = COLORES[RED.nodos[i].c];
-        const r = (1 + prof * 2.4) * p.s * (i % 7 === 0 ? 1.6 : 1);
-        if (prof > 0.78) {
-          ctx.globalAlpha = (prof - 0.78) * 0.9;
+        const r = (0.5 + prof * 1.1) * p.s * (i % 7 === 0 ? 1.5 : 1);
+        if (prof > 0.85 && i % 7 === 0) {
+          ctx.globalAlpha = (prof - 0.85) * 0.8;
           ctx.fillStyle = color;
-          ctx.beginPath(); ctx.arc(p.x, p.y, r * 3.2, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, r * 2.6, 0, Math.PI * 2); ctx.fill();
         }
         ctx.globalAlpha = 0.18 + prof * 0.82;
         ctx.fillStyle = color;
@@ -232,7 +232,7 @@ export default function GloboConocimiento({ className = '', palabras = PALABRAS,
         while (etiquetas.length > (pulsos ? 4 : 3)) etiquetas.shift();
       }
       if (pulsos && !reducido) dibujarPulsos(t, R);
-      const fs = Math.max(11, Math.min(15, R * 0.055));
+      const fs = Math.max(12, Math.min(15, R * 0.055));
       ctx.font = `600 ${fs}px Sora, system-ui, sans-serif`;
       ctx.textBaseline = 'middle';
       for (let k = etiquetas.length - 1; k >= 0; k -= 1) {
@@ -250,7 +250,7 @@ export default function GloboConocimiento({ className = '', palabras = PALABRAS,
         ctx.strokeStyle = color;
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(ex, ey); ctx.lineTo(ex + e.lado * 10, ey); ctx.stroke();
-        ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.stroke();
         const tw = ctx.measureText(e.texto).width;
         // Las etiquetas largas no deben salirse del lienzo en móvil.
         const tx = Math.max(8, Math.min(w - tw - 8, e.lado > 0 ? ex + 14 : ex - 14 - tw));
@@ -306,7 +306,7 @@ export default function GloboConocimiento({ className = '', palabras = PALABRAS,
             trazo.lineTo(px + rx * amp * 0.5 + nx * amp * 0.06, py + ry * amp * 0.5 + ny * amp * 0.06);
             trazo.lineTo(px + rx * amp, py + ry * amp);
           }
-          [['#5b63ff', R * 0.04, 0.22], ['#04ebff', R * 0.013, 0.6], ['#f2ffff', Math.max(0.8, R * 0.0042), 0.95]].forEach(([color, ancho, op]) => {
+          [['#5b63ff', R * 0.022, 0.2], ['#04ebff', R * 0.007, 0.6], ['#f2ffff', Math.max(0.6, R * 0.0025), 0.95]].forEach(([color, ancho, op]) => {
             ctx.strokeStyle = color as string;
             ctx.lineWidth = ancho as number;
             ctx.globalAlpha = alfa * (op as number);
@@ -319,7 +319,7 @@ export default function GloboConocimiento({ className = '', palabras = PALABRAS,
           if (edad <= 0 || edad >= 800) return;
           const p = proy[i];
           const alfa = c.fuerza * 0.85 ** gen * Math.min(1, edad / 120) * (1 - edad / 800) * Math.max(0, (p.z + 0.6) / 1.6);
-          const rb = R * 0.075 * p.s;
+          const rb = R * 0.045 * p.s;
           ctx.globalAlpha = alfa;
           ctx.drawImage(destello, p.x - rb, p.y - rb, rb * 2, rb * 2);
           ctx.globalAlpha = alfa * 0.7;

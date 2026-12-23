@@ -249,7 +249,7 @@ export default function IntroInvestigacion() {
         .marca { font-family: var(--font-brand); font-size: clamp(1.9rem, 5vw, 5.2rem); font-weight: 700; letter-spacing: -0.01em; line-height: 1.05; margin: 0; opacity: 0; animation: aparece 0.8s var(--ease) 2.6s forwards; }
         .marca span { color: #04ebff; text-shadow: 0 0 28px rgba(4,235,255,0.35); }
         .lema { color: #93aabb; margin: 8px 0 0; font-size: clamp(0.85rem, 1.1vw, 1.4rem); opacity: 0; animation: aparece 0.8s var(--ease) 3s forwards; }
-        .saltar { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 12px; color: #526373; letter-spacing: 0.1em; }
+        .saltar { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; font-size: 12px; color: #93aabb; letter-spacing: 0.1em; }
         @media (max-width: 900px) { .menor text { display: none; } }
         @media (max-width: 600px) {
           .nodo:not(.hub) text { display: none; }

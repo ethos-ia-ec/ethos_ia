@@ -28,7 +28,7 @@ export default function BotonWhatsApp() {
       <span>WhatsApp</span>
       <style jsx>{`
         .wa { position: fixed; right: 20px; bottom: 20px; z-index: 900; display: inline-flex; align-items: center; gap: 8px;
-          min-height: 56px; padding: 0 18px 0 14px; border-radius: 999px; background: #25d366; color: #fff; font-weight: 700;
+          min-height: 56px; padding: 0 18px 0 14px; border-radius: 999px; background: #25d366; color: #05111e; font-weight: 700;
           font-size: 15px; text-decoration: none; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); transition: transform 0.2s ease, box-shadow 0.2s ease; }
         .wa.alto { bottom: 96px; }
         .wa:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(37, 211, 102, 0.45); }

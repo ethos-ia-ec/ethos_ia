@@ -182,7 +182,7 @@ export default function Portafolio() {
         .migas :global(a:hover) { color: var(--c-cian); text-decoration: underline; }
         .migas span { display: inline-flex; align-items: center; }
         .migas [aria-current] { color: var(--c-cian); }
-        .badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: var(--r-pill); border: 1px solid rgba(4,235,255,0.35); background: rgba(4,235,255,0.08); color: var(--c-cian); font-size: var(--t-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+        .badge { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: var(--r-pill); border: 1px solid rgba(4,235,255,0.35); background: rgba(4,235,255,0.08); color: var(--c-cian); font-size: var(--t-etiqueta); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
         h1 { font-size: 2rem; line-height: 1.1; letter-spacing: -0.02em; margin: 16px 0 0; max-width: 18ch; }
         h1 span { color: var(--c-cian); }
         .lead { color: var(--c-claro-2); font-size: var(--t-base); line-height: 1.65; max-width: 62ch; margin: 14px 0 0; }

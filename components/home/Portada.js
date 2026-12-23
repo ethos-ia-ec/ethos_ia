@@ -8,14 +8,14 @@ const TRUST = ['Más de 5 años de experiencia', 'Empresa constituida en Ecuador
 
 export default function Portada() {
   const stage = useRef(null);
-  const fondo = useRef(null);
+  const red = useRef(null);
   const robot = useRef(null);
   const cubo = useRef(null);
   const texto = useRef(null);
 
   useEffect(() => {
     const limpiarRobot = robotVivo(stage.current, robot.current);
-    const limpiarRed = redNeuronal(stage.current, fondo.current, cubo.current, texto.current);
+    const limpiarRed = redNeuronal(stage.current, red.current, cubo.current, texto.current);
     return () => { limpiarRobot(); limpiarRed(); };
   }, []);
 
@@ -23,8 +23,6 @@ export default function Portada() {
     <header className="hero" id="top">
       <div className="marco">
         <div className="stage" ref={stage}>
-          {/* la red va antes de la foto en el DOM: pasa por detrás del robot */}
-          <canvas className="fondo" ref={fondo} aria-hidden="true" />
           <Image
             src="/empresa/hero-cyborg-cube-v1.jpg"
             alt="Androide humanoide junto al símbolo del cubo Ethos IA, sobre un fondo de red digital — investigación en inteligencia artificial responsable"
@@ -35,9 +33,9 @@ export default function Portada() {
             className="hero-foto"
           />
           <canvas className="robot" ref={robot} aria-hidden="true" />
-          <div className="cubo" ref={cubo} aria-hidden="true">
-            <Image src="/marca/ethos-ia-cubo.png" alt="" width={321} height={372} />
-          </div>
+          {/* la red y el cubo 3D se pintan en un solo lienzo; .cubo solo marca su sitio */}
+          <canvas className="red" ref={red} aria-hidden="true" />
+          <div className="cubo" ref={cubo} aria-hidden="true" />
         </div>
       </div>
       <div className="scrim" />
@@ -70,16 +68,12 @@ export default function Portada() {
         /* la foto ocupa el alto completo (nunca recorta al robot) y se ancla a la derecha */
         .stage { position: absolute; top: 0; right: 0; height: 100%; aspect-ratio: 1584 / 672; }
         canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-        .fondo { z-index: 0; }
+        .red { z-index: 3; }
         .robot { z-index: 2; }
         .stage :global(.hero-foto) { pointer-events: none; -webkit-mask: linear-gradient(90deg, transparent, #000 6%); mask: linear-gradient(90deg, transparent, #000 6%); }
         .scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to right, rgba(5,17,30,0.7) 0%, rgba(5,17,30,0.45) 55%, rgba(5,17,30,0) 100%), radial-gradient(circle at 20% 75%, rgba(4,235,255,0.12), transparent 34%), radial-gradient(circle at 6% 12%, rgba(15,88,118,0.1), transparent 24%); }
-        /* cubo oficial: caja en % de la foto 1584x672, cubre el de la foto incluso al flotar */
-        .cubo { position: absolute; z-index: 3; left: 50.79%; top: 31.99%; width: 13.07%; aspect-ratio: 321 / 372; pointer-events: none; animation: flota-cubo 6s ease-in-out infinite; }
-        .cubo::before { content: ''; position: absolute; inset: -45%; background: radial-gradient(closest-side, rgba(4,235,255,0.5), rgba(4,235,255,0.14) 60%, transparent); }
-        .cubo::after { content: ''; position: absolute; inset: 0.6%; background: #06243a; clip-path: polygon(50% 0, 100% 24.5%, 100% 75.3%, 50% 100%, 0 75.3%, 0 24.5%); }
-        .cubo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
-        @keyframes flota-cubo { 50% { translate: 0 -2%; } }
+        /* sitio del cubo en % de la foto 1584x672 (redNeuronal lo ajusta) */
+        .cubo { position: absolute; left: 50.79%; top: 31.99%; width: 13.07%; aspect-ratio: 321 / 372; pointer-events: none; }
 
         .txt { position: relative; z-index: 4; box-sizing: border-box; padding: calc(var(--u) * 2.5) calc(var(--u) * 3); max-width: calc(var(--u) * 46); color: #eaf2f8; }
         .eyebrow { display: block; font-size: calc(var(--u) * 0.75); letter-spacing: 0.18em; font-weight: 400; color: #04ebff; }
@@ -106,7 +100,7 @@ export default function Portada() {
           .marco { order: 2; position: relative; width: 100%; max-width: 60rem; margin-inline: auto; aspect-ratio: 884 / 672; overflow: hidden; -webkit-mask: linear-gradient(transparent, #000 8%); mask: linear-gradient(transparent, #000 8%); }
           .stage { width: 179.19%; height: auto; }
           .scrim { display: none; }
-          .stage :global(.hero-foto) { -webkit-mask: linear-gradient(90deg, transparent 62%, #000 70%); mask: linear-gradient(90deg, transparent 62%, #000 70%); }
+          .stage :global(.hero-foto) { -webkit-mask: linear-gradient(90deg, transparent 64%, #000 70%); mask: linear-gradient(90deg, transparent 64%, #000 70%); }
         }
         @media (min-width: 1181px) and (min-aspect-ratio: 5/4) {
           .marco { display: contents; }
@@ -115,7 +109,6 @@ export default function Portada() {
           .txt { width: var(--col); max-width: none; padding-right: var(--u); }
           .stage { top: var(--alto-hd, 72px); height: calc(100% - var(--alto-hd, 72px)); }
           .stage :global(.hero-foto) { -webkit-mask: linear-gradient(90deg, transparent 64%, #000 70%), linear-gradient(transparent, #000 6%); -webkit-mask-composite: source-in; mask: linear-gradient(90deg, transparent 64%, #000 70%), linear-gradient(transparent, #000 6%); mask-composite: intersect; }
-          .cubo { left: 58%; top: 33%; width: 11%; }
           p { max-width: 48ch; }
           .scrim { right: auto; width: var(--col); }
         }
@@ -129,20 +122,24 @@ export default function Portada() {
         }
         @media (max-width: 900px) { .txt { padding: 2.5rem 1.5rem 1rem; } }
         @media (max-width: 560px) { .txt { padding: 2rem 1.125rem 0.5rem; } .acciones { grid-template-columns: minmax(0, 1fr); } }
-        /* celular: título, robot con cubo y botón principal caben en la primera pantalla; el resto va debajo */
+        /* celular: todo el bloque inicial cabe en la primera pantalla; el giro toma el alto que sobra */
         @media (max-width: 639px) and (orientation: portrait) {
-          .hero { padding-bottom: 2rem; }
-          .txt, .acciones { display: contents; }
-          .eyebrow, h1, p, ul, .acciones :global(.btn) { margin-inline: 1.125rem; }
-          .eyebrow { order: 1; margin-top: 0.75rem; font-size: 12px; letter-spacing: 0.1em; line-height: 1.5; }
-          h1 { order: 2; font-size: clamp(1.55rem, 7.2vw, 2rem); margin-top: 0.5rem; }
-          .marco { order: 3; align-self: center; flex: none; width: min(100%, 58svh); }
-          .acciones :global(.btn) { order: 6; margin-top: 0.75rem; min-height: 48px; }
-          .acciones .btn.primary { order: 4; margin-top: 0.25rem; }
-          p { order: 5; margin-top: 1.25rem; }
-          ul { order: 7; margin-top: 1.25rem; }
+          .hero { min-height: 100vh; min-height: 100svh; padding-bottom: 12px; }
+          .txt { display: contents; }
+          .eyebrow, h1, p, ul, .acciones { margin-inline: 1rem; }
+          .eyebrow { order: 1; margin-top: 8px; font-size: 12px; letter-spacing: 0.06em; line-height: 1.4; }
+          h1 { order: 2; font-size: clamp(1.35rem, 6.2vw, 1.75rem); line-height: 1.15; margin-top: 6px; }
+          .marco { order: 3; flex: 1 0 128px; width: 100%; aspect-ratio: auto; }
+          .stage { width: auto; height: 100%; }
+          p { order: 4; margin-top: 4px; font-size: clamp(0.78rem, 3.45vw, 0.95rem); line-height: 1.45; }
+          .acciones { order: 5; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; max-width: none; margin-top: 10px; }
+          .acciones :global(.btn) { box-sizing: border-box; padding: 6px 10px; font-size: 12.5px; line-height: 1.25; }
+          .acciones .btn.primary { grid-column: 1 / -1; }
+          .acciones :global(.eng) { grid-column: auto; }
+          ul { order: 6; margin-top: 10px; gap: 4px 14px; }
+          li { font-size: 12px; gap: 6px; }
         }
-        @media (prefers-reduced-motion: reduce) { .cubo { animation: none; } .acciones :global(.btn), .arr { transition: none; } }
+        @media (prefers-reduced-motion: reduce) { .acciones :global(.btn), .arr { transition: none; } }
       `}</style>
     </header>
   );

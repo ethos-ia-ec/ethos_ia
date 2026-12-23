@@ -113,8 +113,8 @@ export default function Tarjetas({ id, etiqueta, titulo, intro, oscuro, tarjetas
         /* celular y pantallas verticales: una tarjeta debajo de otra */
         section { box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; padding: 3rem 1rem; background: var(--c-fondo); color: var(--c-texto); line-height: 1.5; scroll-margin-top: var(--alto-hd, 72px) !important; }
         header { text-align: center; max-width: 44rem; }
-        span { font-size: 0.75em; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-teal); font-weight: 700; }
-        h2 { font-size: 1.6em; line-height: 1.2; margin: 0.25em 0 0; font-weight: 600; text-wrap: balance; }
+        span { font-size: var(--t-etiqueta); line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: var(--c-teal); font-weight: 700; }
+        h2 { font-size: var(--t-titulo); line-height: 1.2; margin: 0.35em 0 0; font-weight: 600; text-wrap: balance; }
         header p { margin: 0.6em 0 0; font-size: 0.95em; text-wrap: pretty; }
         .oscuro { background: var(--c-azul-2); color: var(--c-claro); }
         .oscuro span { color: var(--c-cian); }
@@ -130,13 +130,13 @@ export default function Tarjetas({ id, etiqueta, titulo, intro, oscuro, tarjetas
         @media (orientation: landscape) and (max-height: 599px) { .rejilla { max-width: 48rem; } }
         /* computadora: exactamente una pantalla bajo la cabecera; todo sale de --w (ancho de tarjeta) */
         @media (min-width: 981px) and (min-aspect-ratio: 1/1) and (min-height: 600px) {
-          section { --alto: calc(100svh - var(--alto-hd, 72px)); --w: min(100vw / (var(--n) * 1.1), var(--alto) / 1.86); min-height: var(--alto); font-size: max(14px, var(--w) / 27); justify-content: space-evenly; gap: 0; padding: 0; }
+          section { --alto: calc(100svh - var(--alto-hd, 72px)); --w: min(100vw / (var(--n) * 1.1), var(--alto) / 1.95); min-height: var(--alto); font-size: max(14px, var(--w) / 27); justify-content: space-evenly; gap: 0; padding: 0; }
           header { max-width: none; }
           header p { max-width: 62em; margin-inline: auto; }
-          .con-intro { --w: min(100vw / (var(--n) * 1.1), var(--alto) / 2.15); }
+          .con-intro { --w: min(100vw / (var(--n) * 1.1), var(--alto) / 2.3); }
           .rejilla { grid-template-columns: repeat(var(--n), var(--w)); gap: calc(var(--w) * 0.06); width: auto; max-width: none; }
         }
-        @media (min-width: 981px) and (min-aspect-ratio: 1/1) and (min-height: 600px) and (max-height: 700px) { span { display: none; } section { --w: min(100vw / (var(--n) * 1.1), var(--alto) / 2); } .con-intro { --w: min(100vw / (var(--n) * 1.1), var(--alto) / 2.3); } }
+        @media (min-width: 981px) and (min-aspect-ratio: 1/1) and (min-height: 600px) and (max-height: 700px) { section { --w: min(100vw / (var(--n) * 1.1), var(--alto) / 2); } .con-intro { --w: min(100vw / (var(--n) * 1.1), var(--alto) / 2.3); } }
       `}</style>
     </section>
   );
