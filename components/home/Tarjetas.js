@@ -85,12 +85,13 @@ function Tarjeta({ num, titulo, texto, imagen, alt, items }) {
   );
 }
 
-export default function Tarjetas({ id, etiqueta, titulo, tarjetas, cta }) {
+export default function Tarjetas({ id, etiqueta, titulo, intro, oscuro, tarjetas, cta }) {
   return (
-    <section id={id} style={{ '--n': tarjetas.length }}>
+    <section id={id} className={[intro && 'con-intro', oscuro && 'oscuro'].filter(Boolean).join(' ') || undefined} style={{ '--n': tarjetas.length }}>
       <header>
         <span>{etiqueta}</span>
         <h2>{titulo}</h2>
+        {intro && <p>{intro}</p>}
       </header>
       <div className="rejilla">
         {tarjetas.map((t) => <Tarjeta key={t.num} {...t} />)}
@@ -103,6 +104,9 @@ export default function Tarjetas({ id, etiqueta, titulo, tarjetas, cta }) {
         header { text-align: center; max-width: 44rem; }
         span { font-size: 0.75em; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c-teal); font-weight: 700; }
         h2 { font-size: 1.6em; line-height: 1.2; margin: 0.25em 0 0; font-weight: 600; text-wrap: balance; }
+        header p { margin: 0.6em 0 0; font-size: 0.95em; text-wrap: pretty; }
+        .oscuro { background: var(--c-azul-2); color: var(--c-claro); }
+        .oscuro span { color: var(--c-cian); }
         .rejilla { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 1.25rem; width: 100%; max-width: 32rem; perspective: 1400px; }
         a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2em; border-radius: 999px; background: var(--c-azul); color: var(--c-claro); font-weight: 600; text-decoration: none; }
         a:hover { background: var(--c-teal); color: var(--c-claro); }
@@ -112,9 +116,11 @@ export default function Tarjetas({ id, etiqueta, titulo, tarjetas, cta }) {
         @media (min-width: 981px) and (min-aspect-ratio: 1/1) and (min-height: 600px) {
           section { --alto: calc(100svh - var(--alto-hd, 72px)); --w: min(100vw / (var(--n) * 1.1), var(--alto) / 1.86); min-height: var(--alto); font-size: max(14px, var(--w) / 27); justify-content: space-evenly; gap: 0; padding: 0; }
           header { max-width: none; }
+          header p { max-width: 62em; margin-inline: auto; }
+          .con-intro { --w: min(100vw / (var(--n) * 1.1), var(--alto) / 2.15); }
           .rejilla { grid-template-columns: repeat(var(--n), var(--w)); gap: calc(var(--w) * 0.06); width: auto; max-width: none; }
         }
-        @media (min-width: 981px) and (min-aspect-ratio: 1/1) and (min-height: 600px) and (max-height: 700px) { span { display: none; } section { --w: min(100vw / (var(--n) * 1.1), var(--alto) / 2); } }
+        @media (min-width: 981px) and (min-aspect-ratio: 1/1) and (min-height: 600px) and (max-height: 700px) { span { display: none; } section { --w: min(100vw / (var(--n) * 1.1), var(--alto) / 2); } .con-intro { --w: min(100vw / (var(--n) * 1.1), var(--alto) / 2.3); } }
       `}</style>
     </section>
   );

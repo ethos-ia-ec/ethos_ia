@@ -161,7 +161,12 @@ const SERVICIOS = [
   },
 ];
 
-const PRINCIPIOS = ['Seguridad desde el diseño', 'Transparencia y explicabilidad', 'Privacidad de los datos', 'Supervisión humana'];
+const PRINCIPIOS = [
+  { num: '01', titulo: 'Seguridad desde el diseño', texto: 'Protegemos tus sistemas y datos desde la primera línea de cada solución.', imagen: '/home/principio-seguridad.jpg', alt: 'Bóveda circular que protege un núcleo de luz con anillos de defensa' },
+  { num: '02', titulo: 'Transparencia y explicabilidad', texto: 'Te explicamos qué hace cada modelo, con qué datos y con qué límites.', imagen: '/home/principio-transparencia.jpg', alt: 'Cabeza de androide con una sección de cristal que muestra sus circuitos' },
+  { num: '03', titulo: 'Privacidad de los datos', texto: 'Tratamos la información personal conforme a la LOPDP del Ecuador.', imagen: '/home/principio-privacidad.jpg', alt: 'Manos robóticas que sostienen una huella digital dentro de una esfera de cristal' },
+  { num: '04', titulo: 'Supervisión humana', texto: 'Las decisiones importantes las confirma siempre una persona.', imagen: '/home/principio-supervision.jpg', alt: 'Persona que confirma una acción en un panel mientras un brazo robótico espera' },
+];
 
 const HITOS = [
   {
@@ -494,34 +499,14 @@ export default function Home() {
         </Reveal>
       </section>
 
-      <section className="enfoque" id="enfoque">
-        <div className="enfoque-visual">
-          <Image
-            src="/empresa/ethos-brand-visual.png"
-            alt="Logotipo de Ethos IA: cubo con las letras E, I y A junto al nombre de la marca"
-            fill
-            sizes="(max-width: 900px) 100vw, 50vw"
-            className="enfoque-img"
-          />
-        </div>
-        <Reveal className="enfoque-copy">
-          <span className="eyebrow">POR QUÉ ETHOS</span>
-          <h2>Ethos significa carácter. Es el principio que guía cada implementación.</h2>
-          <p>
-            En griego, <em>ethos</em> designa el carácter y los valores que definen a quien actúa. Nuestra
-            firma nace de esa convicción: la inteligencia artificial solo genera valor sostenible cuando es
-            segura, transparente y responsable con las personas cuyos datos procesa.
-          </p>
-          <ul className="principios">
-            {PRINCIPIOS.map((p) => (
-              <li key={p}>
-                <Icon name="check" size={16} color="#04ebff" strokeWidth={2.2} />
-                {p}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
-      </section>
+      <Tarjetas
+        id="enfoque"
+        oscuro
+        etiqueta="POR QUÉ ETHOS"
+        titulo="Ethos significa carácter. Es el principio que guía cada implementación."
+        intro="En griego, ethos designa el carácter y los valores que definen a quien actúa. Nuestra firma nace de esa convicción: la inteligencia artificial solo genera valor sostenible cuando es segura, transparente y responsable con las personas cuyos datos procesa."
+        tarjetas={PRINCIPIOS}
+      />
 
       <section className="nosotros" id="nosotros">
         <div className="nos-inner">
@@ -612,7 +597,7 @@ export default function Home() {
           <span className="valores-label">PRINCIPIOS DE GOBERNANZA DE IA</span>
           <ul className="gob-lista">
             {PRINCIPIOS.map((p) => (
-              <li key={p}><Icon name="check" size={16} color="#04ebff" strokeWidth={2.2} />{p}</li>
+              <li key={p.num}><Icon name="check" size={16} color="#04ebff" strokeWidth={2.2} />{p.titulo}</li>
             ))}
           </ul>
           <Link className="gob-enlace" href="/marca">Conocer la identidad de marca →</Link>
@@ -854,18 +839,6 @@ export default function Home() {
         .desafio-grid :global(.desafio-item) { position: relative; transition: transform 0.25s ease, box-shadow 0.25s ease; }
         .desafio-grid :global(.desafio-item:hover) { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(5,17,30,0.12); }
         .desafio-tag { display: inline-flex; align-items: center; gap: 8px; }
-        /* ── Enfoque ético ──────────────────────────────────────────── */
-        .enfoque { display: flex; align-items: stretch; background: #05111e; color: #eaf2f8; }
-        .enfoque-visual { position: relative; flex: 0 0 50%; max-width: 50%; aspect-ratio: 1376 / 768; order: 2; overflow: hidden; }
-        :global(.enfoque-img) { object-fit: cover; }
-        :global(.enfoque-copy) { order: 1; flex: 0 0 50%; max-width: 50%; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: 64px 64px 64px 72px; }
-        .enfoque h2 { font-family: var(--font-brand), sans-serif; font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.25; font-weight: 600; margin: 18px 0 20px; text-wrap: balance; }
-        .enfoque p { font-size: 16px; line-height: 1.8; color: #c3d2de; margin: 0; }
-        .enfoque em { color: #eaf2f8; }
-        .principios { list-style: none; padding: 0; margin: 30px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
-        .principios li { display: flex; align-items: center; gap: 10px; font-size: 14.5px; color: #eaf2f8; font-weight: 500; }
-        .principios li :global(svg) { flex-shrink: 0; }
-
         /* ── Nosotros ───────────────────────────────────────────────── */
         .nosotros { padding: 104px 48px; background: #ffffff; }
         .nos-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
@@ -1005,15 +978,11 @@ export default function Home() {
         /* ── Responsivo ─────────────────────────────────────────────── */
         @media (max-width: 1080px) {
           .valores-grid { grid-template-columns: 1fr 1fr; }
-          :global(.enfoque-copy) { padding: 48px 40px; }
         }
 
         @media (max-width: 900px) {
           .desafio-grid, .mv-grid, .qf-row { grid-template-columns: 1fr; }
           .nos-inner { grid-template-columns: 1fr; gap: 44px; }
-          .enfoque { flex-direction: column; }
-          .enfoque-visual, :global(.enfoque-copy) { flex: 0 0 auto; max-width: 100%; order: initial; }
-          :global(.enfoque-copy) { padding: 44px 24px 56px; }
           .foot-cols { grid-template-columns: 1fr 1fr; }
           .desafio, .ing, .nosotros, .mv, .contacto, .faq-sec { padding: 72px 24px; }
           :global(.section-title) { margin-bottom: 40px; }
@@ -1023,7 +992,7 @@ export default function Home() {
 
         @media (max-width: 560px) {
           .desafio, .ing, .nosotros, .mv, .contacto, .faq-sec, .foot { padding-left: 20px; padding-right: 20px; }
-          .valores-grid, .principios { grid-template-columns: 1fr; }
+          .valores-grid { grid-template-columns: 1fr; }
           .foot-cols { grid-template-columns: 1fr; gap: 28px; }
           .foot-top, .foot-bottom { flex-direction: column; align-items: flex-start; }
           :global(.section-title) { font-size: 1.4rem; }
