@@ -186,6 +186,21 @@ export default function Practicas() {
         /* Cuadrado y dentro del contenedor: nunca lo cortan los bordes ni el alto de la pantalla. */
         .globo { box-sizing: border-box; aspect-ratio: 1; width: min(100%, 560px, calc(100svh / var(--z, 1) - 120px)); margin: 16px auto 0; }
 
+        /* celular: título, globo completo y botón principal caben en la primera pantalla; el resto va debajo */
+        @media (max-width: 639px) and (orientation: portrait) {
+          .hero { justify-content: flex-start; padding-top: 88px; }
+          .hero > .ancho { display: flex; flex-direction: column; }
+          .texto, .acciones { display: contents; }
+          h1 { order: 1; font-size: clamp(2rem, 10vw, 3rem); }
+          .eyebrow { align-self: flex-start; }
+          .globo { order: 2; width: min(100%, 44svh); margin: 8px auto; }
+          .acciones .btn { flex: none; }
+          .btn.primario { order: 3; }
+          .sub { order: 4; margin-top: 24px; }
+          .unemi { order: 5; }
+          .acciones .btn:not(.primario) { order: 6; margin-top: 16px; }
+        }
+
         .stats { padding: 32px 0; background: linear-gradient(180deg, var(--c-azul-2), var(--c-azul)); border-top: 1px solid var(--c-azul-3); color: var(--c-claro); }
         .cifras { list-style: none; margin-block: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; text-align: center; }
         .cifras :global(.cifra) { box-sizing: border-box; height: 100%; display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: var(--r-lg); background: rgba(10, 27, 43, 0.78); border: 1px solid var(--c-azul-3); }

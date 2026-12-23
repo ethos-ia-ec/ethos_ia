@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 
 // Tarjetas ilustradas (Servicios y Cómo trabajamos): imagen 4:3 siempre completa, entrada al hacer scroll,
@@ -41,11 +42,10 @@ function Tarjeta({ num, titulo, texto, imagen, alt, items }) {
           <p>{texto}</p>
           {items && <ul>{items.map((i) => <li key={i}>{i}</li>)}</ul>}
         </div>
-        {items && (
-          <button type="button" aria-expanded={abierta} onClick={() => setAbierta((v) => !v)}>
-            {abierta ? 'Volver' : 'Ver qué incluye'}
-          </button>
-        )}
+        {/* sin lista, el botón solo existe en celular: allí el texto va plegado */}
+        <button type="button" className={items ? undefined : 'solo-movil'} aria-expanded={abierta} onClick={() => setAbierta((v) => !v)}>
+          {abierta ? 'Volver' : items ? 'Ver qué incluye' : 'Ver detalle'}
+        </button>
       </div>
 
       <style jsx>{`
@@ -79,6 +79,17 @@ function Tarjeta({ num, titulo, texto, imagen, alt, items }) {
           figure { width: 50%; align-self: center; }
         }
         @media (min-width: 981px) and (min-aspect-ratio: 1/1) and (min-height: 600px) { .cuerpo { padding: 0.7em 1.2em 0.9em; } }
+        .solo-movil { display: none; }
+        /* celular: tarjeta compacta, con imagen 4:3 completa y el detalle tras el botón */
+        @media (max-width: 639px) and (orientation: portrait) {
+          .solo-movil { display: block; }
+          .cuerpo { padding: 0.75em 1em 0.9em; }
+          h3 { min-height: 0; margin-bottom: 0.6em; }
+          .detalle { display: none; }
+          .abierta .detalle { display: block; }
+          .abierta p { opacity: 1; visibility: visible; margin-bottom: 0.6em; }
+          .detalle > ul { display: block; }
+        }
         @media (prefers-reduced-motion: reduce) { article, article::after, .detalle > * { transition: none; } button:active { scale: none; } }
       `}</style>
     </article>
@@ -96,7 +107,7 @@ export default function Tarjetas({ id, etiqueta, titulo, intro, oscuro, tarjetas
       <div className="rejilla">
         {tarjetas.map((t) => <Tarjeta key={t.num} {...t} />)}
       </div>
-      {cta && <a href={cta.href}>{cta.texto}</a>}
+      {cta && <Link href={cta.href}>{cta.texto}</Link>}
 
       <style jsx>{`
         /* celular y pantallas verticales: una tarjeta debajo de otra */
@@ -108,9 +119,14 @@ export default function Tarjetas({ id, etiqueta, titulo, intro, oscuro, tarjetas
         .oscuro { background: var(--c-azul-2); color: var(--c-claro); }
         .oscuro span { color: var(--c-cian); }
         .rejilla { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 1fr; gap: 1.25rem; width: 100%; max-width: 32rem; perspective: 1400px; }
-        a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2em; border-radius: 999px; background: var(--c-azul); color: var(--c-claro); font-weight: 600; text-decoration: none; }
-        a:hover { background: var(--c-teal); color: var(--c-claro); }
-        a:focus-visible { outline: 3px solid var(--c-teal); outline-offset: 3px; }
+        section > :global(a) { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2em; border-radius: 999px; background: var(--c-azul); color: var(--c-claro); font-weight: 600; text-decoration: none; }
+        section > :global(a:hover) { background: var(--c-teal); color: var(--c-claro); }
+        section > :global(a:focus-visible) { outline: 3px solid var(--c-teal); outline-offset: 3px; }
+        @media (max-width: 639px) {
+          section { gap: 1rem; padding-block: 2.5rem; }
+          .rejilla { grid-auto-rows: auto; gap: 1rem; }
+          header p { font-size: 0.9em; }
+        }
         @media (orientation: landscape) and (max-height: 599px) { .rejilla { max-width: 48rem; } }
         /* computadora: exactamente una pantalla bajo la cabecera; todo sale de --w (ancho de tarjeta) */
         @media (min-width: 981px) and (min-aspect-ratio: 1/1) and (min-height: 600px) {

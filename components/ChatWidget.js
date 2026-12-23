@@ -46,6 +46,13 @@ export default function ChatWidget() {
     }
   }, [history, open, expanded]);
 
+  // En celular el chat se abre desde el encabezado.
+  useEffect(() => {
+    const abrir = () => setOpen(true);
+    window.addEventListener('ethos-chat', abrir);
+    return () => window.removeEventListener('ethos-chat', abrir);
+  }, []);
+
   useEffect(() => {
     if (typeof window === 'undefined' || !window.speechSynthesis) return;
     setVoiceReady(true);
@@ -491,6 +498,12 @@ export default function ChatWidget() {
           cursor: not-allowed;
         }
 
+        @media (max-width: 639px) {
+          .chat-fab { display: none; }
+          .chat-panel { height: min(520px, calc(100dvh - 32px)); }
+          .chat-icon-btn, .chat-voice-btn, .chat-input-inner button { width: 44px; height: 44px; }
+          .chat-input-inner input { font-size: 16px; min-height: 44px; min-width: 0; }
+        }
         @media (max-width: 480px) {
           .chat-panel {
             right: 16px;

@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ENLACES, MEGA, MEGA_EXTRA } from '../../lib/navegacion';
 import AccesoHeader from '../cuenta/AccesoHeader';
+import { enlaceWhatsApp } from '../BotonWhatsApp';
 
 // Header del sitio: se compacta y se oculta al desplazarse, resalta la sección activa con un indicador
 // deslizante, ofrece un megamenú de Ingeniería y un menú móvil a pantalla completa.
@@ -178,6 +179,16 @@ export default function Header({ inicio = false }) {
           <div className="hd-der">
             <span className="hd-cuenta"><AccesoHeader /></span>
             <Link className="hd-cta" href="/#contacto"><span>Agendar diagnóstico</span></Link>
+            <a className="hd-icono hd-wa" href={enlaceWhatsApp(router.pathname)} target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp">
+              <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="currentColor">
+                <path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.97L2 22l5.16-1.5A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.13 15.07l-.3-.18-3.06.9.92-2.98-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.5 4.12c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1s.9 2.43 1.03 2.6c.12.16 1.74 2.77 4.3 3.78 2.13.84 2.56.67 3.02.63.46-.04 1.49-.61 1.7-1.2.21-.59.21-1.09.15-1.2-.06-.1-.23-.16-.48-.29-.25-.12-1.49-.73-1.72-.82-.23-.08-.4-.12-.57.13-.17.25-.65.82-.8.98-.14.17-.29.19-.54.07-.25-.13-1.06-.4-2.02-1.25-.75-.66-1.25-1.49-1.4-1.74-.14-.25-.01-.38.11-.5.11-.12.25-.29.37-.44.13-.14.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.36-.78-1.86-.2-.49-.41-.42-.57-.43h-.48Z" />
+              </svg>
+            </a>
+            {(router.pathname === '/' || router.pathname === '/equipo') && (
+              <button type="button" className="hd-icono hd-chat" aria-label="Abrir chat con Ethos IA" onClick={() => window.dispatchEvent(new Event('ethos-chat'))}>
+                <Image src="/empresa/hero-cyborg-v4.webp" alt="" width={40} height={40} />
+              </button>
+            )}
             <button type="button" className={menu ? 'hd-burger open' : 'hd-burger'} aria-label={menu ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={menu} aria-controls="hd-menu-movil" onClick={() => setMenu((v) => !v)}>
               <span /><span /><span />
             </button>
@@ -251,6 +262,14 @@ export default function Header({ inicio = false }) {
         .hd-cta:hover { color: #05111e; transform: translateY(-1px); box-shadow: 0 18px 32px rgba(4,235,255,0.28); }
         @keyframes hd-brillo { 0%, 60% { left: -60%; } 100% { left: 130%; } }
 
+        .hd-icono { display: none; box-sizing: border-box; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; overflow: hidden; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+        .hd-wa { background: #25d366; color: #fff; }
+        .hd-wa:hover { color: #fff; }
+        .hd-chat { border: 2px solid #04ebff; background: #04141e; }
+        .hd-chat img { width: 100%; height: 100%; object-fit: cover; object-position: 28% 40%; }
+        .hd-icono:focus-visible { outline: 2px solid #04ebff; outline-offset: 2px; }
+        @media (max-width: 639px) { .hd-icono { display: flex; } .hd .hd-cta { display: none; } .hd-der { gap: 10px; } }
+
         .hd-burger { display: none; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; background: transparent; cursor: pointer; padding: 0; }
         .hd-burger span { display: block; width: 18px; height: 2px; background: #eaf2f8; margin: 0 auto; border-radius: 2px; transition: transform 0.3s cubic-bezier(0.16,1,0.3,1), opacity 0.2s ease; }
         .hd-burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
@@ -288,7 +307,10 @@ export default function Header({ inicio = false }) {
           .hd-cta { padding: 10px 12px; }
         }
         @media (max-width: 560px) { .hd-cuenta { display: none; } }
-        @media (max-width: 340px) { .hd-cta { display: none; } }
+        @media (max-width: 639px) {
+          .hd-cta { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+          .hd-sub a { min-height: 44px; box-sizing: border-box; }
+        }
         @media (hover: none) { .hd-mega { display: none; } }
         @media (prefers-reduced-motion: reduce) {
           .hd, .hd-fila, .hd-logo, .hd-ind, .hd-mega, .hd-movil, .hd-movil > ul > li { transition: none !important; }

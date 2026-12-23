@@ -59,3 +59,16 @@
 @media (prefers-reduced-motion: reduce) {
   :root { --d-rapida: 0s; --d-media: 0s; --d-lenta: 0s; }
 }
+
+/* Celular: letra mínima de 12 px y zonas táctiles de 44 px en todas las páginas.
+   #__next da la especificidad necesaria sobre los estilos de cada componente. */
+@media (max-width: 639px) {
+  :root { --t-xs: 0.75rem; }
+  #__next :is(.eyebrow, .area-p, .rv-sello, .rv-ed, .rv-foto figcaption, .fila .area, .card .punto, .tags span, .tags li, .enl .sello, .enl .meta, .meta time, .pt-sello, .fi-tit, .fi-autor b, .fi-compartir b, .ficha b, cite, .ok, .bq, .leyenda, .perfil-role, .perfiles > .reveal, .origen > .reveal, .hero .credito, .portada figcaption, .cab-linea span, .url-barra .sello, small) { font-size: 12px !important; }
+  #__next :is(.btn:not(.primary):not(.ghost):not(.eng), .btn-mini, .tab, .f, .fi-pdf, .perfil-cta, .ancla a, .enlaces a, .ver-pdf, .np .enlace, .subr, .volver:is(a), .volver a, .fa-nom, .fi-compartir a, .logo-card a, .pie a, .migas a, .origen + .cta a, .foot-legal a, .card a[style], .ficha p a, .resumen .enlace) { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+  #__next :is(.social-btn, .fa-iconos a) { width: 44px; height: 44px; }
+  #__next .puntos button { width: 32px; height: 44px; }
+  #__next :is(footer a, .migas a, .fi-compartir a) { min-width: 44px; }
+  #__next .url-barra { flex-wrap: wrap; }
+  #__next .url-barra .url-texto { flex-basis: 80%; }
+}

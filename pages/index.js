@@ -169,21 +169,9 @@ const PRINCIPIOS = [
 ];
 
 const HITOS = [
-  {
-    label: 'TRAYECTORIA',
-    title: 'Más de cinco años de experiencia',
-    text: 'Desarrollando soluciones tecnológicas para empresas y organizaciones, con la misma disciplina técnica que hoy aplicamos a la inteligencia artificial.',
-  },
-  {
-    label: 'SOLIDEZ INSTITUCIONAL',
-    title: 'ETHOSLAB S.A.S.',
-    text: 'Sociedad constituida ante la Superintendencia de Compañías, Valores y Seguros, y registrada en el Servicio de Rentas Internas (SRI) del Ecuador.',
-  },
-  {
-    label: 'EQUIPO',
-    title: 'Talento multidisciplinario',
-    text: 'Profesionales de ingeniería, economía y diseño unidos por una meta común: llevar la inteligencia artificial responsable de Ecuador a Latinoamérica y al mundo.',
-  },
+  { num: 'TRAYECTORIA', titulo: 'Más de cinco años de experiencia', texto: 'Desarrollando soluciones tecnológicas para empresas y organizaciones, con la misma disciplina técnica que hoy aplicamos a la inteligencia artificial.', imagen: '/home/nosotros-trayectoria.jpg', alt: 'Androide que asciende por una escalera de plataformas de cristal hacia un núcleo de luz' },
+  { num: 'SOLIDEZ INSTITUCIONAL', titulo: 'ETHOSLAB S.A.S.', texto: 'Sociedad constituida ante la Superintendencia de Compañías, Valores y Seguros, y registrada en el Servicio de Rentas Internas (SRI) del Ecuador.', imagen: '/home/nosotros-solidez.jpg', alt: 'Edificio institucional de columnas rodeado por un anillo de luz' },
+  { num: 'EQUIPO', titulo: 'Talento multidisciplinario', texto: 'Profesionales de ingeniería, economía y diseño unidos por una meta común: llevar la inteligencia artificial responsable de Ecuador a Latinoamérica y al mundo.', imagen: '/home/nosotros-equipo.jpg', alt: 'Tres personas y un androide trabajan juntos sobre una interfaz holográfica' },
 ];
 
 const VALORES = [
@@ -508,40 +496,14 @@ export default function Home() {
         tarjetas={PRINCIPIOS}
       />
 
-      <section className="nosotros" id="nosotros">
-        <div className="nos-inner">
-          <Reveal className="nos-copy">
-            <span className="nos-label">NOSOTROS</span>
-            <h2>Experiencia comprobada, consolidada en una firma con visión internacional</h2>
-            <p className="nos-intro">
-              Ethos IA nació en Cuenca como un proyecto de ingeniería con una convicción: la tecnología debe
-              generar confianza. Hoy esa convicción es una empresa formalmente constituida que acompaña a
-              organizaciones en su transformación con inteligencia artificial.
-            </p>
-            <div className="nos-items">
-              {HITOS.map((h) => (
-                <div className="nos-item" key={h.label}>
-                  <span className="nos-item-label">{h.label}</span>
-                  <h3>{h.title}</h3>
-                  <p>{h.text}</p>
-                </div>
-              ))}
-            </div>
-            <Link className="nos-btn" href="/equipo">Conocer al equipo directivo →</Link>
-          </Reveal>
-          <Reveal className="nos-visual" style={{ transitionDelay: '120ms' }}>
-            <div className="nos-frame">
-              <Image
-                src="/empresa/ethos-senaletica-oficina.jpg"
-                alt="Señalética de Ethos IA en un corredor de oficinas, con el cubo y el nombre de la marca iluminados sobre un panel de vidrio"
-                fill
-                sizes="(max-width: 900px) 100vw, 44vw"
-                className="nos-img"
-              />
-            </div>
-          </Reveal>
-        </div>
-      </section>
+      <Tarjetas
+        id="nosotros"
+        etiqueta="NOSOTROS"
+        titulo="Experiencia comprobada, consolidada en una firma con visión internacional"
+        intro="Ethos IA nació en Cuenca como un proyecto de ingeniería con una convicción: la tecnología debe generar confianza. Hoy esa convicción es una empresa formalmente constituida que acompaña a organizaciones en su transformación con inteligencia artificial."
+        tarjetas={HITOS}
+        cta={{ href: '/equipo', texto: 'Conocer al equipo directivo →' }}
+      />
 
       <section className="mv" id="mision">
         <div className="mv-glow" aria-hidden="true" />
@@ -839,22 +801,6 @@ export default function Home() {
         .desafio-grid :global(.desafio-item) { position: relative; transition: transform 0.25s ease, box-shadow 0.25s ease; }
         .desafio-grid :global(.desafio-item:hover) { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(5,17,30,0.12); }
         .desafio-tag { display: inline-flex; align-items: center; gap: 8px; }
-        /* ── Nosotros ───────────────────────────────────────────────── */
-        .nosotros { padding: 104px 48px; background: #ffffff; }
-        .nos-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 1fr; gap: 64px; align-items: center; }
-        .nos-label { display: block; font-family: var(--font-brand), sans-serif; font-size: 11px; letter-spacing: 0.2em; font-weight: 700; color: #0b5f75; }
-        :global(.nos-copy) h2 { font-family: var(--font-brand), sans-serif; font-size: clamp(1.6rem, 2.7vw, 2.15rem); line-height: 1.25; font-weight: 600; letter-spacing: -0.015em; margin: 16px 0 18px; color: #05111e; text-wrap: balance; }
-        .nos-intro { font-size: 16px; line-height: 1.8; color: #3e4d5a; margin: 0; }
-        .nos-items { margin-top: 34px; display: flex; flex-direction: column; gap: 22px; }
-        .nos-item { padding-left: 20px; border-left: 2px solid #04ebff; }
-        .nos-item-label { display: block; font-family: var(--font-brand), sans-serif; font-size: 10.5px; letter-spacing: 0.18em; font-weight: 700; color: #0b5f75; }
-        .nos-item h3 { font-family: var(--font-brand), sans-serif; font-size: 17px; font-weight: 600; margin: 6px 0 6px; color: #05111e; }
-        .nos-item p { font-size: 14.5px; line-height: 1.7; color: #4a5866; margin: 0; }
-        :global(.nos-btn) { display: inline-block; text-decoration: none; margin-top: 48px; padding: 14px 30px; border-radius: 999px; background: #05111e; color: #eaf2f8; font-weight: 700; font-size: 14px; transition: background 0.2s, transform 0.2s; }
-        :global(.nos-btn:hover) { background: #0b2a40; color: #04ebff; transform: translateY(-2px); }
-        .nos-frame { position: relative; aspect-ratio: 1195 / 896; border-radius: 22px; overflow: hidden; box-shadow: 0 34px 80px rgba(5,17,30,0.18); border: 1px solid rgba(5,17,30,0.06); }
-        :global(.nos-img) { object-fit: cover; }
-
         /* ── Misión, visión y valores ───────────────────────────────── */
         .mv { position: relative; overflow: hidden; padding: 104px 48px; background: #05111e; }
         .mv-glow {
@@ -982,20 +928,69 @@ export default function Home() {
 
         @media (max-width: 900px) {
           .desafio-grid, .mv-grid, .qf-row { grid-template-columns: 1fr; }
-          .nos-inner { grid-template-columns: 1fr; gap: 44px; }
           .foot-cols { grid-template-columns: 1fr 1fr; }
-          .desafio, .ing, .nosotros, .mv, .contacto, .faq-sec { padding: 72px 24px; }
+          .desafio, .ing, .mv, .contacto, .faq-sec { padding: 72px 24px; }
           :global(.section-title) { margin-bottom: 40px; }
           :global(.mv-card) { padding: 34px 28px; }
           :global(.mv-card) p { font-size: 16.5px; }
         }
 
         @media (max-width: 560px) {
-          .desafio, .ing, .nosotros, .mv, .contacto, .faq-sec, .foot { padding-left: 20px; padding-right: 20px; }
+          .desafio, .ing, .mv, .contacto, .faq-sec, .foot { padding-left: 20px; padding-right: 20px; }
           .valores-grid { grid-template-columns: 1fr; }
           .foot-cols { grid-template-columns: 1fr; gap: 28px; }
           .foot-top, .foot-bottom { flex-direction: column; align-items: flex-start; }
           :global(.section-title) { font-size: 1.4rem; }
+        }
+
+        @media (max-width: 639px) {
+          .desafio, .ing, .mv, .contacto, .faq-sec { padding: 40px 16px; }
+          :global(.section-label), .desafio-tag, .valores-label, .foot-heading { font-size: 12px; }
+          :global(.section-title) { margin-bottom: 24px; }
+          .desafio-grid { gap: 12px; }
+          :global(.desafio-item) { padding: 18px 16px; }
+          :global(.desafio-item) p { line-height: 1.6; }
+          .desafio-tag { margin-bottom: 8px; }
+
+          .ing-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 0; }
+          .ing :global(.ing-card) { box-sizing: border-box; padding: 16px; }
+          .ing-img { margin-bottom: 14px; }
+          .ing :global(.ing-card) p { margin-bottom: 14px; }
+          .ing-link { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; }
+          .ing :global(.ing-more) { margin-top: 8px; }
+          .ing :global(.ing-more a), :global(.gob-enlace) { display: inline-flex; align-items: center; min-height: 44px; }
+
+          :global(.mv-proposito) { margin-bottom: 24px; }
+          .mv-grid { gap: 12px; }
+          :global(.mv-card) { padding: 20px; }
+          :global(.mv-card) p { font-size: 15px; line-height: 1.6; }
+          .mv-icon { width: 44px; height: 44px; }
+          .mv-label { margin-top: 12px; }
+          :global(.mv-cita) { margin-top: 28px; padding-left: 16px; }
+          :global(.valores), :global(.gob) { margin-top: 32px; }
+          .valores-label { margin-bottom: 14px; }
+          .valores-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+          .valor { padding: 14px 12px; }
+          .valor h3 { margin-top: 10px; }
+          .gob-lista { gap: 8px; margin-bottom: 8px; }
+          .gob-lista li { padding: 8px 12px; }
+
+          .quote-form { gap: 14px; }
+          .quote-form input, .quote-form select, .quote-form textarea { font-size: 16px; min-height: 44px; }
+          .consent-row { min-height: 44px; }
+          .consent-row input { width: 22px; height: 22px; min-height: 0 !important; }
+          .consent-row :global(a) { display: inline-block; padding: 13px 0; }
+
+          .foot { padding-top: 40px; }
+          .foot-cols { grid-template-columns: 1fr 1fr; gap: 20px 12px; margin-top: 28px; }
+          .foot-col { gap: 0; }
+          .foot-col-brand, .foot-col:last-child { grid-column: 1 / -1; }
+          .foot-col > :global(a) { display: flex; align-items: center; min-height: 44px; }
+          .foot-social { max-width: none; gap: 10px; }
+          .social-link { width: 44px; height: 44px; }
+          .foot-bottom { margin-top: 24px; }
+          .foot-legal { gap: 0 24px; }
+          .foot-legal :global(a) { display: inline-flex; align-items: center; min-height: 44px; }
         }
 
         @media (prefers-reduced-motion: reduce) {

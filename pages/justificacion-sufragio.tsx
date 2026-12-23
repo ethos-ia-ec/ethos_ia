@@ -274,7 +274,7 @@ export default function JustificacionSufragio() {
         .card h3 { font-size: 16px; margin: 0 0 8px; }
         .card p { font-size: 14.5px; color: var(--c-texto-2); line-height: 1.65; margin: 0 0 10px; }
         .card p:last-child { margin-bottom: 0; }
-        .pasos { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+        .pasos { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
         .pasos .card { display: flex; gap: 18px; align-items: flex-start; }
         .num { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--c-azul); color: var(--c-cian); display: grid; place-items: center; font-weight: 700; }
         .paso-cuerpo { min-width: 0; flex: 1; }

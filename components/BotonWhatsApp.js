@@ -4,6 +4,11 @@ import { WHATSAPP_ACADEMICO } from '../lib/academico';
 import { WHATSAPP_PRACTICAS } from './practicas/Contacto';
 
 // Botón flotante de WhatsApp en todo el sitio; en Ethos Académico usa la línea académica.
+export function enlaceWhatsApp(pathname) {
+  if (pathname.startsWith('/academico')) return WHATSAPP_ACADEMICO;
+  return pathname === '/practicas' ? WHATSAPP_PRACTICAS : whatsappLink;
+}
+
 export default function BotonWhatsApp() {
   const { pathname } = useRouter();
   const academico = pathname.startsWith('/academico');
@@ -11,8 +16,8 @@ export default function BotonWhatsApp() {
   const conChat = pathname === '/' || pathname === '/equipo';
   return (
     <a
-      className={`wa ${conChat ? 'alto' : ''}`}
-      href={academico ? WHATSAPP_ACADEMICO : pathname === '/practicas' ? WHATSAPP_PRACTICAS : whatsappLink}
+      className={`wa ${conChat ? 'alto' : ''} ${pathname === '/prensa' || pathname === '/404' ? '' : 'en-cabecera'}`}
+      href={enlaceWhatsApp(pathname)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"
@@ -29,6 +34,8 @@ export default function BotonWhatsApp() {
         .wa:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(37, 211, 102, 0.45); }
         .wa:focus-visible { outline: 3px solid #04ebff; outline-offset: 3px; }
         @media (max-width: 600px) { .wa { padding: 0; width: 56px; justify-content: center; right: 16px; bottom: 16px; } .wa.alto { bottom: 88px; } .wa span { display: none; } }
+        /* En celular va en el encabezado (Header) para no tapar texto ni botones. */
+        @media (max-width: 639px) { .wa.en-cabecera { display: none; } }
         @media print { .wa { display: none; } }
       `}</style>
     </a>

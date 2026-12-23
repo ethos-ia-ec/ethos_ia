@@ -62,6 +62,7 @@ export default function Cifras() {
         .cifras :global(strong) { font-size: clamp(2rem, 4vw, 2.8rem); color: #04ebff; line-height: 1; font-variant-numeric: tabular-nums; }
         .cifras :global(span) { color: #c4d3e0; font-size: 13.5px; }
         @media (max-width: 700px) { .cifras { padding: 40px 24px; } }
+        @media (max-width: 639px) { .cifras { padding: 24px 16px; } ul { grid-template-columns: 1fr 1fr; gap: 10px; } .cifras :global(li) { padding: 14px; } }
       `}</style>
     </section>
   );

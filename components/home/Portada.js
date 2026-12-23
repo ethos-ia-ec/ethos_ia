@@ -129,6 +129,19 @@ export default function Portada() {
         }
         @media (max-width: 900px) { .txt { padding: 2.5rem 1.5rem 1rem; } }
         @media (max-width: 560px) { .txt { padding: 2rem 1.125rem 0.5rem; } .acciones { grid-template-columns: minmax(0, 1fr); } }
+        /* celular: título, robot con cubo y botón principal caben en la primera pantalla; el resto va debajo */
+        @media (max-width: 639px) and (orientation: portrait) {
+          .hero { padding-bottom: 2rem; }
+          .txt, .acciones { display: contents; }
+          .eyebrow, h1, p, ul, .acciones :global(.btn) { margin-inline: 1.125rem; }
+          .eyebrow { order: 1; margin-top: 0.75rem; font-size: 12px; letter-spacing: 0.1em; line-height: 1.5; }
+          h1 { order: 2; font-size: clamp(1.55rem, 7.2vw, 2rem); margin-top: 0.5rem; }
+          .marco { order: 3; align-self: center; flex: none; width: min(100%, 58svh); }
+          .acciones :global(.btn) { order: 6; margin-top: 0.75rem; min-height: 48px; }
+          .acciones .btn.primary { order: 4; margin-top: 0.25rem; }
+          p { order: 5; margin-top: 1.25rem; }
+          ul { order: 7; margin-top: 1.25rem; }
+        }
         @media (prefers-reduced-motion: reduce) { .cubo { animation: none; } .acciones :global(.btn), .arr { transition: none; } }
       `}</style>
     </header>

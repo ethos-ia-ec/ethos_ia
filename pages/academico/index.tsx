@@ -323,6 +323,17 @@ function Hero() {
         .hero .acciones :global(.btn) { box-sizing: border-box; width: 100%; justify-content: center; padding: 11px 18px; }
         .globo { position: relative; flex: 1 1 auto; min-height: 220px; margin: 4px -16px 0; }
 
+        /* celular vertical: título, globo completo y botón principal en la primera pantalla; el resto va debajo */
+        @media (max-width: 599px) and (orientation: portrait) {
+          .hero { padding-bottom: 24px; }
+          .hero-in, .texto, .hero .acciones { display: contents; }
+          .eyebrow { align-self: flex-start; }
+          h1 { order: 1; }
+          .globo { order: 2; flex: none; height: min(100vw, 46svh); min-height: 0; margin: 8px -16px; }
+          .hero .acciones :global(.btn) { order: 4; margin-top: 8px; }
+          .hero .acciones :global(.btn.primario) { order: 3; margin-top: 0; }
+          .sub { order: 5; margin-top: 20px; }
+        }
         @media (min-width: 600px) {
           .hero { padding: 104px var(--gutter) 16px; }
           .eyebrow { font-size: 12px; letter-spacing: 0.2em; }
