@@ -8,6 +8,7 @@ import CarruselAreas from '../../components/academico/CarruselAreas';
 import GloboConocimiento from '../../components/academico/GloboConocimiento';
 import IntroInvestigacion from '../../components/academico/IntroInvestigacion';
 import PieAcademico from '../../components/academico/PieAcademico';
+import Vitrina from '../../components/academico/Vitrina';
 import { ALCANCE, AREAS, CIFRAS, COMPROMISO, EQUIPO, MIEMBROS, PROCESO, PROYECTOS, SERVICIOS, WHATSAPP_ACADEMICO } from '../../lib/academico';
 import { migas } from '../../lib/seo';
 
@@ -414,6 +415,15 @@ export default function Academico() {
                 </li>
               ))}
             </ul>
+          </div>
+        </section>
+
+        <section className="areas" id="trabajos" aria-labelledby="t-trabajos">
+          <div className="ancho centro">
+            <Reveal><Badge icono="capas" oscuro>Trabajos entregados</Badge></Reveal>
+            <Reveal><h2 id="t-trabajos" className="claro-t">Mire nuestro <em>trabajo</em></h2></Reveal>
+            <Reveal><p className="tenue">Páginas reales de trabajos acompañados por Ethos Académico, sin nombres ni datos personales. Elija un expediente para recorrerlo.</p></Reveal>
+            <Vitrina />
           </div>
         </section>
 

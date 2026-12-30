@@ -1,0 +1,235 @@
+[
+ {
+  "id": "g17",
+  "t": "Coyuntura económica del Ecuador",
+  "a": "Economía · 1.er semestre",
+  "s": "Componente práctico",
+  "p": [
+   "g17-0.webp",
+   "g17-1.webp",
+   "g17-2.webp",
+   "g17-3.webp"
+  ]
+ },
+ {
+  "id": "art1",
+  "t": "Alertas tempranas en cursos a distancia",
+  "a": "Tecnologías de la Información",
+  "s": "Artículo científico",
+  "p": [
+   "art1-0.webp",
+   "art1-1.webp",
+   "art1-2.webp",
+   "art1-3.webp"
+  ]
+ },
+ {
+  "id": "alg2",
+  "t": "Transformaciones lineales: núcleo y rango",
+  "a": "Economía · 2.º semestre",
+  "s": "Componente práctico",
+  "p": [
+   "alg2-0.webp",
+   "alg2-1.webp",
+   "alg2-2.webp",
+   "alg2-3.webp"
+  ]
+ },
+ {
+  "id": "mv",
+  "t": "Predicción del abandono estudiantil",
+  "a": "Tecnologías de la Información",
+  "s": "Proyecto de titulación",
+  "p": [
+   "mv-0.webp",
+   "mv-1.webp",
+   "mv-2.webp",
+   "mv-3.webp"
+  ]
+ },
+ {
+  "id": "calc",
+  "t": "Cálculo diferencial aplicado a sistemas",
+  "a": "Tecnologías de la Información",
+  "s": "Componente práctico",
+  "p": [
+   "calc-0.webp",
+   "calc-1.webp",
+   "calc-2.webp",
+   "calc-3.webp"
+  ]
+ },
+ {
+  "id": "hpe",
+  "t": "Escuelas del pensamiento económico",
+  "a": "Economía · 2.º semestre",
+  "s": "Componente práctico",
+  "p": [
+   "hpe-0.webp",
+   "hpe-1.webp",
+   "hpe-2.webp",
+   "hpe-3.webp"
+  ]
+ },
+ {
+  "id": "art2",
+  "t": "Protección de datos en consultas en lenguaje natural",
+  "a": "Tecnologías de la Información",
+  "s": "Artículo científico",
+  "p": [
+   "art2-0.webp",
+   "art2-1.webp",
+   "art2-2.webp",
+   "art2-3.webp"
+  ]
+ },
+ {
+  "id": "alg1",
+  "t": "Matrices y determinantes aplicados a la economía",
+  "a": "Economía · 2.º semestre",
+  "s": "Componente práctico",
+  "p": [
+   "alg1-0.webp",
+   "alg1-1.webp",
+   "alg1-2.webp",
+   "alg1-3.webp"
+  ]
+ },
+ {
+  "id": "cost15",
+  "t": "Costeo ABC y decisiones gerenciales",
+  "a": "Economía · 2.º semestre",
+  "s": "Componente práctico",
+  "p": [
+   "cost15-0.webp",
+   "cost15-1.webp",
+   "cost15-2.webp",
+   "cost15-3.webp"
+  ]
+ },
+ {
+  "id": "comidas",
+  "t": "Inventario y costos para restaurantes",
+  "a": "Tecnologías de la Información",
+  "s": "Proyecto de titulación",
+  "p": [
+   "comidas-0.webp",
+   "comidas-1.webp",
+   "comidas-2.webp",
+   "comidas-3.webp"
+  ]
+ },
+ {
+  "id": "deriv",
+  "t": "Derivadas de funciones no lineales",
+  "a": "Cálculo diferencial",
+  "s": "Exposición",
+  "p": [
+   "deriv-0.webp",
+   "deriv-1.webp",
+   "deriv-2.webp",
+   "deriv-3.webp"
+  ]
+ },
+ {
+  "id": "cost9",
+  "t": "Punto de equilibrio y sistemas de costeo",
+  "a": "Economía · 2.º semestre",
+  "s": "Tarea",
+  "p": [
+   "cost9-0.webp",
+   "cost9-1.webp",
+   "cost9-2.webp",
+   "cost9-3.webp"
+  ]
+ },
+ {
+  "id": "vec",
+  "t": "Vectores en el plano y el espacio",
+  "a": "Fundamentos matemáticos",
+  "s": "Exposición",
+  "p": [
+   "vec-0.webp",
+   "vec-1.webp",
+   "vec-2.webp",
+   "vec-3.webp"
+  ]
+ },
+ {
+  "id": "red",
+  "t": "Medición y análisis de redes",
+  "a": "Tecnologías de la Información",
+  "s": "Informe práctico",
+  "p": [
+   "red-0.webp",
+   "red-1.webp",
+   "red-2.webp",
+   "red-3.webp"
+  ]
+ },
+ {
+  "id": "patricio",
+  "t": "Pronóstico de demanda para microempresas",
+  "a": "Tecnologías de la Información",
+  "s": "Proyecto de titulación",
+  "p": [
+   "patricio-0.webp",
+   "patricio-1.webp",
+   "patricio-2.webp"
+  ]
+ },
+ {
+  "id": "esp",
+  "t": "Espacios vectoriales: demostraciones",
+  "a": "Álgebra lineal",
+  "s": "Actividad",
+  "p": [
+   "esp-0.webp",
+   "esp-1.webp",
+   "esp-2.webp"
+  ]
+ },
+ {
+  "id": "bd",
+  "t": "Diseño y consultas de base de datos",
+  "a": "Ingeniería de Software",
+  "s": "Tarea",
+  "p": [
+   "bd-0.webp",
+   "bd-1.webp",
+   "bd-2.webp"
+  ]
+ },
+ {
+  "id": "funiber",
+  "t": "Riesgos laborales: análisis bibliométrico",
+  "a": "Maestría en prevención de riesgos",
+  "s": "Artículo científico",
+  "p": [
+   "funiber-0.webp",
+   "funiber-1.webp",
+   "funiber-2.webp",
+   "funiber-3.webp"
+  ]
+ },
+ {
+  "id": "pe3",
+  "t": "Trigonometría programada en Python",
+  "a": "Ingeniería de Software",
+  "s": "Práctica experimental",
+  "p": [
+   "pe3-0.webp",
+   "pe3-1.webp",
+   "pe3-2.webp"
+  ]
+ },
+ {
+  "id": "cad",
+  "t": "Dibujo técnico en AutoCAD",
+  "a": "Diseño asistido por computadora",
+  "s": "Taller",
+  "p": [
+   "cad-0.webp"
+  ]
+ }
+]
