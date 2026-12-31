@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 import Header from '../../components/home/Header';
 import Reveal from '../../components/Reveal';
 import Seo from '../../components/Seo';
@@ -9,6 +9,7 @@ import PieAcademico from '../../components/academico/PieAcademico';
 import Expedientes from '../../components/practicas/Expedientes';
 import Trabajos from '../../components/practicas/Trabajos';
 import Procedimiento from '../../components/practicas/Procedimiento';
+import Remediales, { CIERRE } from '../../components/practicas/Remediales';
 import Postulacion from '../../components/practicas/Postulacion';
 import Visor, { type Abierto } from '../../components/practicas/Visor';
 import { Canales, Redes, WHATSAPP_PRACTICAS } from '../../components/practicas/Contacto';
@@ -29,6 +30,8 @@ const CIFRAS = [
 ];
 export default function Practicas() {
   const [abierto, setAbierto] = useState<Abierto>(null);
+  const [remediales, setRemediales] = useState(true);
+  useEffect(() => { setRemediales(Date.now() < CIERRE); }, []);
 
   // En monitores grandes toda la página es la de 1440 ampliada (solo en /practicas; se deshace al salir).
   useLayoutEffect(() => {
@@ -80,13 +83,17 @@ export default function Practicas() {
                 </span>
               </p>
               <div className="acciones">
-                <a className="btn primario" href="#postule">Quiero postular</a>
+                {remediales
+                  ? <a className="btn primario" href="#remediales">Remediales 2027: hasta el 10 de enero</a>
+                  : <a className="btn primario" href="#postule">Quiero postular</a>}
                 <a className="btn" href="#procedimiento">Conocer el procedimiento</a>
               </div>
             </div>
             <div className="globo" aria-hidden="true"><GloboConocimiento palabras={PALABRAS} etiquetasDentro pulsos /></div>
           </div>
         </section>
+
+        <Remediales />
 
         <section className="stats" aria-label="Prácticas en cifras">
           <ul className="ancho cifras">
